@@ -152,6 +152,8 @@ function closeFeatureMenu() {
 
 function showAppScreen(screenId) {
   const screens = document.querySelectorAll(".app-screen");
+  // Reading aloud stops when the screen changes: its Stop button would be out of sight.
+  if (document.getElementById(screenId)?.hidden) stopReading();
   for (const screen of screens) {
     screen.hidden = screen.id !== screenId;
   }

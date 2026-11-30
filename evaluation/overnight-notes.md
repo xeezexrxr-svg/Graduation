@@ -1,0 +1,11 @@
+# Overnight improvements (1–2 December 2026)
+
+All changes are on the `overnight` branch only; the live site and `main` were not
+touched. Test link: https://overnight.graduation-6j1.pages.dev. Nothing called the
+live cloud, so the daily free allowance was not used. Say "push" to put them live.
+
+| # | Change | Why | How it was checked |
+|---|---|---|---|
+| 1 | Switching between the object screen and Read a page stops reading aloud | The voice kept reading after a screen change, and its Stop button was on the screen left behind | Browser test with a recorded voice: reading a page, then switching, stops; reading a result, then switching, stops; tapping the logo on the same screen keeps reading |
+| 2 | The page says it has no tab icon | Every visit asked for a missing `/favicon.ico` (a failed request and a console error) | Browser test: no request for it any more; nothing visible changes |
+| 3 | Search description says "English and Chinese text" | It said "Traditional Chinese" only, but the page reader also reads Simplified | Read the page source |
