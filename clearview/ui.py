@@ -17,6 +17,7 @@ from .config import (
     UNSURE_BELOW,
 )
 from .deps import Image, ImageTk, cv2
+from .language import name_sentence
 from .palette import APP_COLOR_PRESETS, DEFAULT_APP_COLOR, PALETTE
 from .speech import SpeechWorker
 from .storage import SAVED_SETTINGS, load_descriptions, load_settings, save_settings
@@ -1036,13 +1037,12 @@ class DyslexiaCameraApp:
             "It is an everyday object. You can add a simple explanation for it "
             "in object_descriptions.json.",
         )
-        article = "an" if label[:1] in "aeiou" else "a"
         if cloud_product:
             description = f"The label suggests this is {cloud_product}. "
         elif cloud_description:
             description = cloud_description
         else:
-            description = f"This {'might be' if unsure else 'is'} {article} {label}. {explanation}"
+            description = f"{name_sentence(label, unsure)} {explanation}"
         if cloud_product and cloud_description:
             description += cloud_description
         if recognized_text:

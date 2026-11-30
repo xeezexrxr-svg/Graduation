@@ -299,3 +299,23 @@ async function cropDetection(blob, detection) {
     bitmap.close();
   }
 }
+
+// The sentence that says the object's name, worded so it sounds right when read
+// aloud: "These are scissors", "This is bread", "This is an apple".
+// The desktop app uses the same lists (clearview/language.py, name_sentence).
+const PLURAL_NAMES = new Set([
+  "chopsticks", "grapes", "noodles", "french fries", "keys", "glasses", "sunglasses",
+  "earphones", "headphones", "pills", "scissors", "sticky notes", "shoes", "chips", "crisps",
+]);
+const UNCOUNTED_NAMES = new Set([
+  "bread", "rice", "cheese", "yogurt", "candy", "toothpaste", "soap", "tape", "paper",
+  "toilet paper", "corn", "lettuce", "broccoli", "milk", "ice cream", "perfume",
+]);
+
+function nameSentence(label, unsure = false) {
+  const name = label.toLowerCase();
+  if (PLURAL_NAMES.has(name)) return `These ${unsure ? "might be" : "are"} ${label}.`;
+  const verb = unsure ? "might be" : "is";
+  if (UNCOUNTED_NAMES.has(name)) return `This ${verb} ${label}.`;
+  return `This ${verb} ${/^[aeiou]/i.test(label) ? "an" : "a"} ${label}.`;
+}

@@ -217,3 +217,54 @@ class TestSpeechHelpers:
             "Male - Microsoft David": "d",
             "Female - Microsoft Zira (3)": "z2",
         }
+
+
+class TestCloudErrors:
+    """The desktop app shows the cloud's own plain-language error, not the HTTP code."""
+
+    def _fail_with(self, monkeypatch, status, body):
+        import io
+        import urllib.error
+
+        import numpy as np
+
+        from clearview import analysis
+
+        def fake_urlopen(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(body))
+
+        monkeypatch.setattr(analysis.urllib.request, "urlopen", fake_urlopen)
+        frame = np.zeros((100, 100, 3), dtype=np.uint8)
+        with pytest.raises(analysis.CLOUD_ERRORS) as raised:
+            analysis.request_cloud_details(frame, {"label": "", "coordinates": [0, 0, 100, 100]})
+        return str(raised.value)
+
+    def test_the_daily_limit_message_is_shown(self, monkeypatch):
+        body = json.dumps({"error": "The online helper has used up today's free limit."}).encode()
+        assert self._fail_with(monkeypatch, 429, body) == "The online helper has used up today's free limit."
+
+    def test_an_error_without_a_message_still_says_what_happened(self, monkeypatch):
+        assert self._fail_with(monkeypatch, 502, b"<html>Bad gateway</html>") == "The cloud answered with error 502."
+
+
+class TestNameSentence:
+    def test_plural_and_uncounted_names_sound_right(self):
+        assert language.name_sentence("apple") == "This is an apple."
+        assert language.name_sentence("mug") == "This is a mug."
+        assert language.name_sentence("scissors") == "These are scissors."
+        assert language.name_sentence("glasses", unsure=True) == "These might be glasses."
+        assert language.name_sentence("bread") == "This is bread."
+        assert language.name_sentence("milk", unsure=True) == "This might be milk."
+
+    def test_both_apps_use_the_same_word_lists(self):
+        from pathlib import Path
+        import re
+
+        script = (Path(__file__).parent.parent / "phone-web" / "public" / "detector.js").read_text(encoding="utf-8")
+
+        def js_set(name):
+            body = re.search(rf"const {name} = new Set\(\[(.*?)\]\);", script, re.S).group(1)
+            return set(re.findall(r'"([^"]+)"', body))
+
+        assert js_set("PLURAL_NAMES") == language.PLURAL_NAMES
+        assert js_set("UNCOUNTED_NAMES") == language.UNCOUNTED_NAMES

@@ -77,8 +77,17 @@ def request_cloud_details(frame, detection):
         },
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        # The cloud explains failures in plain words ("today's free limit is used up");
+        # show that instead of "HTTP Error 429: Too Many Requests".
+        try:
+            message = json.loads(error.read().decode("utf-8")).get("error")
+        except (ValueError, AttributeError, OSError):
+            message = None
+        raise ValueError(message or f"The cloud answered with error {error.code}.") from error
     if not isinstance(payload, dict):
         raise ValueError("Cloud vision returned an invalid response.")
     if not payload.get("found"):

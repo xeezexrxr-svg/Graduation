@@ -1,4 +1,4 @@
-"""Spotting Chinese text, so it can be read with a Chinese voice."""
+"""Spotting Chinese text, so it can be read with a Chinese voice, and wording object names."""
 import re
 
 CHINESE_CHARACTER = re.compile(r"[㐀-鿿豈-﫿]")
@@ -30,3 +30,26 @@ def find_chinese_sapi_voice(voices):
         if language_id in by_language:
             return by_language[language_id]
     return None
+
+
+# The sentence that says the object's name, worded so it sounds right when read
+# aloud: "These are scissors", "This is bread", "This is an apple".
+# The phone site uses the same lists (phone-web/public/detector.js, nameSentence).
+PLURAL_NAMES = {
+    "chopsticks", "grapes", "noodles", "french fries", "keys", "glasses", "sunglasses",
+    "earphones", "headphones", "pills", "scissors", "sticky notes", "shoes", "chips", "crisps",
+}
+UNCOUNTED_NAMES = {
+    "bread", "rice", "cheese", "yogurt", "candy", "toothpaste", "soap", "tape", "paper",
+    "toilet paper", "corn", "lettuce", "broccoli", "milk", "ice cream", "perfume",
+}
+
+
+def name_sentence(label, unsure=False):
+    name = label.lower()
+    if name in PLURAL_NAMES:
+        return f"These {'might be' if unsure else 'are'} {label}."
+    verb = "might be" if unsure else "is"
+    if name in UNCOUNTED_NAMES:
+        return f"This {verb} {label}."
+    return f"This {verb} {'an' if name[:1] in 'aeiou' else 'a'} {label}."

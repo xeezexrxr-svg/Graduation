@@ -10,10 +10,10 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(
   `${readFileSync(new URL("../public/detector.js", import.meta.url), "utf8")}
-   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem };`,
+   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence };`,
   sandbox,
 );
-const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem } = sandbox.exported;
+const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence } = sandbox.exported;
 
 const LABELS = ["person", "cup", "laptop", "book", "bottle", "wallet"];
 const EXTRA_ROWS = 2; // the real model adds mask rows after the scores; they must be ignored
@@ -174,4 +174,14 @@ test("a smooth, featureless photo is called blurry", () => {
 test("a near-black photo is called too dark, even if sharp", () => {
   const darkCheckerboard = greyPhoto(40, 40, (x, y) => ((x >> 2) + (y >> 2)) % 2 ? 20 : 0);
   assert.equal(photoProblem(darkCheckerboard, 40, 40), "dark");
+});
+
+test("the name sentence sounds right for plural and uncounted names", () => {
+  assert.equal(nameSentence("apple"), "This is an apple.");
+  assert.equal(nameSentence("mug"), "This is a mug.");
+  assert.equal(nameSentence("scissors"), "These are scissors.");
+  assert.equal(nameSentence("glasses", true), "These might be glasses.");
+  assert.equal(nameSentence("bread"), "This is bread.");
+  assert.equal(nameSentence("milk", true), "This might be milk.");
+  assert.equal(nameSentence("yellow citrus fruit"), "This is a yellow citrus fruit.");
 });

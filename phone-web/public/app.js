@@ -820,9 +820,8 @@ function setRulerView(on) {
 // unsure: the name is only a low-confidence guess, so say "might be", not "is".
 function renderResult(result) {
   const { label, explanation, product, unsure } = result;
-  const article = /^[aeiou]/i.test(label) ? "an" : "a";
   const blocks = [
-    { body: `This ${unsure ? "might be" : "is"} ${article} ${label}. ${explanation}` },
+    { body: `${nameSentence(label, unsure)} ${explanation}` },
     product && { heading: "The label suggests", lead: "The label suggests this is ", body: product },
   ].filter(Boolean);
 
