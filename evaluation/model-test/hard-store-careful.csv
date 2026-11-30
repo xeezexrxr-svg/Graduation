@@ -1,0 +1,12 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,"An apple. It is red with yellow stripes and has a green stem on top, and it is being held in a person's hand."
+pear1.jpg,pear,person,kiwi fruit,no,"A kiwi fruit. It is a smooth, round, golden-brown fruit being held in a person's hand above a box of other fruits wrapped in white netting."
+pear2.jpg,pear,bread,pear,yes,"A pear. It is round with smooth yellowish-brown speckled skin and a small stem hole in the center, held in a person's hand above a box of fruit wrapped in white foam netting."
+carrot1.jpg,carrot,vase,carrot,yes,"A carrot. It is a large orange carrot wrapped in clear plastic, with a white ""TWIST & PULL"" tab at the top."
+carrot2.jpg,carrot,orange,carrot,yes,"A carrot. It is a large, bright orange carrot sealed inside a clear plastic bag that has a green label and white printed text on it."
+bread1.jpg,bread,person,bread,yes,"A package of sliced white bread. It is in a clear plastic bag with a paper label, and the slices have a golden-brown crust with a white interior."
+bread2.jpg,bread,bread,loaf,no,A loaf of white bread. It is in a clear plastic bag with a brown crust and a white label on the side.
+milk.jpg,milk carton,,milk carton,yes,"A milk carton. It is a white box with a white screw cap, a blue ""Fresh Delight"" logo, Chinese text, a gold pyramid design, and a picture of a black-and-white cow on the front."
+cereal.jpg,cereal box,book,cereal box,yes,"A cereal box. It is brown with a green Nestlé logo, pictures of wheat stalks and a chocolate splash, and a bowl of cereal with milk at the bottom."
+pens.jpg,pen,snack bag,pen,yes,A pack of pens. It contains two black gel pens in a clear plastic package with a pink top.
+toothpaste2.jpg,toothpaste,,toothpaste,yes,"Toothpaste boxes. They are white with a green DARLIE logo, pink flower designs, and blue Chinese text, stacked on a store shelf."

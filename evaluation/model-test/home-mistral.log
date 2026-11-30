@@ -1,0 +1,25 @@
+pear1.jpg          no   large, yellow fruit
+pear2.jpg          no   large yellow fruit
+mouse.jpg          yes  mouse
+water-bottle.jpg   yes  water bottle
+mug.jpg            no   cup
+scissors.jpg       yes  scissors
+wallet-closed.jpg  yes  wallet
+wallet-open.jpg    yes  wallet
+laptop.jpg         yes  laptop
+tablet.jpg         yes  tablet
+eggs.jpg           no   plastic blister pack
+fan.jpg            yes  fan
+light-bulbs.jpg    no   bathroom light fixture
+fridge.jpg         yes  refrigerator
+glasses1.jpg       yes  glasses
+glasses2.jpg       yes  glasses
+eraser.jpg         yes  eraser
+pen.jpg            no   pipette
+ruler.jpg          yes  ruler
+hanger.jpg         yes  hanger
+chair.jpg          yes  chair
+banknote.jpg       yes  banknote
+
+App's answer correct: 16/22 (73%)
+Details: evaluation\model-test\home-mistral.csv

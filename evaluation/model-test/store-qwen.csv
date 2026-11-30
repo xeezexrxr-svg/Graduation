@@ -1,0 +1,28 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,"An apple. It is red with yellow stripes, has a green stem on top, and is being held in a person's hand."
+banana.jpg,banana,banana,banana,yes,A bunch of bananas. They are yellow with a few brown spots and are packed inside a clear plastic bag.
+pear1.jpg,pear,person,kiwifruit,no,"A kiwifruit. It has smooth, yellowish-brown skin with tiny pale speckles and is being held in a hand above a box of netted fruits."
+pear2.jpg,pear,bread,pear,yes,"A pear. It is round with smooth yellow-brown, speckled skin and a small stem hole in the center, and it is being held in a person's hand above a box of fruit wrapped in white foam netting."
+orange1.jpg,orange,orange,orange,yes,"An orange. A hand is holding one bright orange fruit, with a pile of many more oranges in the background."
+orange2.jpg,orange,orange,orange,yes,(cloud failed: The read operation timed out)
+carrot1.jpg,carrot,vase,carrot,yes,"A carrot. It is bright orange and wrapped in clear plastic, with a small ""twist & pull"" tab at the top."
+carrot2.jpg,carrot,orange,carrot,yes,A carrot. It is bright orange and is sealed inside a clear plastic bag that has a green label and white printed text on it.
+broccoli1.jpg,broccoli,basket,broccoli,yes,"A package of broccoli. It is a clear plastic container holding several dark green broccoli florets, with a white barcode label stuck on the top."
+broccoli2.jpg,broccoli,broccoli,broccoli,yes,"Broccoli. It is a head of green broccoli with tightly packed florets, sealed inside a clear plastic clamshell container that a hand is holding."
+tomato.jpg,tomato,glass,tomato,yes,"A package of tomatoes. It is a clear plastic box holding several round red tomatoes, with a blue label that reads ""TOMATO"" and a white certification sticker."
+bread1.jpg,bread,person,bread,yes,"A package of sliced white bread. It is in a clear plastic bag with a white label, and the slices have a golden-brown crust with a pale interior."
+bread2.jpg,bread,bread,loaf,no,"A loaf of white sandwich bread. It is wrapped in clear plastic, with a light brown crust and a white label with text and a barcode on the side."
+hotdog-bun.jpg,bread,,bread,yes,"A bread roll in a clear plastic bag. It has a golden-brown crust topped with chopped green scallions and white sesame seeds, and a yellow-and-white discount label is stuck on the front."
+milk.jpg,milk carton,,,no,(cloud failed: The read operation timed out)
+yogurt.jpg,yogurt,refrigerator,tub,no,A tub of Greek-style yogurt. It has a blue and white label with a picture of a white yogurt swirl on a spoon.
+cereal.jpg,cereal box,book,cereal box,yes,"A cereal box. It is brown with a green Nestlé logo, chocolate-splash graphics, wheat ears, and a picture of a bowl of cereal with milk at the bottom."
+chips.jpg,snack bag,snack bag,chips,no,"A bag of Lay's potato chips. It is a dark brown package with the red-and-yellow Lay's logo, Chinese text, and pictures of ridged orange chips and a piece of grilled meat."
+chocolate.jpg,chocolate bar,milk carton,chocolate bar,yes,"A Hershey's Cookies 'N' Creme chocolate bar in its wrapper. The package is cream and blue with the brand name in dark brown, and it shows a picture of the bar with cookie pieces around it."
+noodles.jpg,noodles,snack bag,snack bag,no,(cloud failed: The read operation timed out)
+pens.jpg,pen,snack bag,pen,yes,A pack of gel pens. It contains two black pens in a pink and white plastic package.
+scissors.jpg,scissors,scissors,scissors,yes,(cloud failed: The read operation timed out)
+batteries.jpg,battery,snack bag,battery,yes,"A pack of Energizer AAA batteries. It is a 12-count ""Super Saver Pack"" in red, white, and yellow packaging, with the black-and-silver batteries visible through the clear plastic front."
+toothbrush1.jpg,toothbrush,credit card,toothbrush,yes,"A toothbrush. It has a green handle with a gold accent and white-and-tan bristles, hanging on a red Colgate display card."
+toothbrush2.jpg,toothbrush,,,no,(cloud failed: The read operation timed out)
+toothpaste1.jpg,toothpaste,cereal box,toothpaste,yes,"Colgate toothpaste boxes. They are red, white and teal, stacked on a shelf, with a price tag in front."
+toothpaste2.jpg,toothpaste,,toothpaste,yes,"Toothpaste boxes. They are white with a green DARLIE logo, pink flower designs, and blue Chinese text, stacked on a store shelf."

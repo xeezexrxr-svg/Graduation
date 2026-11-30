@@ -1,0 +1,23 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,lemon,no,"A lemon. It is yellow with small white dots and some brown spots, and is being held in a person's hand."
+pear2.jpg,pear,orange,apple,no,A yellow apple. It is yellow with small white dots and some brown marks on its surface.
+mouse.jpg,computer mouse,computer mouse,mouse,yes,A computer mouse. It is black and has buttons on top and on the side.
+water-bottle.jpg,water bottle,bottle,water bottle,yes,A water bottle. It is a clear plastic bottle with a light blue lid and has white writing on it with times and motivational phrases.
+mug.jpg,mug,cup,cup,no,(cloud failed: The read operation timed out)
+scissors.jpg,scissors,scissors,scissors,yes,"A pair of scissors. They have black handles and metal blades with ""STAINLESS STEEL"" engraved on them."
+wallet-closed.jpg,wallet,suitcase,wallet,yes,A wallet. It is gray with a geometric pattern and appears to be made of leather or faux leather.
+wallet-open.jpg,wallet,keyboard,wallet,yes,A black leather wallet. It is open and contains several cards in the left side and appears to have space for cash or other items on the right side.
+laptop.jpg,laptop,person,laptop,yes,"A laptop. It is gray with a black logo on the back and has four small holes, one in each corner."
+tablet.jpg,tablet,,iPad,no,An iPad. It is in a clear case and has a black screen with small white specks on it.
+eggs.jpg,egg,,egg,yes,"An egg carton. It is a clear plastic tray with hexagonal compartments, containing two white eggs."
+fan.jpg,fan,plate,fan,yes,A Philips fan. It is white and has a round base and a round grill with many thin metal bars.
+light-bulbs.jpg,light bulb,cake,cake,no,(cloud failed: HTTP Error 502: Bad Gateway)
+fridge.jpg,refrigerator,refrigerator,refrigerator,yes,"A refrigerator. It is a two-door appliance with a freezer on top and a fridge on the bottom, and it is silver in colour."
+glasses1.jpg,glasses,tissue box,glasses,yes,Glasses. They have clear lenses and a silver metal frame.
+glasses2.jpg,glasses,,glasses,yes,A pair of glasses. They have metal frames and no lenses.
+eraser.jpg,eraser,remote control,eraser,yes,"A Faber-Castell eraser. It is white and wrapped in clear plastic with a dark green label that says ""DUST-FREE""."
+pen.jpg,pen,,pen,yes,A pen. It is long and thin with a clear plastic body and a clip on the side.
+ruler.jpg,ruler,,ruler,yes,"A ruler. It is a straight, flat, silver tool with numbers and markings on it to measure length."
+hanger.jpg,hanger,bed,hanger,yes,"A pink wire hanger. It is made of thin pink metal wire, shaped to hang clothes with a hook at the bottom."
+chair.jpg,chair,chair,lamp,no,An orange desk lamp. It has a large orange plastic shade and a metal frame.
+banknote.jpg,banknote,person,banknote,yes,A 100 New Taiwan Dollar banknote. It is red and beige with a portrait of a man on the front and has the number 100 printed on it.

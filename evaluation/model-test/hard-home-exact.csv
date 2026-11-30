@@ -1,0 +1,6 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,"round, yellowish fruit",no,"The main object is a round, yellowish fruit. Its surface is covered with small, light-colored dots."
+pear2.jpg,pear,orange,apple,no,"The main object is a yellow apple. It is round and smooth, with small dark spots on its surface."
+mug.jpg,mug,cup,mug,yes,"The main object is a clear glass mug. It has a textured, grid-like pattern on its surface and contains no visible contents."
+tablet.jpg,tablet,,tablet,yes,A tablet computer. It is white and has a stylus resting on top.
+pen.jpg,pen,,pen,yes,A clear pen. It is transparent and has a clip at the top.

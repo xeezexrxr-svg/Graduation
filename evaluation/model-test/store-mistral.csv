@@ -1,0 +1,28 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,An apple. It is red with yellow stripes and has a stem at the top.
+banana.jpg,banana,banana,banana,yes,"Bananas. They are yellow with some green and brown spots, and are packaged in a clear plastic bag."
+pear1.jpg,pear,person,mango,no,A mango. It is yellow and is being held in a hand. There are other mangoes wrapped in mesh bags in the background.
+pear2.jpg,pear,bread,apple,no,An apple. It is yellowish-green in color and is being held in someone's hand.
+orange1.jpg,orange,orange,orange,yes,An orange. It is bright orange in color and appears fresh. The photo shows a hand holding one orange while many more oranges are piled up in the background.
+orange2.jpg,orange,orange,orange,yes,"An orange. It is bright orange in color and appears fresh, with a slightly textured peel."
+carrot1.jpg,carrot,vase,carrot,yes,A large carrot. It is bright orange in color and is wrapped in a clear plastic bag.
+carrot2.jpg,carrot,orange,carrot,yes,A carrot. It is bright orange in color and is packaged in a clear plastic bag with a green label.
+broccoli1.jpg,broccoli,basket,broccoli,yes,A package of broccoli. It is in a clear plastic container and has a label with a barcode.
+broccoli2.jpg,broccoli,broccoli,broccoli,yes,A plastic container filled with broccoli florets. The broccoli is green and appears fresh.
+tomato.jpg,tomato,glass,tomato,yes,"A package of tomatoes. It contains four red tomatoes and has a blue label with the word ""TOMATO"" written on it."
+bread1.jpg,bread,person,packaged loaf,no,A packaged loaf of bread. It is wrapped in plastic and has a label with text and a barcode.
+bread2.jpg,bread,bread,loaf,no,A loaf of bread. It is wrapped in plastic and appears to be white bread.
+hotdog-bun.jpg,bread,,packaged pastry,no,A packaged pastry. It has a filling that looks like scrambled eggs with green vegetables and sesame seeds on top. The package has a price tag and a barcode.
+milk.jpg,milk carton,,milk,yes,A carton of milk. It is white and has text written in both English and Chinese. The carton highlights that it contains calcium and vitamin D.
+yogurt.jpg,yogurt,refrigerator,yogurt,yes,"The main object in this photo is a container of Greek-style yogurt. It is blue and white in color and contains plain, unsweetened yogurt."
+cereal.jpg,cereal box,book,cereal,no,"A box of cereal. It is brown with a picture of a bowl of cereal and milk. The box has text in both English and Chinese, and it shows nutritional information."
+chips.jpg,snack bag,snack bag,chips,no,"A bag of potato chips. It is branded ""Lays"" and has a picture of roasted chicken on it. The chips inside are yellow and appear to be wavy in shape."
+chocolate.jpg,chocolate bar,milk carton,chocolate bar,yes,"A Hershey's Cookies 'N Creme chocolate bar. It is shown in its wrapper, which is blue and white, and has text in both English and Korean. The wrapper shows an image of the chocolate bar with cookie pieces inside."
+noodles.jpg,noodles,snack bag,Ansung Noodle Soup,no,A packet of Ansung Noodle Soup. It is orange and white with a picture of noodles in a bowl on the front. The text on the packet is in both English and another language.
+pens.jpg,pen,snack bag,pen,yes,"A pen in a plastic package. It is black and labeled as ""EnerGel X"" by Pentel. The package also shows the pen's tip size as 0.5 mm."
+scissors.jpg,scissors,scissors,scissors,yes,A pair of scissors. It has green handles and stainless steel blades. The packaging indicates it is 170 mm long.
+batteries.jpg,battery,snack bag,battery,yes,A pack of Energizer AAA batteries. It contains 12 batteries and has a yellow and white design with a cartoon battery character on the side.
+toothbrush1.jpg,toothbrush,credit card,toothbrush,yes,"A toothbrush. It is green with a yellow and white handle, and it is packaged with other similar toothbrushes. The packaging mentions ""3000+"" and has some text in another language."
+toothbrush2.jpg,toothbrush,,toothbrush,yes,"Toothbrushes. They are packaged in sets of three, with soft bristles and a purple and white design. The packaging is red and white with some text in both English and another language."
+toothpaste1.jpg,toothpaste,cereal box,toothpaste,yes,Toothpaste boxes. They are stacked on a shelf and have blue and red packaging with Chinese text and the Colgate logo.
+toothpaste2.jpg,toothpaste,,toothpaste,yes,Toothpaste boxes. They are stacked on top of each other and have a light pink and white design with some text and images.

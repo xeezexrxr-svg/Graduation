@@ -1,0 +1,6 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,"photo shows a large, round, yellow fruit",no,"The photo shows a large, round, yellow fruit held in a person's hand. It has a bumpy texture and small, light-colored dots across its surface."
+pear2.jpg,pear,orange,yellow fruit,no,A yellow fruit. It is round and smooth with small dark spots.
+mug.jpg,mug,cup,mug,yes,This is a clear glass mug. It has a grid pattern on its surface and appears empty.
+tablet.jpg,tablet,,tablet,yes,A tablet computer. It is white and has a stylus resting on top.
+pen.jpg,pen,,pen,yes,A pen. It is clear plastic with gold writing.

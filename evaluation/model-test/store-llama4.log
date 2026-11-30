@@ -1,0 +1,30 @@
+apple.jpg          yes  apple
+banana.jpg         yes  banana
+pear1.jpg          no   yellowish-brown fruit
+pear2.jpg          yes  pear
+orange1.jpg        yes  orange
+orange2.jpg        yes  orange
+carrot1.jpg        no   orange ice lolly
+carrot2.jpg        yes  carrot
+broccoli1.jpg      yes  broccoli
+broccoli2.jpg      yes  broccoli
+tomato.jpg         yes  tomato
+bread1.jpg         no   loaf
+bread2.jpg         no   loaf
+hotdog-bun.jpg     no   bun
+milk.jpg           yes  milk
+yogurt.jpg         yes  yogurt
+cereal.jpg         yes  cereal box
+chips.jpg          no   chips
+chocolate.jpg      yes  chocolate bar
+noodles.jpg        no   An Sung noodle soup
+pens.jpg           yes  pen
+scissors.jpg       yes  scissors
+batteries.jpg      yes  battery
+toothbrush1.jpg    yes  toothbrush
+toothbrush2.jpg    no   
+toothpaste1.jpg    yes  toothpaste
+toothpaste2.jpg    yes  toothpaste
+
+App's answer correct: 19/27 (70%)
+Details: evaluation\model-test\store-llama4.csv

@@ -1,0 +1,23 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,"large, yellow fruit",no,"A large, yellow fruit. It has a rough, bumpy texture and is being held in someone's hand."
+pear2.jpg,pear,orange,large yellow fruit,no,"A large yellow fruit. It has a smooth, slightly bumpy skin and a small stem at the top."
+mouse.jpg,computer mouse,computer mouse,mouse,yes,A computer mouse. It is black and has a scroll wheel in the middle.
+water-bottle.jpg,water bottle,bottle,water bottle,yes,A water bottle. It is clear with a blue lid and has motivational messages printed on it.
+mug.jpg,mug,cup,cup,no,A clear plastic measuring cup. It has measurement markings on the inside and appears to be empty.
+scissors.jpg,scissors,scissors,scissors,yes,A pair of scissors. They are made of stainless steel and have black handles.
+wallet-closed.jpg,wallet,suitcase,wallet,yes,"A wallet. It has a textured, patterned surface and is placed inside a pocket with a dotted texture."
+wallet-open.jpg,wallet,keyboard,wallet,yes,"A wallet. It is black and open, showing several cards inside."
+laptop.jpg,laptop,person,laptop,yes,A laptop. It has a dark gray cover with a logo in the center. There are vents at the top and screws at the corners.
+tablet.jpg,tablet,,tablet,yes,A tablet. It has a black screen and a white stylus on top. The tablet is encased in a gold-colored frame.
+eggs.jpg,egg,,plastic blister pack,no,A plastic blister pack. It contains two wrapped items and several small plastic components. The pack is clear and has a red label on the side.
+fan.jpg,fan,plate,fan,yes,"A fan. It is white and has the brand name ""Philips"" on it."
+light-bulbs.jpg,light bulb,cake,bathroom light fixture,no,A bathroom light fixture. It has three lights and a cloud-like design with a white and clear plastic cover.
+fridge.jpg,refrigerator,refrigerator,refrigerator,yes,A refrigerator. It is stainless steel in color and has two doors. There are some labels and stickers on the top door.
+glasses1.jpg,glasses,tissue box,glasses,yes,A pair of glasses. They have a clear lens and a metal frame.
+glasses2.jpg,glasses,,glasses,yes,A pair of glasses. They have a thin metal frame and clear lenses.
+eraser.jpg,eraser,remote control,eraser,yes,"An eraser. It is labeled ""Faber-Castell"" and ""Dust-Free"" and has a red and white design."
+pen.jpg,pen,,pipette,no,"A pipette. It is a thin, clear tube used for transferring small amounts of liquid."
+ruler.jpg,ruler,,ruler,yes,"A metal ruler. It has measurement markings in centimeters and millimeters, and it appears to be slightly worn."
+hanger.jpg,hanger,bed,hanger,yes,"A pink wire hanger. It is laid out on a white surface, with a hook at the bottom."
+chair.jpg,chair,chair,chair,yes,"An orange chair. It has a smooth, curved seat and legs that are also orange."
+banknote.jpg,banknote,person,banknote,yes,"A banknote. It is a 100 unit currency from Taiwan, featuring a portrait of a man in traditional clothing."
