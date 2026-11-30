@@ -25,7 +25,7 @@ def load_settings(path=None):
     try:
         with (path or SETTINGS_FILE).open("r", encoding="utf-8") as settings_file:
             loaded = json.load(settings_file)
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):  # ValueError covers bad JSON and text cut mid-character
         return {}
     return loaded if isinstance(loaded, dict) else {}
 
@@ -49,7 +49,7 @@ def load_descriptions(path=None):
             loaded = json.load(description_file)
     except FileNotFoundError:
         return {}, f"{path.name} is missing, so short object descriptions are unavailable."
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, ValueError) as error:  # also text cut mid-character
         return {}, f"Could not read {path.name}: {error}."
 
     if not isinstance(loaded, dict) or not all(

@@ -168,6 +168,12 @@ class TestSettingsFile:
         path.write_text("{not json", encoding="utf-8")
         assert storage.load_settings(path) == {}
 
+    def test_file_cut_mid_character_gives_defaults(self, tmp_path):
+        # Saving writes non-English names as they are, so a cut-off save can end mid-character.
+        path = tmp_path / "settings.json"
+        path.write_bytes('{"voice_name": "微'.encode("utf-8")[:-1])
+        assert storage.load_settings(path) == {}
+
     def test_non_object_file_gives_defaults(self, tmp_path):
         path = tmp_path / "settings.json"
         path.write_text(json.dumps([1, 2, 3]), encoding="utf-8")
