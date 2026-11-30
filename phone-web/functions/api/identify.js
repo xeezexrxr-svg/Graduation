@@ -385,6 +385,13 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (error) {
     console.error("Workers AI object recognition failed", error);
+    // The free plan's daily allowance is used up (error 4006); it comes back at 00:00 UTC.
+    if (/4006|daily free allocation/i.test(String(error?.message || error))) {
+      return jsonResponse({
+        error: "The online helper has used up today's free limit. It works again at 8:00 in the morning "
+          + "(Taiwan time). Names found on the phone still work.",
+      }, 429);
+    }
     return jsonResponse({
       error: "Cloudflare could not identify this photo. Please try again.",
       // On test branches, say why, so a model comparison can be fixed.
