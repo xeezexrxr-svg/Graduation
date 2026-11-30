@@ -1,6 +1,6 @@
 # ClearView
 
-ClearView is a camera assistant for people with dyslexia or other reading difficulties. Point a camera at everyday things and it names the closest object, lists everything else in view, reads any label text, and reads the result aloud with word-by-word highlighting, on reading colours and spacing each person chooses.
+ClearView is a camera assistant for people with dyslexia or other reading difficulties. Point a camera at everyday things and it names the closest object, reads any label text, and reads the result aloud with word-by-word highlighting, on reading colours and spacing each person chooses.
 
 It comes in two forms that share the same detection model and design:
 
@@ -29,7 +29,7 @@ It comes in two forms that share the same detection model and design:
       │         and its label text (English, 繁體中文)
       │
       ▼
- "This is a cup. <description> I can also see: laptop, book."
+ "This is a cup. <description>"   (the desktop app adds "I can also see: laptop, book.")
       │
       ▼
  read aloud, highlighting each word, on the reader's chosen tint and spacing
@@ -39,6 +39,11 @@ The cloud's name wins, because it looks at the object closely. If the cloud step
 unavailable, both apps give the on-device name and a short built-in description, and when
 the detector is less than 60% sure they say so: "This might be a cup."
 
+**A second look.** When the name is wrong, "Not right? Try again" on the phone sends the
+whole photo to a slower, stronger model (Qwen 3.8). On the 16 photos the first model found
+hardest it named 13, against 7 for the first model; see `evaluation/results-2026-11-22.md`,
+section 4.
+
 **Two detectors together.** The everyday-object model knows 175 objects but makes more
 mistakes on common ones (it once called a mouse seen from above a cell phone). YOLO26 knows
 only 80 but is more reliable on those. Both run on every photo: when they find the same
@@ -47,7 +52,7 @@ objects YOLO26 doesn't know (wallet, keys) keep the everyday model's name.
 
 **Design choices for dyslexic readers**
 - Six background tints (cream, yellow, blue, mint, peach, dark), because the most comfortable colour varies from person to person; text is dark grey on soft colours, never black on white.
-- Wider letter, word and line spacing, left-aligned text, no all-caps; the Atkinson Hyperlegible typeface on the phone, Verdana by default on the desktop.
+- Wider letter, word and line spacing, left-aligned text, no all-caps; Atkinson Hyperlegible on the phone (Lexend and OpenDyslexic to choose from), Verdana by default on the desktop.
 - The sentence being read is shaded and the current word highlighted, so readers can follow along.
 - Every reading setting is remembered between visits.
 - Mostly-Chinese text is read with a Chinese voice automatically when one is installed.

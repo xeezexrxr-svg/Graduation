@@ -4,14 +4,16 @@ The mobile ClearView website, designed for readers with dyslexia. It shares its 
 
 ## What it does
 
-- Uses the phone's rear camera or photo picker to capture one image.
+- Uses the phone's rear camera or photo picker to capture one image. A live tip says when the picture is too dark or blurry; with **Auto photo** on, the photo is taken by itself once the picture stays sharp. Light, zoom and tap-to-focus appear where the phone offers them to websites (mostly Android Chrome). A blurry or dark photo isn't sent automatically: the app says what to fix, and Identify object stays available to try it anyway.
 - Provides a separate Text scanner screen from the three-line feature menu, with its own camera capture and photo picker.
 - Scans full-page English and Traditional Chinese text locally in the browser, then lets users edit or select recognized text to copy or read aloud with the current word highlighted when the browser reports speech boundaries.
 - Finds every object in the photo on the phone itself, with two detectors running in the browser through ONNX Runtime Web: ClearView's everyday-object model (`public/models/clearview-detector.onnx`, YOLOE built from the project's `vocabulary.txt`) and YOLO26 (`public/models/yolo26n.onnx`), which corrects it on the 80 objects YOLO26 knows well. The largest object that isn't a person is treated as the closest.
 - Sends the closest object's crop to a Pages Function, which asks Cloudflare Workers AI's Moondream 3.1 model for a free-form description of it and to read visible label text (including Traditional Chinese) and infer a product from the readable label. If that fails, the on-device name is shown instead.
+- **Not right? Try again** sends the whole photo to a slower, stronger model (Qwen 3.8, up to a minute). If the scan is still running when a new photo is taken, its late answer is dropped instead of being shown under the new photo.
+- The result starts with the name in a sentence that sounds right aloud ("This is an apple.", "These are scissors.", "This is bread."). Tap any word to hear it on its own. **Recent scans** keeps this visit's results in memory only (nothing is saved).
 - Shows the generated item description and any product identification based on the label text, then reads the result aloud using the browser's built-in speech synthesis, with sentence and current-word highlighting when the browser reports speech boundaries.
 - **Ruler view** on the Read a page screen: a reading ruler keeps your place one line (or 2–3 lines) at a time and fades the rest of the page. Move it by tapping a line, the Previous/Next line buttons, or the arrow keys. Read all starts from the ruler's line, and the ruler follows the voice while the sentence (highlighter yellow) and word (solid blue) are highlighted.
-- Reading preferences offer six background tints, text size, letter spacing, speech speed, voice, and the reading ruler (off or 1–3 lines; other lines clear, faded or almost hidden); all are remembered on the device.
+- Reading preferences offer six background tints, three fonts (Atkinson Hyperlegible, Lexend, OpenDyslexic), text size, letter spacing, line spacing, speech speed, voice, automatic read-aloud of each result, and the reading ruler (off or 1–3 lines; other lines clear, faded or almost hidden); all are remembered on the device.
 - Does not save photos. The closest object's crop is sent to Cloudflare for a description; the whole photo is sent when no object was found or the closest box is under 10% of the photo (usually a sign the detector missed the real object).
 
 The website needs HTTPS for camera access and clipboard access, so use the deployed Cloudflare Pages URL on your phone. The photo picker remains available when camera access is denied or unavailable.
@@ -32,7 +34,7 @@ The Pages Function is `functions/api/identify.js`; its `/api/identify` endpoint 
 
 Every call to `/api/identify` uses Workers AI quota, so the endpoint only answers ClearView itself: browser requests must come from this site, and other callers (the desktop app) must send an `X-ClearView-Client` header. That stops other websites and casual scripts, but a determined person could still copy the header. Cloudflare's Rate Limiting binding isn't available to Pages Functions, so as the real backstop:
 
-1. In the Cloudflare dashboard, go to **Manage account → Notifications** and add a usage or billing alert for Workers AI.
+1. The free plan allows 10,000 Workers AI "neurons" a day (reset at 00:00 UTC, 08:00 Taiwan). No Cloudflare alert for that daily allowance was found, so `.github/workflows/usage-alert.yml` checks today's use every hour and fails (GitHub then emails the repo owner) at 8,000 or if the check itself breaks. It needs two repository secrets: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_ANALYTICS_TOKEN` (a token with only Account Analytics: Read). When the allowance is used up, the app tells readers it works again at 8:00 (Taiwan time).
 2. If you add a custom domain to the site, also add a **Security → WAF → Rate limiting rule** for `POST /api/identify` (for example 20 requests per minute per IP).
 
 The endpoint also limits image uploads to 4 MB and accepts only JPEG, PNG, and WebP.
@@ -50,8 +52,8 @@ This serves the static site and Pages Function locally. For local scans, start W
 ## Limitations
 
 - Browser camera and speech features vary by phone and browser.
-- Text recognition works best with a sharp, upright, evenly lit page; proofread OCR results. Selecting text works in the editable recognized-text area, and the browser reads the selected passage or all text. Text size and letter spacing apply to both the scanner text and object description; speech speed can be adjusted during playback, which resumes from the last word reported by the browser.
-- Read-aloud switches voice for each run of Chinese and English writing, even mid-sentence, because an English voice silently skips Chinese characters. Chinese is read with a 繁體中文 voice when the device has one; if it has none, a message explains how to add one. Some online voices (such as Google's) don't report individual words, so highlighting then moves by phrase rather than word.
+- Text recognition works best with a sharp, upright, evenly lit page; proofread OCR results. Selecting text works in the editable recognized-text area, and the browser reads the selected passage or all text. Text size and letter spacing apply to both the scanner text and object description; speech speed can be changed during playback; reading restarts from the last word reported by the browser once the slider is let go.
+- Read-aloud switches voice for each run of Chinese and English writing, even mid-sentence, because an English voice silently skips Chinese characters. Chinese is read with a 繁體中文 voice when the device has one; if it has none, a message explains how to add one. Some online voices (such as Google's) don't report individual words, so long text is read in sentence-sized pieces and the highlight moves sentence by sentence; this also keeps clear of Chrome cutting those voices off after about 15 seconds.
 - Recognition is an AI estimate and can be wrong, especially for small, obscured, or unusual objects.
 - Cloudflare Workers AI usage may be subject to account limits or charges.
 - The on-device detector knows the 175 objects in `vocabulary.txt`; anything else can only be named by the cloud description of the closest object. See the main README to add objects.

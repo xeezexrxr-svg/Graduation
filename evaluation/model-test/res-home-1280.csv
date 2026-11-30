@@ -1,0 +1,6 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,yellow fruit,no,A yellow fruit with small dots. It is round and smooth.
+pear2.jpg,pear,orange,yellow fruit,no,A yellow fruit. Its color is bright yellow with small dark spots.
+mug.jpg,mug,cup,mug,yes,This is a clear glass mug. It has a grid pattern on its surface and is empty.
+tablet.jpg,tablet,,tablet,yes,This is a tablet computer. It has a white stylus resting on top.
+pen.jpg,pen,,pen,yes,A clear pen. It is transparent and has a clip at the top.

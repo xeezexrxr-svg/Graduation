@@ -268,3 +268,43 @@ class TestNameSentence:
 
         assert js_set("PLURAL_NAMES") == language.PLURAL_NAMES
         assert js_set("UNCOUNTED_NAMES") == language.UNCOUNTED_NAMES
+
+
+class TestCameraRecovery:
+    def test_a_camera_glitch_is_reported_once_and_its_end_too(self, monkeypatch):
+        import numpy as np
+
+        from clearview import camera
+
+        frame = np.zeros((4, 4, 3), dtype=np.uint8)
+        reads = iter([True, False, False, False, True, True])
+
+        class FakeCapture:
+            def __init__(self, index):
+                pass
+
+            def isOpened(self):
+                return True
+
+            def set(self, *args):
+                pass
+
+            def read(self):
+                ok = next(reads, None)
+                if ok is None:
+                    worker.stop()
+                    return False, None
+                return ok, frame if ok else None
+
+            def release(self):
+                pass
+
+        monkeypatch.setattr(camera.cv2, "VideoCapture", FakeCapture)
+        monkeypatch.setattr(camera.time, "sleep", lambda seconds: None)
+        worker = camera.CameraWorker()
+        worker.run()
+        events = []
+        while not worker.events.empty():
+            events.append(worker.events.get())
+        assert [kind for kind, _ in events] == ["ready", "error", "ready", "error"]
+        assert events[2][1] == "Camera is working again."

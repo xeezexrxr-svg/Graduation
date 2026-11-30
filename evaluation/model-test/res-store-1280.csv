@@ -1,0 +1,12 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,The main object is a red apple. It is red with lighter stripes and has a stem.
+pear1.jpg,pear,person,"round, yellowish-orange object",no,"A round, yellowish-orange object is being held by a hand. It appears to be a fruit, possibly a citrus fruit, judging by its color and texture."
+pear2.jpg,pear,person,"round, yellowish-green fruit",no,"A hand holding a round, yellowish-green fruit with visible stem. The fruit is encased in white netting."
+carrot1.jpg,carrot,person,carrot,yes,A bright orange carrot. It is wrapped in clear plastic and held by a hand.
+carrot2.jpg,carrot,orange,candy,no,"This is a bright orange, oblong candy or treat wrapped in clear plastic. It has a green label with yellow text that says “SMILE” and a yellow symbol."
+bread1.jpg,bread,person,packaged rectangular food item,no,"A packaged rectangular food item. The packaging is clear plastic. The visible features include color (light brown/tan), shape (rectangular), and visible layers/texture."
+bread2.jpg,bread,bread,sandwich,no,A sandwich in a clear plastic bag. The sandwich is white and appears to be whole.
+milk.jpg,milk carton,,milk,yes,This is a carton of FreshDelight milk. It is white with a picture of a cow and Chinese text.
+cereal.jpg,cereal box,book,Koko milk chocolate drink,no,This is a box of Koko milk chocolate drink. The box is brown with yellow text and images of milk splashing. Nutritional information is also visible on the box.
+pens.jpg,pen,snack bag,pen,yes,A Pentel EnerGel X pen is in a clear plastic package. The package shows two black pens inside and contains Japanese text.
+toothpaste2.jpg,toothpaste,,Darlie breath strips,no,This is a box of Darlie breath strips. The box is white with pink and purple snowflake designs and images of strawberries and flowers. Chinese characters are printed on the box.

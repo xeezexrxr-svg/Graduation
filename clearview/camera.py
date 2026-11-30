@@ -46,12 +46,20 @@ class CameraWorker(threading.Thread):
             capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
             self.events.put(("ready", "Camera ready. Point it at one object, then choose Identify object."))
 
+            # Say once when frames stop, and again when they come back, so the
+            # status doesn't stay red after a short glitch.
+            failing = False
             while not self.stop_event.is_set():
                 success, frame = capture.read()
                 if not success:
-                    self.events.put(("error", "The camera stopped sending video frames."))
+                    if not failing:
+                        self.events.put(("error", "The camera stopped sending video frames."))
+                        failing = True
                     time.sleep(0.2)
                     continue
+                if failing:
+                    self.events.put(("ready", "Camera is working again."))
+                    failing = False
 
                 with self.frame_lock:
                     self.latest_frame = frame

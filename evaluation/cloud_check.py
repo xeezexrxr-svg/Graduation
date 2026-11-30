@@ -41,6 +41,9 @@ def main():
     parser.add_argument("labels", type=Path)
     parser.add_argument("--out", type=Path, default=PROJECT / "evaluation" / "results-cloud.csv")
     parser.add_argument("--url", help="another /api/identify address, e.g. a test branch with ?model=llama4")
+    parser.add_argument("--frame-side", type=int,
+                        help="first shrink each photo so its longer side is at most this many pixels, "
+                             "as the phone site does (1280)")
     args = parser.parse_args()
     if args.url:
         clearview.analysis.CLOUD_VISION_API_URL = args.url
@@ -55,6 +58,9 @@ def main():
         if frame is None:
             print(f"Skipped: could not open {row['photo']}")
             continue
+        if args.frame_side and max(frame.shape[:2]) > args.frame_side:
+            scale = args.frame_side / max(frame.shape[:2])
+            frame = cv2.resize(frame, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
         chosen = select_closest(detector.detect(frame))
         height, width = frame.shape[:2]
         target = chosen or {"label": "", "coordinates": [0, 0, width, height]}
