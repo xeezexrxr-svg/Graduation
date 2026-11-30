@@ -12,3 +12,11 @@ live cloud, so the daily free allowance was not used. Say "push" to put them liv
 | 4 | Desktop: result headings keep apostrophes right ("Darlie's Toothpaste", not "Darlie'S Toothpaste") | Python's `.title()` capitalises the letter after an apostrophe | New test; ordinary names (Water Bottle, Cell Phone) come out exactly as before; 44 desktop tests pass |
 | 5 | Desktop: a damaged settings file can no longer stop the app starting | A save cut off in the middle of a non-English character (a voice name, say) raised an error nobody caught, so the app crashed instead of using defaults | Reproduced the crash first; new test fails on the old code and passes now; 45 desktop tests pass |
 | 6 | A test now checks that the phone and desktop use the same rules for picking the closest object | Both files say they share these rules (worn items, furniture, YOLO26 names, the 10% small-box limit, the "might be" threshold), but nothing checked it; a change to one copy could silently make the two apps disagree | Checked by hand that they match today; 5 new tests, 49 desktop tests pass |
+
+**Final check:** the whole overnight build in a phone-sized browser (object scan with a
+recorded cloud answer, Try again, page reading of `story-en.png`, ruler view, switching
+screens): no errors and no failed requests. 33 phone tests and 49 desktop tests pass.
+
+**Looked at and left alone:** the detector loading (retries after a failed load), the
+desktop speech, analysis and close code, the desktop settings saving, and the phone's
+reading-aloud and ruler code all behave correctly.
