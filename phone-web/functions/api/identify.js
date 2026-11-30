@@ -53,7 +53,7 @@ const LABEL_ALIASES = new Map([
 // How descriptions open before the name: "This is a", "The main object is a pair of".
 const OPENING = /^(?:(?:the\s+)?main\s+objects?(?:\s+in\s+(?:this|the)\s+(?:photo|image|picture))?\s+(?:is|are)|this\s+is|these\s+are|it\s+is|it's|here\s+is|there\s+is|i\s+see)\s+/i;
 // Packaging around the object: "a plastic bag of tomatoes" is tomatoes.
-const PACKAGING = /^(?:[a-z-]+\s+){0,2}?(?:pair|set|bag|package|pack|packet|box|carton|stack|container|tray|bunch)(?:e?s)?\s+(?:of|containing|filled\s+with|full\s+of)\s+/i;
+const PACKAGING = /^(?:[a-z-]+\s+){0,2}?(?:pair|set|bag|package|pack|packet|box|carton|stack|container|tray|bunch|bundle)(?:e?s)?\s+(?:of|containing|filled\s+with|full\s+of)\s+/i;
 // Packaging that is also on the list: it loses to the product named with it ("toothpaste boxes").
 const PACKAGING_NAMES = new Set(["box", "bag", "plastic bag"]);
 
