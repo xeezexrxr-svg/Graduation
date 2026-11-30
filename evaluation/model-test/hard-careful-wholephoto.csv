@@ -1,0 +1,17 @@
+set,photo,expected,app_said,correct,seconds,description
+home,pear1.jpg,pear,pear,yes,5.910048,A pear. It is yellow with a speckled skin and a few small brown marks; and it is being held in a person's hand.
+home,pear2.jpg,pear,yellow citrus fruit, likely a pomelo,no,6.543254,A yellow citrus fruit; likely a pomelo. It has a large round shape; a bumpy dimpled yellow rind with a few brown spots; and a small stem at the top; held in a person's hand.
+home,mug.jpg,mug,mug,yes,3.906795,A clear glass mug. It has a handle on the right side and a faint checkered pattern on the glass; and it looks empty.
+home,tablet.jpg,tablet,tablet,yes,6.153022,A tablet. It has a dark; switched-off screen in a clear protective case; with a white stylus pen resting along the top edge.
+home,pen.jpg,pen,pen,yes,21.620862,A clear pen. It has a transparent body with a clip on the top and is lying on a textured gray surface.
+store,apple.jpg,apple,apple,yes,5.072002,An apple. It is red with yellow stripes and has a green stem; and it is being held in a person's hand in front of a pile of other apples.
+store,pear1.jpg,pear,mango,no,6.932657,A yellow mango. It is round and smooth with a bright yellow skin covered in tiny light speckles; and it is being held in a hand above a box of fruit wrapped in white netting.
+store,pear2.jpg,pear,pear,yes,4.735744,A pear. It is a round; yellowish-brown fruit with a speckled skin and a small stem in the middle; held in a person's hand above a box of netted fruit.
+store,carrot1.jpg,carrot,carrot,yes,14.775954,A bag of carrots. They are bright orange and wrapped in clear plastic with a twist-pull label at the top.
+store,carrot2.jpg,carrot,carrot,yes,5.319792,A bag of carrots. It is a clear plastic bag holding two large orange carrots; with a green "Smile Farmer" label on the front.
+store,bread1.jpg,bread,bread,yes,7.101489,A package of sliced white bread. It is in a clear plastic bag with a white price label showing a discount; and the bread slices are light golden-brown.
+store,bread2.jpg,bread,loaf,no,6.367657,A loaf of white bread. It is wrapped in clear plastic with a brown crust around the edges and a price label on the side; sitting on a wooden slatted shelf.
+store,milk.jpg,milk carton,milk carton,yes,5.415343,A milk carton. It is a white box with a white screw cap; a blue "Fresh Delight" logo; gold and blue labels; and a picture of a black-and-white cow on the front.
+store,cereal.jpg,cereal box,cereal box,yes,37.129343,A cereal box. It is a brown Nestlé Koko Krunch box showing a yellow cartoon koala and a bowl of chocolate cereal pieces in milk.
+store,pens.jpg,pen,pen,yes,6.242306,A package of two black gel pens. They are Pentel EnerGel-X 0.5 mm pens in a pink and clear plastic blister pack; held in a hand.
+store,toothpaste2.jpg,toothpaste,toothpaste,yes,5.855154,A box of toothpaste. It is a white DARLIE box with a green logo; pink flowers; and stars; stacked on top of other boxes.
