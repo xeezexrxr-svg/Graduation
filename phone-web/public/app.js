@@ -1024,6 +1024,34 @@ function splitByLanguage(text, from = 0) {
   return runs;
 }
 
+// Cuts a long run into sentence-sized pieces, each read as its own utterance.
+// Online voices (Chrome's Google voices, used here for Chinese) report no word
+// positions, so the highlight can only move when a new piece starts; and Chrome
+// cuts those voices off after about 15 seconds of one utterance. Each piece is at
+// most about 11-13 seconds at the slowest speech speed.
+const SPEECH_PIECE_CHARS = { latin: 120, chinese: 40 };
+const SPEECH_PIECE_END = /[.!?;。！？；\n]+\s*/gu;
+
+function splitIntoSpeechPieces(text, run) {
+  const limit = run.chinese ? SPEECH_PIECE_CHARS.chinese : SPEECH_PIECE_CHARS.latin;
+  const pieces = [];
+  let start = run.start;
+  while (start < run.end) {
+    let end = Math.min(run.end, start + limit);
+    if (end < run.end) {
+      // Cut after the last sentence end that fits, else at the last space, else hard.
+      const part = text.slice(start, end);
+      let cut = 0;
+      for (const match of part.matchAll(SPEECH_PIECE_END)) cut = match.index + match[0].length;
+      if (!cut) cut = part.lastIndexOf(" ") + 1;
+      if (cut > 0) end = start + cut;
+    }
+    if (text.slice(start, end).trim()) pieces.push({ start, end, chinese: run.chinese });
+    start = end;
+  }
+  return pieces;
+}
+
 // The reader's chosen voice is used unless it can't speak the run's language.
 function voiceForRun(run, chosenVoice) {
   const chosenSpeaksChinese = /^zh/i.test(chosenVoice?.lang || "");
@@ -1091,10 +1119,10 @@ function startSpeechUtterance(state, offset, requestId) {
   state.offset = offset;
   activeSpeechState = state;
   const isCurrent = () => requestId === speechRequestId && activeSpeechMode === state.mode;
-  const runs = splitByLanguage(state.text, offset);
+  const runs = splitByLanguage(state.text, offset).flatMap((run) => splitIntoSpeechPieces(state.text, run));
   let chineseWithoutVoice = false;
 
-  // One utterance per language run; the browser plays them in order.
+  // One utterance per sentence-sized piece of each language run; the browser plays them in order.
   runs.forEach((run, index) => {
     const utterance = new SpeechSynthesisUtterance(state.text.slice(run.start, run.end));
     utterance.rate = Number(speechRateInput.value);
@@ -1696,7 +1724,11 @@ voiceChoice.addEventListener("change", () => {
 
 fontSizeInput.addEventListener("input", updateFontSizePreference);
 letterSpacingInput.addEventListener("input", updateLetterSpacingPreference);
-speechRateInput.addEventListener("input", updateReadingSpeechRate);
+// While the slider moves, only the shown speed changes; speech restarts once it's let go.
+speechRateInput.addEventListener("input", () => {
+  document.querySelector("#speechRateValue").value = `${Number(speechRateInput.value).toFixed(1)}×`;
+});
+speechRateInput.addEventListener("change", updateReadingSpeechRate);
 fontSizeInput.addEventListener("input", refreshRuler);
 letterSpacingInput.addEventListener("input", refreshRuler);
 lineSpacingInput.addEventListener("input", updateLineSpacingPreference);
