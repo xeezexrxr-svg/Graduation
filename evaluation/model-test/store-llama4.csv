@@ -1,0 +1,28 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,"An apple. It is red and yellow, and has a green stem."
+banana.jpg,banana,banana,banana,yes,Bananas. They are yellow and in a plastic bag.
+pear1.jpg,pear,person,yellowish-brown fruit,no,A yellowish-brown fruit. It is round and has small water droplets on its surface.
+pear2.jpg,pear,bread,pear,yes,A pear. It is yellow and has a brown stem.
+orange1.jpg,orange,orange,orange,yes,An orange. It is round and orange in colour.
+orange2.jpg,orange,orange,orange,yes,"An orange. It is round, orange in colour and has a small stem on top, and is being held by a hand."
+carrot1.jpg,carrot,vase,orange ice lolly,no,An orange ice lolly. It is wrapped in clear plastic and has a white stick handle.
+carrot2.jpg,carrot,orange,carrot,yes,A carrot. It is orange and wrapped in clear plastic with a green label.
+broccoli1.jpg,broccoli,basket,broccoli,yes,A broccoli. It is green and packaged in a clear plastic container with a barcode label.
+broccoli2.jpg,broccoli,broccoli,broccoli,yes,Broccoli. It is green and in a clear plastic container.
+tomato.jpg,tomato,glass,tomato,yes,A package of tomatoes. It contains four red tomatoes in a clear plastic bag with a blue label.
+bread1.jpg,bread,person,loaf,no,A loaf of bread. It is wrapped in clear plastic with a white and yellow label on it.
+bread2.jpg,bread,bread,loaf,no,A loaf of white bread. It is wrapped in clear plastic with a white label on it.
+hotdog-bun.jpg,bread,,bun,no,A bun. It is wrapped in plastic with a sticker showing a price and has green toppings.
+milk.jpg,milk carton,,milk,yes,A carton of milk. It is white with a white cap and has Chinese writing and a cow picture on it.
+yogurt.jpg,yogurt,refrigerator,yogurt,yes,A container of yogurt. It is blue and white with Chinese writing and has a white lid.
+cereal.jpg,cereal box,book,cereal box,yes,A cereal box. It is brown with green and white text and images of cereal and chocolate.
+chips.jpg,snack bag,snack bag,chips,no,"A bag of potato chips. It is brown with a red and yellow logo that says ""Lays"" and has Chinese writing and a picture of food on it."
+chocolate.jpg,chocolate bar,milk carton,chocolate bar,yes,A Hershey's Cookies 'N' Creme chocolate bar. It is in a yellow and blue wrapper with a picture of the white chocolate bar with dark brown chunks.
+noodles.jpg,noodles,snack bag,An Sung noodle soup,no,A package of An Sung noodle soup. It is white and orange with a photo of noodles in a bowl and foreign writing.
+pens.jpg,pen,snack bag,pen,yes,A pack of Pentel EnerGel-X pens. The pack contains three black pens with 0.5 mm tips.
+scissors.jpg,scissors,scissors,scissors,yes,A pair of scissors. They have green handles and stainless steel blades.
+batteries.jpg,battery,snack bag,battery,yes,"A pack of Energizer MAX AAA batteries. There are 6 batteries in the pack, which is labelled as a ""SUPER SAVER PACK"" and has a 10-year shelf life."
+toothbrush1.jpg,toothbrush,credit card,toothbrush,yes,A toothbrush. It is green and gold with white bristles.
+toothbrush2.jpg,toothbrush,,,no,(cloud failed: The read operation timed out)
+toothpaste1.jpg,toothpaste,cereal box,toothpaste,yes,"Toothpaste boxes. They are mostly Colgate brand, with Chinese writing and red, white, and blue colours."
+toothpaste2.jpg,toothpaste,,toothpaste,yes,"Toothpaste boxes. They are white with pink flowers and blue and white writing, and have a green logo with a man's face and the word ""DARLIE""."

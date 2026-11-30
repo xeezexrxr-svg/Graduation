@@ -1,0 +1,6 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,lemon,no,"A lemon. It is a yellow citrus fruit with a bumpy peel covered in small pale dots and a few brown marks, held in a person's hand."
+pear2.jpg,pear,orange,yellow grapefruit,no,"A yellow grapefruit. It has a round, dimpled peel covered in tiny pale speckles, with a small brown stem at the top, and it is being held in a hand."
+mug.jpg,mug,cup,mug,yes,"A glass mug. It is clear with a light blue tint and a checkered pattern, and it has a handle on the right side."
+tablet.jpg,tablet,,tablet,yes,"A tablet. It has a dark, off screen set in a clear protective case, with a white stylus pen attached along the top edge."
+pen.jpg,pen,,pen,yes,"A clear pen. It has a transparent body and a silver metal clip near the top, lying on a dark textured surface."

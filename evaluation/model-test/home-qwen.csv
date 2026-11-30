@@ -1,0 +1,23 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,lemon,no,"A lemon. It is a yellow citrus fruit with a bumpy, dotted skin and a few small brown marks, held in a person's hand."
+pear2.jpg,pear,orange,yellow grapefruit,no,"A yellow grapefruit. It has a round, bumpy peel covered in small pale dots and a short brown stem at the top, and it is being held in a person's hand."
+mouse.jpg,computer mouse,computer mouse,mouse,yes,"A computer mouse. It is black with a silver scroll wheel and side buttons, used to move the pointer on a computer screen."
+water-bottle.jpg,water bottle,bottle,water bottle,yes,"A water bottle. It has a clear body with a light blue flip-top lid, is partly filled with water, and has white time-based motivational text printed on it."
+mug.jpg,mug,cup,cup,no,(cloud failed: The read operation timed out)
+scissors.jpg,scissors,scissors,scissors,yes,"A pair of scissors. They have long silver metal blades marked ""STAINLESS STEEL"" and black plastic handles, lying on a dark patterned surface."
+wallet-closed.jpg,wallet,suitcase,wallet,yes,A wallet. It is dark gray with a pebbled texture on the top and a geometric diamond pattern on the bottom.
+wallet-open.jpg,wallet,keyboard,wallet,yes,"A black leather wallet. It is open and holds several cards in its slots, including a blue card, an orange debit card, and a green card."
+laptop.jpg,laptop,person,laptop,yes,A laptop. It is dark grey with a winged logo in the middle and a screw in each corner.
+tablet.jpg,tablet,,tablet,yes,"A tablet computer. It has a dark, switched-off screen in a clear protective case with yellowed corners, and a white stylus pen is resting across the top."
+eggs.jpg,egg,,egg,yes,An egg tray. It is a clear plastic carton with many empty compartments and two white eggs with red stamped codes sitting in the bottom right.
+fan.jpg,fan,plate,fan,yes,"A white Philips pedestal fan. It has a round wire grille with the ""PHILIPS"" logo in the centre, a tall white pole, and a round white base."
+light-bulbs.jpg,light bulb,cake,ceiling light fixture,yes,"A ceiling light fixture. It has a white scalloped base with three glass shades, two of which hold brightly lit bulbs and one holds an unlit white bulb."
+fridge.jpg,refrigerator,refrigerator,refrigerator,yes,(cloud failed: The read operation timed out)
+glasses1.jpg,glasses,tissue box,tissue box,no,(cloud failed: The read operation timed out)
+glasses2.jpg,glasses,,glasses,yes,"A pair of eyeglasses. They have thin silver metal frames and clear lenses, lying on a dark dotted surface."
+eraser.jpg,eraser,remote control,eraser,yes,"An eraser. It is a Faber-Castell ""Dust-Free"" eraser with a dark green label and a white eraser body showing at the bottom."
+pen.jpg,pen,,pen,yes,"A clear plastic pen. It has a transparent body and a metal clip on the top, lying on a dark textured surface."
+ruler.jpg,ruler,,ruler,yes,"A clear plastic ruler. It has black measurement marks and numbers from 1 to 15 along its edge, and it is lying on a dark textured surface."
+hanger.jpg,hanger,bed,hanger,yes,"A coat hanger. It is a thin pink wire hanger with a hook at the bottom, lying on a white bed sheet."
+chair.jpg,chair,chair,chair,yes,"A chair. It is bright orange with a curved backrest and a matching orange frame, seen from above."
+banknote.jpg,banknote,person,person,no,(cloud failed: The read operation timed out)

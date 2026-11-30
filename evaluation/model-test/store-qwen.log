@@ -1,0 +1,30 @@
+apple.jpg          yes  apple
+banana.jpg         yes  banana
+pear1.jpg          no   kiwifruit
+pear2.jpg          yes  pear
+orange1.jpg        yes  orange
+orange2.jpg        yes  orange
+carrot1.jpg        yes  carrot
+carrot2.jpg        yes  carrot
+broccoli1.jpg      yes  broccoli
+broccoli2.jpg      yes  broccoli
+tomato.jpg         yes  tomato
+bread1.jpg         yes  bread
+bread2.jpg         no   loaf
+hotdog-bun.jpg     yes  bread
+milk.jpg           no   
+yogurt.jpg         no   tub
+cereal.jpg         yes  cereal box
+chips.jpg          no   chips
+chocolate.jpg      yes  chocolate bar
+noodles.jpg        no   snack bag
+pens.jpg           yes  pen
+scissors.jpg       yes  scissors
+batteries.jpg      yes  battery
+toothbrush1.jpg    yes  toothbrush
+toothbrush2.jpg    no   
+toothpaste1.jpg    yes  toothpaste
+toothpaste2.jpg    yes  toothpaste
+
+App's answer correct: 20/27 (74%)
+Details: evaluation\model-test\store-qwen.csv

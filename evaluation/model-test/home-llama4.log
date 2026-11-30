@@ -1,0 +1,25 @@
+pear1.jpg          no   lemon
+pear2.jpg          no   apple
+mouse.jpg          yes  mouse
+water-bottle.jpg   yes  water bottle
+mug.jpg            no   cup
+scissors.jpg       yes  scissors
+wallet-closed.jpg  yes  wallet
+wallet-open.jpg    yes  wallet
+laptop.jpg         yes  laptop
+tablet.jpg         no   iPad
+eggs.jpg           yes  egg
+fan.jpg            yes  fan
+light-bulbs.jpg    no   cake
+fridge.jpg         yes  refrigerator
+glasses1.jpg       yes  glasses
+glasses2.jpg       yes  glasses
+eraser.jpg         yes  eraser
+pen.jpg            yes  pen
+ruler.jpg          yes  ruler
+hanger.jpg         yes  hanger
+chair.jpg          no   lamp
+banknote.jpg       yes  banknote
+
+App's answer correct: 16/22 (73%)
+Details: evaluation\model-test\home-llama4.csv
