@@ -1,5 +1,6 @@
 """Spotting Chinese text, so it can be read with a Chinese voice, and wording object names."""
 import re
+import string
 
 CHINESE_CHARACTER = re.compile(r"[㐀-鿿豈-﫿]")
 LATIN_LETTER = re.compile(r"[A-Za-z]")
@@ -53,3 +54,9 @@ def name_sentence(label, unsure=False):
     if name in UNCOUNTED_NAMES:
         return f"This {verb} {label}."
     return f"This {verb} {'an' if name[:1] in 'aeiou' else 'a'} {label}."
+
+
+def display_title(name):
+    """Title Case for the result heading. str.title() capitalises after an
+    apostrophe ("Darlie'S Toothpaste"); capwords doesn't."""
+    return string.capwords(name)

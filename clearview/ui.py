@@ -17,7 +17,7 @@ from .config import (
     UNSURE_BELOW,
 )
 from .deps import Image, ImageTk, cv2
-from .language import name_sentence
+from .language import display_title, name_sentence
 from .palette import APP_COLOR_PRESETS, DEFAULT_APP_COLOR, PALETTE
 from .speech import SpeechWorker
 from .storage import SAVED_SETTINGS, load_descriptions, load_settings, save_settings
@@ -1054,7 +1054,7 @@ class DyslexiaCameraApp:
         if other_labels:
             description += f" I can also see: {', '.join(other_labels)}."
         self._set_description(description)
-        title = (cloud_product or cloud_label or label).title()
+        title = display_title(cloud_product or cloud_label or label)
         self.object_name.configure(text=f"{title}?" if unsure else title)
         self.confidence_label.configure(text=f"AI confidence: {confidence:.0%}")
         if cloud_error:
@@ -1085,7 +1085,7 @@ class DyslexiaCameraApp:
             cv2.rectangle(display_frame, (x1, y1), (x2, y2), (143, 79, 31), 3)
             cv2.putText(
                 display_frame,
-                f"{label.title()} {confidence:.0%}",
+                f"{display_title(label)} {confidence:.0%}",
                 (x1, max(28, y1 - 10)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.8,

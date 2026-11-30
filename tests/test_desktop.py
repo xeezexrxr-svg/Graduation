@@ -308,3 +308,9 @@ class TestCameraRecovery:
             events.append(worker.events.get())
         assert [kind for kind, _ in events] == ["ready", "error", "ready", "error"]
         assert events[2][1] == "Camera is working again."
+
+
+class TestDisplayTitle:
+    def test_apostrophes_stay_lower_case(self):
+        assert language.display_title("darlie's toothpaste") == "Darlie's Toothpaste"
+        assert language.display_title("water bottle") == "Water Bottle"
