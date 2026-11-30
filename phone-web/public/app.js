@@ -1234,8 +1234,8 @@ async function getTextOcrWorker(language = selectedOcrLanguage()) {
       OCR_LANGUAGES[language].codes,
       1,
       {
-        workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/worker.min.js",
-        corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@6",
+        workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js",
+        corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2",
         langPath: "https://tessdata.projectnaptha.com/4.0.0",
         gzip: true,
         logger: updateOcrProgress,
