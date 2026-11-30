@@ -320,3 +320,40 @@ class TestDisplayTitle:
     def test_apostrophes_stay_lower_case(self):
         assert language.display_title("darlie's toothpaste") == "Darlie's Toothpaste"
         assert language.display_title("water bottle") == "Water Bottle"
+
+
+class TestPhoneAndDesktopRulesMatch:
+    """detection.py says the phone applies the same rules in detector.js; keep the copies equal."""
+
+    script = (config.APP_DIR / "phone-web" / "public" / "detector.js").read_text(encoding="utf-8")
+
+    def js_set(self, name):
+        import re
+
+        body = re.search(rf"const {name} = new Set\(\[(.*?)\]\);", self.script, re.S).group(1)
+        return set(re.findall(r'"([^"]+)"', body))
+
+    def js_number(self, name):
+        import re
+
+        return float(re.search(rf"const {name} = ([\d.]+);", self.script).group(1))
+
+    def test_worn_items_and_surfaces(self):
+        assert self.js_set("WORN_ITEMS") == det.WORN_ITEMS
+        assert self.js_set("SURFACES") == det.SURFACES
+
+    def test_yolo26_names(self):
+        import re
+
+        body = re.search(r"const COCO_TO_EVERYDAY = new Map\(\[(.*?)\]\);", self.script, re.S).group(1)
+        assert dict(re.findall(r'\["([^"]+)", "([^"]+)"\]', body)) == det.COCO_TO_EVERYDAY
+
+    def test_thresholds(self):
+        assert self.js_number("SMALL_BOX_SHARE") == det.SMALL_BOX_SHARE
+        assert self.js_number("SAME_OBJECT_IOU") == det.SAME_OBJECT_IOU
+
+    def test_unsure_wording_threshold(self):
+        import re
+
+        app_script = (config.APP_DIR / "phone-web" / "public" / "app.js").read_text(encoding="utf-8")
+        assert float(re.search(r"const UNSURE_BELOW = ([\d.]+);", app_script).group(1)) == config.UNSURE_BELOW
