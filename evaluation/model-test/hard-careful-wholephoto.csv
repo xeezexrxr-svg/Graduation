@@ -1,6 +1,6 @@
 set,photo,expected,app_said,correct,seconds,description
 home,pear1.jpg,pear,pear,yes,5.910048,A pear. It is yellow with a speckled skin and a few small brown marks; and it is being held in a person's hand.
-home,pear2.jpg,pear,yellow citrus fruit, likely a pomelo,no,6.543254,A yellow citrus fruit; likely a pomelo. It has a large round shape; a bumpy dimpled yellow rind with a few brown spots; and a small stem at the top; held in a person's hand.
+home,pear2.jpg,pear,"yellow citrus fruit, likely a pomelo",no,6.543254,A yellow citrus fruit; likely a pomelo. It has a large round shape; a bumpy dimpled yellow rind with a few brown spots; and a small stem at the top; held in a person's hand.
 home,mug.jpg,mug,mug,yes,3.906795,A clear glass mug. It has a handle on the right side and a faint checkered pattern on the glass; and it looks empty.
 home,tablet.jpg,tablet,tablet,yes,6.153022,A tablet. It has a dark; switched-off screen in a clear protective case; with a white stylus pen resting along the top edge.
 home,pen.jpg,pen,pen,yes,21.620862,A clear pen. It has a transparent body with a clip on the top and is lying on a textured gray surface.

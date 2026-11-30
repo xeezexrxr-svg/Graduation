@@ -62,6 +62,8 @@ test("openings like 'This is a' and 'A pair of' are not taken as the name", () =
   assert.equal(normalizeLabel("This is a dust-free eraser from Faber-Castell."), "eraser");
   assert.equal(normalizeLabel("A pair of silver-framed eyeglasses. The lenses are clear."), "glasses");
   assert.equal(normalizeLabel("The main object is a pair of scissors. They are black."), "scissors");
+  assert.equal(normalizeLabel("The photo shows a large, round, yellow fruit."), "large, round, yellow fruit");
+  assert.equal(normalizeLabel("A yellow citrus fruit, likely a pomelo. It has a large round shape."), "yellow citrus fruit");
   assert.equal(normalizeLabel("A bundle of carrots. They are bright orange and wrapped in clear plastic."), "carrot");
   assert.equal(normalizeLabel("This is a clear plastic egg carton containing two eggs."), "egg");
 });

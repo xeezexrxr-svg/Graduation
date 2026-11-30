@@ -91,6 +91,10 @@ let stopCameraWatch = null;
 let stopTextCameraWatch = null;
 // The last scan of the current photo, so "Not right? Try again" can look again.
 let lastScan = null;
+// Counts scans and photo changes. A scan that finishes after a newer photo or
+// scan (a slow "Try again", then a new photo) drops its answer instead of
+// showing it under the wrong photo.
+let scanRun = 0;
 // Results from this visit, newest first. Kept in memory only, never saved.
 const recentScans = [];
 const RECENT_SCANS_KEPT = 10;
@@ -182,9 +186,12 @@ function showSelectedImage(blob) {
   photoPreview.hidden = false;
   cameraVideo.hidden = true;
   cameraPlaceholder.hidden = true;
+  scanRun += 1;
   scanButton.disabled = false;
+  scanButton.textContent = "Identify object";
   lastScan = null;
   retryButton.hidden = true;
+  retryButton.disabled = false;
 }
 
 // Light, zoom and tap-to-focus, on phones whose camera offers them to websites
@@ -337,7 +344,9 @@ async function startCamera() {
     stopCamera();
     releaseSelectedImage();
     selectedImage = null;
+    scanRun += 1;
     scanButton.disabled = true;
+    scanButton.textContent = "Identify object";
     cameraPlaceholder.hidden = true;
     photoPreview.hidden = true;
     cameraStream = await navigator.mediaDevices.getUserMedia({
@@ -1477,6 +1486,9 @@ async function scanImage({ again = false } = {}) {
     setStatus("Capture a photo or choose one before scanning.", "error");
     return;
   }
+  const run = ++scanRun;
+  const image = selectedImage;
+  const outdated = () => run !== scanRun;
   stopReading();
   scanButton.disabled = true;
   retryButton.disabled = true;
@@ -1491,15 +1503,16 @@ async function scanImage({ again = false } = {}) {
       detected = lastScan.detected;
     } else {
       try {
-        detected = await detectObjects(selectedImage);
+        detected = await detectObjects(image);
       } catch (error) {
         console.error("On-device object detection failed; describing the whole photo", error);
       }
+      if (outdated()) return;
     }
 
     // 2. Ask the cloud about the closest one; if that fails, use the on-device name.
     if (!again) setStatus("Describing the closest object…");
-    const upload = detected.closest && !again ? await cropDetection(selectedImage, detected.closest) : selectedImage;
+    const upload = detected.closest && !again ? await cropDetection(image, detected.closest) : image;
     let payload = {};
     let describedOnline = true;
     try {
@@ -1509,6 +1522,7 @@ async function scanImage({ again = false } = {}) {
       console.error("Online description failed; using the on-device name", error);
       describedOnline = false;
     }
+    if (outdated()) return;
 
     // 3. Show it and say how sure we are.
     const result = buildResult(payload, detected);
@@ -1530,11 +1544,14 @@ async function scanImage({ again = false } = {}) {
     resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
     if (autoReadInput.checked) readAloud();
   } catch (error) {
-    setStatus(error.message || "Could not identify that photo. Please try again.", "error");
+    if (!outdated()) setStatus(error.message || "Could not identify that photo. Please try again.", "error");
   } finally {
-    scanButton.disabled = false;
-    retryButton.disabled = false;
-    scanButton.textContent = "Identify object";
+    // An outdated scan leaves the buttons to the newer photo or scan.
+    if (!outdated()) {
+      scanButton.disabled = false;
+      retryButton.disabled = false;
+      scanButton.textContent = "Identify object";
+    }
   }
 }
 

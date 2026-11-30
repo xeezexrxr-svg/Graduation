@@ -51,7 +51,7 @@ const LABEL_ALIASES = new Map([
   ["eyeglasses", "glasses"],
 ]);
 // How descriptions open before the name: "This is a", "The main object is a pair of".
-const OPENING = /^(?:(?:the\s+)?main\s+objects?(?:\s+in\s+(?:this|the)\s+(?:photo|image|picture))?\s+(?:is|are)|this\s+is|these\s+are|it\s+is|it's|here\s+is|there\s+is|i\s+see)\s+/i;
+const OPENING = /^(?:(?:the\s+)?main\s+objects?(?:\s+in\s+(?:this|the)\s+(?:photo|image|picture))?\s+(?:is|are)|this\s+is|these\s+are|it\s+is|it's|here\s+is|there\s+is|i\s+see|(?:the\s+|this\s+)?(?:photo|image|picture)\s+shows)\s+/i;
 // Packaging around the object: "a plastic bag of tomatoes" is tomatoes.
 const PACKAGING = /^(?:[a-z-]+\s+){0,2}?(?:pair|set|bag|package|pack|packet|box|carton|stack|container|tray|bunch|bundle)(?:e?s)?\s+(?:of|containing|filled\s+with|full\s+of)\s+/i;
 // Packaging that is also on the list: it loses to the product named with it ("toothpaste boxes").
@@ -137,6 +137,9 @@ export function normalizeLabel(answer) {
     .replace(/^(?:a|an|the)\s+/i, "")
     .replace(PACKAGING, "")
     .replace(/[.!?].*$/, "")
+    // A guess after the name stays in the description, not the name
+    // ("yellow citrus fruit, likely a pomelo" → "yellow citrus fruit").
+    .replace(/\s*[,;(]\s*(?:likely|probably|possibly|perhaps|maybe)\b.*$/i, "")
     // Keep the name, not what follows it ("bus parked on a street" → "bus").
     .replace(/\s+(?:parked|sitting|lying|standing|placed|resting|held|holding|containing|wrapped|made|being|that|which|with|on|in|at|of|for|from|next|near|is|are|used)\b.*$/i, "");
   const known = knownNameIn(phrase);
@@ -283,7 +286,7 @@ export function parseRecognition(answer) {
 // Browsers always send Origin on POST: it must be this site, which blocks
 // other websites from borrowing the API. Non-browser callers (the desktop
 // app) must identify themselves. This stops casual misuse, not a determined
-// attacker; set a usage alert in the Cloudflare dashboard as the real backstop.
+// attacker; the hourly usage alert (.github/workflows/usage-alert.yml) is the real backstop.
 export const CLIENT_HEADER = "X-ClearView-Client";
 
 export function isAllowedCaller(request) {
