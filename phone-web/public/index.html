@@ -78,7 +78,7 @@
             <img id="photoPreview" alt="Photo selected for object identification" hidden>
             <div class="camera-placeholder" id="cameraPlaceholder">
               <p>Start the camera or choose a photo</p>
-              <span class="camera-hint">Hold the item you want named closest to the lens</span>
+              <span class="camera-hint">Hold the item closest to the lens</span>
             </div>
             <!-- Shown while the camera is on, so the advice is there while aiming. -->
             <p class="camera-tip" id="cameraTip" role="status" hidden>Fit the whole item in. Hold still.</p>
@@ -103,14 +103,14 @@
             <input type="checkbox" id="autoCapture">
             <span>Auto photo: take it by itself when the picture is sharp</span>
           </label>
-          <p class="status-message" id="scanStatus" role="status" aria-live="polite">Allow camera access, or choose a photo to begin.</p>
+          <p class="status-message" id="scanStatus" role="status" aria-live="polite"></p>
         </section>
 
         <section class="result-slab" aria-labelledby="result-title">
           <h2 class="visually-hidden" id="result-title">Result</h2>
 
           <div class="result-content" id="resultContent">
-            <p class="empty-result">Scan something and its name and description appear here, ready to read aloud.</p>
+            <p class="empty-result">Your result appears here.</p>
           </div>
           <div class="reading-actions">
             <button class="button button-primary" id="readButton" type="button" disabled>Read aloud</button>
@@ -123,14 +123,14 @@
             <ol class="history-list" id="historyList"></ol>
           </details>
         </section>
-        <p class="privacy-note">Your phone finds the object first. Then a photo of it is sent online to describe it. Sometimes the whole photo is sent. Photos are not saved.</p>
+        <p class="privacy-note">A photo of the object is sent online to be described. Photos are not saved.</p>
       </div>
       </div>
 
       <section id="textScannerScreen" class="app-screen" aria-labelledby="text-scanner-title" hidden>
         <section class="intro">
           <h1 id="text-scanner-title">Read a page</h1>
-          <p>Photograph printed English or Chinese text, then listen to it, copy it, or pick out just the part you need.</p>
+          <p>Photograph printed text and listen to it.</p>
         </section>
 
         <section class="text-scanner" aria-label="Scan and read text">
@@ -156,7 +156,6 @@
             <img id="textPhotoPreview" alt="Photo selected for text scanning" hidden>
             <div class="camera-placeholder" id="textCameraPlaceholder">
               <p>Start the camera or choose a page photo</p>
-              <span class="camera-hint">Keep the text in focus and avoid glare</span>
             </div>
             <p class="camera-tip" id="textCameraTip" role="status" hidden>Fit the page in. Hold still.</p>
             <!-- Light and zoom, shown only when the phone's camera offers them. -->
@@ -177,11 +176,8 @@
               Scan text
             </button>
           </div>
-          <p class="text-scanner-help">
-            Text is read on your phone. The language files download on first use, then stay saved in your browser.
-          </p>
           <label class="recognized-text-label" for="recognizedText">
-            Recognized text <span>Tip: select some words to read or copy just those. In Ruler view, tap a word to hear it.</span>
+            Recognized text
           </label>
           <textarea
             id="recognizedText"
@@ -190,7 +186,7 @@
             spellcheck="false"
             autocomplete="off"
             autocapitalize="off"
-            placeholder="Your scanned text will appear here. You can edit it and select any word or passage."
+            placeholder="Your text appears here."
             aria-describedby="textScanStatus"
           ></textarea>
           <div
@@ -213,9 +209,7 @@
               Ruler view
             </button>
           </div>
-          <p class="status-message" id="textScanStatus" role="status" aria-live="polite">
-            Start the camera or choose a photo to scan text.
-          </p>
+          <p class="status-message" id="textScanStatus" role="status" aria-live="polite"></p>
         </section>
       </section>
 
