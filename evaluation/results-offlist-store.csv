@@ -1,0 +1,5 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+heater1.jpg,heater,sticky notes,fan,no,This is a white and silver electric fan with orange accents. It has a circular fan head with thin spokes and a circular orange logo that says “SPT Carbon Heater”. It sits on a white base with an orange accent and rests on a green mat.
+heater2.jpg,heater,plate,fan,no,"This is a white fan base. It has a central knob for speed control, a fan head with visible blades, and a yellow label with Japanese text."
+heater3.jpg,heater,plate,fan,no,This is a white Heran fan with a black circular grille. It has two round knobs on the base and price tags below it.
+night-light.jpg,night light,cup,pink Max Star LED lightbulb,no,"The main object is a pink Max Star LED lightbulb in its packaging. The packaging is primarily pink and features images of the lightbulb in different colors (white, pink, orange, yellow) and Chinese text."
