@@ -711,6 +711,26 @@ function renderTextReadingPreview(text) {
   attachRuler();
 }
 
+// True when the element fills at least half of the window, or half of itself
+// is in it (a short element), i.e. the reader is looking at it.
+function mostlyOnScreen(element) {
+  const box = element.getBoundingClientRect();
+  const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+  return box.height > 0 && shown >= Math.min(box.height, window.innerHeight) / 2;
+}
+
+// Scrolls only `container` (never the page) so that `element` inside it shows.
+function scrollWithin(container, element) {
+  const outer = container.getBoundingClientRect();
+  const inner = element.getBoundingClientRect();
+  let by = 0;
+  if (inner.top < outer.top) by = inner.top - outer.top - 8;
+  else if (inner.bottom > outer.bottom) by = inner.bottom - outer.bottom + 8;
+  if (by) {
+    container.scrollBy({ top: by, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+
 function updateTextReadingBoundary(charIndex) {
   const word = textPreviewWords.find((item) => charIndex >= item.start && charIndex < item.end)
     ?? textPreviewWords.find((item) => item.start >= charIndex);
@@ -723,7 +743,7 @@ function updateTextReadingBoundary(charIndex) {
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
   if (!followWithRuler(word)) {
-    word.element.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    scrollWithin(textReadingPreview, word.element);
   }
 }
 
@@ -965,7 +985,11 @@ function updateSpeechBoundary(charIndex) {
   activeWord = word;
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
-  word.element.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  // Follow the voice only while the reader is looking at the result: scrolled
+  // away (to Reading preferences, say), the page stays where they put it.
+  if (mostlyOnScreen(resultContent)) {
+    word.element.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
 }
 
 function findChineseVoice() {
