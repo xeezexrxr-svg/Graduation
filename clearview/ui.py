@@ -67,7 +67,9 @@ class DyslexiaCameraApp:
         self.font_size = tk.IntVar(value=22)
         self.bold_reading_text = tk.BooleanVar(value=False)
         self.app_color_choice = tk.StringVar(value=DEFAULT_APP_COLOR)
-        self.letter_spacing = tk.IntVar(value=0)
+        # One thin space is 23-41% of a letter in the offered fonts: the nearest step to
+        # the 35% the British Dyslexia Association Style Guide (2023) recommends.
+        self.letter_spacing = tk.IntVar(value=1)
         self.line_spacing = tk.IntVar(value=8)
         self.speech_rate = tk.DoubleVar(value=1.0)
         self.volume = tk.IntVar(value=100)

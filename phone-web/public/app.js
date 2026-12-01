@@ -1698,9 +1698,16 @@ function updateFontSizePreference() {
   recognizedText.style.fontSize = fontSize;
   textReadingPreview.style.fontSize = fontSize;
 }
+// Letter spacing is set as a share of the font's average letter width, the way
+// the British Dyslexia Association's Dyslexia Style Guide (2023) gives it:
+// "ideally around 35% of the average letter width". Widths measured in Chrome
+// (lowercase letters, weighted by how often they occur in English).
+const AVERAGE_LETTER_WIDTH_EM = { atkinson: 0.48, lexend: 0.53, opendyslexic: 0.77 };
+
 function updateLetterSpacingPreference() {
-  const spacing = Number(letterSpacingInput.value) * 0.025;
-  document.querySelector("#letterSpacingValue").value = letterSpacingInput.value;
+  const letterWidth = AVERAGE_LETTER_WIDTH_EM[readingFontInput.value] ?? AVERAGE_LETTER_WIDTH_EM.atkinson;
+  const spacing = (Number(letterSpacingInput.value) / 100) * letterWidth;
+  document.querySelector("#letterSpacingValue").value = `${letterSpacingInput.value}%`;
   resultContent.style.letterSpacing = `${spacing}em`;
   recognizedText.style.letterSpacing = `${spacing}em`;
   textReadingPreview.style.letterSpacing = `${spacing}em`;
@@ -1713,6 +1720,7 @@ function updateLineSpacingPreference() {
 }
 function updateReadingFont() {
   document.documentElement.dataset.font = readingFontInput.value;
+  updateLetterSpacingPreference(); // the spacing follows the new font's letter width
   // The new font changes where lines break; wait for it to load, then re-measure.
   document.fonts?.ready.then(refreshRuler);
 }
@@ -1742,7 +1750,7 @@ for (const option of document.querySelectorAll('input[name="ocrLanguage"]')) {
 
 for (const [name, input] of [
   ["fontSize", fontSizeInput],
-  ["letterSpacing", letterSpacingInput],
+  ["letterSpacingShare", letterSpacingInput], // "letterSpacing" held the old 0-4 scale
   ["speechRate", speechRateInput],
   ["rulerLines", rulerLinesInput],
   ["rulerAway", rulerAwayInput],
