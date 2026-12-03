@@ -74,6 +74,7 @@ let currentDescription = "";
 let wordElements = [];
 let activeWord = null;
 let textPreviewWords = [];
+let pageMarks = null; // { text, unsure: [[from, to]] } from the last online page read
 let activeTextPreviewWord = null;
 let speechVoices = [];
 let textOcrWorkerPromise = null;
@@ -725,6 +726,13 @@ function renderTextReadingPreview(text) {
   textReadingPreview.replaceChildren();
   textReadingPreview.scrollTop = 0;
   textPreviewWords = renderReadableText(textReadingPreview, text);
+  // After an online read, the words to check get their dotted line here, in place,
+  // as long as the text was not edited since.
+  if (pageMarks && pageMarks.text === text) {
+    for (const word of textPreviewWords) {
+      if (pageMarks.unsure.some(([from, to]) => word.start < to && word.end > from)) word.element.classList.add("unsure-word");
+    }
+  }
   recognizedText.hidden = true;
   textReadingPreview.hidden = false;
   attachRuler();
@@ -1575,6 +1583,7 @@ async function scanTextImage() {
     stopReading();
     if (rulerView) setRulerView(false);
     textUnsure.hidden = true;
+    pageMarks = null;
     if (pageReaderMode() === "online" && navigator.onLine) {
       try {
         await readPageOnline(textSelectedImage);
@@ -1635,8 +1644,11 @@ async function readPageOnline(image) {
   const payload = await response.json().catch(() => null);
   if (!response.ok || !payload?.page) throw new Error(payload?.error || "Couldn't read the page online.");
   const { lines, unsure, note } = payload.page;
-  const text = lines.join("\n").replace(/[⟦⟧]/g, "").trim();
+  const marked = splitMarks(lines.join("\n"));
+  const lead = marked.text.length - marked.text.trimStart().length;
+  const text = marked.text.trim();
   recognizedText.value = text;
+  pageMarks = { text, unsure: marked.unsure.map(([from, to]) => [from - lead, to - lead]) };
   if (!text) {
     setTextScanStatus("No text was found. Try a sharper, closer photo with the page upright and without glare.", "warning");
     return;
