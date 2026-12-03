@@ -318,20 +318,23 @@ export function parseAiText(text, kind) {
 }
 
 // Chat-style vision models take the photo as part of a message, not an `image` field.
-async function askChatModel(env, model, imageUri, question, maxTokens) {
-  const reasoning = model.includes("qwen");
+// extra: { thinking: false, detail: "high", json: true } (label reading tests).
+async function askChatModel(env, model, imageUri, question, maxTokens, extra = {}) {
+  const reasoning = model.includes("qwen") && extra.thinking !== false;
   const raw = await env.AI.run(model, {
     messages: [{
       role: "user",
       content: [
         { type: "text", text: question },
-        { type: "image_url", image_url: { url: imageUri } },
+        { type: "image_url", image_url: extra.detail ? { url: imageUri, detail: extra.detail } : { url: imageUri } },
       ],
     }],
     temperature: 0.1,
     // A reasoning model spends tokens thinking first, so it needs more room.
     max_tokens: reasoning ? maxTokens + 1024 : maxTokens,
     ...(reasoning ? { reasoning_effort: "low" } : {}),
+    ...(extra.thinking === false ? { chat_template_kwargs: { enable_thinking: false } } : {}),
+    ...(extra.json ? { response_format: { type: "json_object" } } : {}),
   });
   const value = await readAiResult(raw);
   const answer = value?.response ?? value?.choices?.[0]?.message?.content ?? value?.answer ?? "";
@@ -474,7 +477,11 @@ export async function onRequestPost({ request, env }) {
     if (options.get("label") === "1") {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
       const [{ answer = "", usage }, check] = await Promise.all([
-        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900),
+        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900, testBranch ? {
+          thinking: options.get("think") === "off" ? false : undefined,
+          detail: options.get("detail") || undefined,
+          json: options.get("json") === "1",
+        } : {}),
         // A failed check leaves every date and dose unconfirmed, never trusted.
         askChatModel(env, CHECK_MODEL, imageUri, CHECK_QUESTION, 200).catch((error) => {
           console.error("Date and dose check failed", error);
