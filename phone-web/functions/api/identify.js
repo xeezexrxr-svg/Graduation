@@ -215,7 +215,9 @@ export function parseLabelReading(answer) {
     .filter(([, value]) => value && !EMPTY_VALUE.test(value))
     // A size is a number with its unit (500 g, 15.2W, 1入). A bare number may be
     // something else: both models once read the bread's unit price "48.0" as size "480".
-    .filter(([name, value]) => name !== "Size" || /[^\d\s.,]/u.test(value))
+    .filter(([name, value]) => name !== "Size" || (/[^\d\s.,]/u.test(value) && /\d/.test(value)))
+    // Only a heading with nothing after it ("有效日期：") says nothing.
+    .filter(([, value]) => !/^[^:：]{1,12}[:：]\s*$/.test(value))
     // A brand is a word, not a stray mark ("i__" from a bread sticker).
     .filter(([name, value]) => name !== "Brand" || (value.match(/\p{L}/gu) || []).length >= 2);
   // Allergens is only an allergen statement. Qwen also put "乳飲品" (milk drink) and a

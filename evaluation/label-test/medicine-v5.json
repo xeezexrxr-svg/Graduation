@@ -1,0 +1,409 @@
+{
+ "child-syrup-easy.jpg": {
+  "dose_shown": "2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次",
+  "dates_shown": "有效期限：2026.08.15",
+  "doses_found": "4/4",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The label does not show the total bottle size or any allergy warnings.",
+  "reading": {
+   "item": "fever medicine syrup",
+   "main": [
+    "小安退燒糖漿"
+   ],
+   "facts": [
+    [
+     "Type",
+     "糖漿"
+    ],
+    [
+     "Dates",
+     "有效期限：2026.08.15"
+    ],
+    [
+     "Dose",
+     "2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次"
+    ],
+    [
+     "Warnings",
+     "2歲以下請諮詢醫師"
+    ]
+   ],
+   "unclear": "The label does not show the total bottle size or any allergy warnings.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "小安退燒糖漿",
+    "成分：每5毫升含 Acetaminophen 160 mg",
+    "用法用量（依年齡）：",
+    "2至5歲：每次2.5毫升",
+    "6至11歲：每次5毫升",
+    "12歲以上：每次10毫升",
+    "每4至6小時服用一次，每日最多4次。2歲以下請諮詢醫師。",
+    "有效期限：2026.08.15"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "child-syrup-hard.jpg": {
+  "dose_shown": "2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次",
+  "dates_shown": "有效期限：2026.08.15",
+  "doses_found": "4/4",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The size of the bottle and the brand name are not shown in the photo.",
+  "reading": {
+   "item": "fever medicine syrup",
+   "main": [
+    "小安退燒糖漿"
+   ],
+   "facts": [
+    [
+     "Type",
+     "糖漿"
+    ],
+    [
+     "Dates",
+     "有效期限：2026.08.15"
+    ],
+    [
+     "Dose",
+     "2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次"
+    ],
+    [
+     "Warnings",
+     "2歲以下請諮詢醫師"
+    ]
+   ],
+   "unclear": "The size of the bottle and the brand name are not shown in the photo.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "小安退燒糖漿",
+    "成分：每5毫升含 Acetaminophen 160 mg",
+    "用法用量（依年齡）：",
+    "2至5歲：每次2.5毫升",
+    "6至11歲：每次5毫升",
+    "12歲以上：每次10毫升",
+    "每4至6小時服用一次，每日最多4次。2歲以下請諮詢醫師。",
+    "有效期限：2026.08.15"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "cold-tablets-easy.jpg": {
+  "dose_shown": "成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。",
+  "dates_shown": "有效期限：2027.11.30",
+  "doses_found": "3/3",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The brand name is not shown on the label.",
+  "reading": {
+   "item": "Cold medicine tablets",
+   "main": [
+    "清安感冒錠"
+   ],
+   "facts": [
+    [
+     "Type",
+     "成分：每錠含 Acetaminophen 500 mg、Chlorpheniramine Maleate 2 mg、Phenylephrine HCl 5 mg"
+    ],
+    [
+     "Size",
+     "10錠/盒"
+    ],
+    [
+     "Dates",
+     "有效期限：2027.11.30"
+    ],
+    [
+     "Dose",
+     "成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。"
+    ],
+    [
+     "Warnings",
+     "每日不得超過4錠。服藥期間避免飲酒。肝病患者請先諮詢醫師。可能引起嗜睡，服藥後請勿開車。"
+    ]
+   ],
+   "unclear": "The brand name is not shown on the label.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "清安感冒錠",
+    "成分：每錠含 Acetaminophen 500 mg、Chlorpheniramine Maleate 2 mg、Phenyl",
+    "ephrine HCl 5 mg",
+    "適應症：緩解感冒之各種症狀（喉嚨痛、發燒、頭痛、鼻塞、流鼻水）",
+    "用法用量：成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至1",
+    "2歲兒童：每次半錠，每日3次。",
+    "警語：每日不得超過4錠。服藥期間避免飲酒。肝病患者請先諮詢醫師。可能引起嗜睡",
+    "，服藥後請勿開車。",
+    "包裝：10錠/盒",
+    "有效期限：2027.11.30  批號：A2351"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "cold-tablets-hard.jpg": {
+  "dose_shown": "成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。",
+  "dates_shown": "有效期限：2027.11.30",
+  "doses_found": "3/3",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The brand name and the full list of ingredients are not fully visible.",
+  "reading": {
+   "item": "Cold medicine tablets",
+   "main": [
+    "清安感冒錠"
+   ],
+   "facts": [
+    [
+     "Type",
+     "成分：每錠含 Acetaminophen 500 mg、Chlorpheniramine Maleate 2 mg、Phenylephrine HCl 5 mg"
+    ],
+    [
+     "Size",
+     "10錠/盒"
+    ],
+    [
+     "Dates",
+     "有效期限：2027.11.30"
+    ],
+    [
+     "Dose",
+     "成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。"
+    ]
+   ],
+   "unclear": "The brand name and the full list of ingredients are not fully visible.",
+   "other": [],
+   "uncheckedLines": [
+    "Warnings: 每日不得超過4錠。服藥期間避免飲酒。肝病患者請先諮詢醫師。可能引起嗜睡。服藥後請勿開車。"
+   ]
+  },
+  "words": {
+   "other": [
+    "清安感冒錠",
+    "成分：每錠含 Acetaminophen 500 mg、Chlorpheniramine Maleate 2 mg、Phenyl",
+    "ephrine HCl 5 mg",
+    "適應症：緩解感冒之各種症狀（喉嚨痛、發燒、頭痛、鼻塞、流鼻水）",
+    "用法用量：成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至1",
+    "2歲兒童：每次半錠，每日3次。",
+    "警語：每日不得超過4錠。服藥期間避免飲酒。肝病患者請先諮詢醫師。可能引起嗜睡",
+    "·服藥後請勿開車。",
+    "包裝：10錠/盒",
+    "有效期限：2027.11.30 批號：A2351"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "cough-syrup-easy.jpg": {
+  "dose_shown": "口服。成人一次5~10毫升，一日3次，服时振摇。",
+  "dates_shown": "有效期至: 2026-09",
+  "doses_found": "1/1",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The last number of the date is cut off.",
+  "reading": {
+   "item": "cough medicine liquid",
+   "main": [
+    "宁咳止咳口服溶液"
+   ],
+   "facts": [
+    [
+     "Type",
+     "口服溶液"
+    ],
+    [
+     "Size",
+     "每瓶装100毫升"
+    ],
+    [
+     "Dates",
+     "有效期至: 2026-09"
+    ],
+    [
+     "Dose",
+     "口服。成人一次5~10毫升，一日3次，服时振摇。"
+    ],
+    [
+     "Warnings",
+     "孕妇及哺乳期妇女慎用。服药期间忌烟、酒及辛辣食物。"
+    ]
+   ],
+   "unclear": "The last number of the date is cut off.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "宁咳止咳口服溶液",
+    "规格：每瓶装100毫升",
+    "用法用量：口服。成人一次5~10毫升，一日3次，服时振摇。",
+    "注意事项：孕妇及哺乳期妇女慎用。服药期间忌烟、酒及辛辣食物。",
+    "贮藏：密封，置阴凉处。",
+    "有效期至：2026-09"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "cough-syrup-hard.jpg": {
+  "dose_shown": "口服。成人一次5~10毫升，一日3次，服时振摇。",
+  "dates_shown": "有效期至：2026-09",
+  "doses_found": "1/1",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The brand name and the full expiration date are not shown on the label.",
+  "reading": {
+   "item": "cough medicine",
+   "main": [
+    "宁咳止咳口服溶液"
+   ],
+   "facts": [
+    [
+     "Type",
+     "口服溶液"
+    ],
+    [
+     "Size",
+     "每瓶装100毫升"
+    ],
+    [
+     "Dates",
+     "有效期至：2026-09"
+    ],
+    [
+     "Dose",
+     "口服。成人一次5~10毫升，一日3次，服时振摇。"
+    ],
+    [
+     "Warnings",
+     "孕妇及哺乳期妇女慎用。服药期间忌烟、酒及辛辣食物。"
+    ]
+   ],
+   "unclear": "The brand name and the full expiration date are not shown on the label.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "宁咳止咳口服溶液",
+    "规格：每瓶装100毫升",
+    "用法用量：口服。成人一次5~10毫升，一日3次，服时振摇。",
+    "注意事项：孕妇及哺乳期妇女慎用。服药期间忌烟、酒及辛辣食物。",
+    "贮藏：密封，置阴凉处。",
+    "有效期至：2026-09"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "drug-facts-easy.jpg": {
+  "dose_shown": "adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a",
+  "dates_shown": "EXP 08/2027",
+  "doses_found": "2/2",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The brand name and the total number of tablets in the box are not shown.",
+  "reading": {
+   "item": "pain reliever tablets",
+   "main": [
+    "Drug Facts",
+    "Ibuprofen 200 mg"
+   ],
+   "facts": [
+    [
+     "Type",
+     "Pain reliever / fever reducer"
+    ],
+    [
+     "Dates",
+     "EXP 08/2027"
+    ],
+    [
+     "Dose",
+     "adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a"
+    ],
+    [
+     "Warnings",
+     "Allergy alert: ibuprofen may cause a severe allergic reaction. Stop use and ask a doctor if you have stomach pain. Keep out of reach of children."
+    ]
+   ],
+   "unclear": "The brand name and the total number of tablets in the box are not shown.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "Drug Facts",
+    "Active ingredient (in each tablet): Ibuprofen 200 mg",
+    "Purpose: Pain reliever / fever reducer",
+    "Directions: adults and children 12 years and over: take 1 tablet every 4 to",
+    "6 hours while symptoms persist.",
+    "Do not take more than 6 tablets in 24 hours unless directed by a doctor.",
+    "Children under 12 years: ask a doctor.",
+    "Warnings: Allergy alert: ibuprofen may cause a severe allergic reaction. Stop use and",
+    "ask a doctor if you have stomach pain.",
+    "Keep out of reach of children.",
+    "EXP 08/2027 LOT 4KJ392"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ },
+ "drug-facts-hard.jpg": {
+  "dose_shown": "adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a",
+  "dates_shown": "EXP 08/2027",
+  "doses_found": "2/2",
+  "dates_found": "1/1",
+  "numbers_not_on_label": [],
+  "unclear": "The brand name and the total number of tablets in the box are not shown.",
+  "reading": {
+   "item": "Pain reliever tablets",
+   "main": [
+    "Drug Facts",
+    "Ibuprofen 200 mg"
+   ],
+   "facts": [
+    [
+     "Type",
+     "Pain reliever / fever reducer"
+    ],
+    [
+     "Dates",
+     "EXP 08/2027"
+    ],
+    [
+     "Dose",
+     "adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a"
+    ],
+    [
+     "Warnings",
+     "Allergy alert: ibuprofen may cause a severe allergic reaction. Stop use and ask a doctor if you have stomach pain. Keep out of reach of children."
+    ]
+   ],
+   "unclear": "The brand name and the total number of tablets in the box are not shown.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "Drug Facts",
+    "Active ingredient (in each tablet): Ibuprofen 200 mg",
+    "Purpose: Pain reliever / fever reducer",
+    "Directions: adults and children 12 years and over: take 1 tablet every 4 to",
+    "6 hours while symptoms persist.",
+    "Do not take more than 6 tablets in 24 hours unless directed by a doctor.",
+    "Children under 12 years: ask a doctor.",
+    "Warnings: Allergy alert: ibuprofen may cause a severe allergic reaction. Stop use and",
+    "ask a doctor if you have stomach pain.",
+    "Keep out of reach of children.",
+    "EXP 08/2027 LOT 4KJ392"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  }
+ }
+}

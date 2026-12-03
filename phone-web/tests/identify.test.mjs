@@ -509,3 +509,9 @@ test("two other reads that agree on a date outvote the main read", async () => {
   // Already confirmed: unchanged.
   assert.deepEqual(majorityDate(reading, "2024.12.05", "2026.12.05").facts, reading.facts);
 });
+
+test("a size needs a number, and an empty heading is not a fact", () => {
+  // Real cases from the Carrefour regression: "Size: 無添加" (no additives), "Dates: 有效日期：".
+  assert.deepEqual(parseLabelReading("MAIN: 鮮乳\nSIZE: 無添加\nDATES: 有效日期：").facts, []);
+  assert.deepEqual(parseLabelReading("MAIN: 蛋\nSIZE: 規格：10粒\nDATES: 有效日期：2026.12.25").facts, [["Size", "規格：10粒"], ["Dates", "有效日期：2026.12.25"]]);
+});
