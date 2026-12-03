@@ -278,7 +278,7 @@ export function checkPage(answer, checkAnswer) {
     return { lines: kept, unsure: [], checked: false, note: notes.join(" ") };
   }
   const corpus = checkLines.map(comparable).join("");
-  const numbers = new Set(checkLines.flatMap((line) => (line.match(NUMBER) || []).map(numberKey)));
+  const numbers = numberParts(new Set(checkLines.flatMap((line) => (tightNumbers(line).match(NUMBER) || []).map(numberKey))));
   const marked = kept.map((line) => markUnchecked(line, corpus, numbers).text);
   const unsure = [...new Set(marked.flatMap((line) => (line.match(/⟦[^⟧]*⟧/g) || []).map((word) => word.slice(1, -1))))];
   if (unsure.length) notes.push("The listed words could not be double-checked: check them on the page.");
@@ -325,6 +325,9 @@ const digitsOf = (text) => String(text).replace(/\D/g, "");
 // models once read a bread sticker's 48.0 as size 480g, and dropping the point
 // let that pass), but 2026/12/16 and 2026.12.16 are the same date.
 const numberKey = (number) => String(number).replace(/[\/\-:]/g, ".");
+// For dotted lines only: the parts of each number the checker read also count
+// ("2026 -12- 25" on the label is shown as 2026, 12, 25, which the checker read as one).
+const numberParts = (numbers) => new Set([...numbers].flatMap((number) => [number, ...number.split(".")]));
 // "2026 -12- 25" and "2026-12-25" are one date: no spaces around - . / : between digits.
 const tightNumbers = (text) => String(text).replace(/(\d)\s*([.\/\-:])\s*(?=\d)/g, "$1$2");
 // One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
@@ -461,7 +464,7 @@ export function checkLabelReading(reading, checkAnswer) {
     const corpus = lines.map(comparable).join("");
     let unsureWords = 0;
     const mark = (text) => {
-      const result = markUnchecked(text, corpus, seenNumbers);
+      const result = markUnchecked(text, corpus, numberParts(seenNumbers));
       unsureWords += result.count;
       return result.text;
     };

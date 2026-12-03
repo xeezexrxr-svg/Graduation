@@ -460,3 +460,9 @@ test("a date with spaces around its dashes matches the same date without", () =>
   // A different day still does not match.
   assert.deepEqual(checkLabelReading(reading, '{"dates":["2026-12-26"]}').facts, []);
 });
+
+test("a confirmed spaced date gets no dotted line", () => {
+  const reading = parseLabelReading("MAIN: 鄉野土雞蛋\nDATES: 有效日期：2026 -12- 25");
+  const checked = checkLabelReading(reading, "鄉野土雞蛋\n有效日期：2026-12-25");
+  assert.deepEqual(checked.facts, [["Dates", "有效日期：2026 -12- 25"]]);
+});
