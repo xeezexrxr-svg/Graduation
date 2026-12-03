@@ -163,3 +163,38 @@ confirmed (often small print one read skipped) are kept apart under "Not double-
 **Not changed:** a table seen by only one read stays out (2 of 60 photos, both half
 cut off — leaving them out was right). Words both reads misread the same way still can't
 be caught; numbers in a nutrition table are covered by the add-up rule.
+
+---
+
+# improve-v4 (2026-12-04 morning, preview only): tips, another side, medicine
+
+**Better photo tip.** One tip under the result, from what the reader could not read: shine
+→ tilt; covered (sticker, hand, fold) → move it; sideways → turn the product; cut off → move
+back; blurry / tiny → move closer; on another side → Add another side. On the 60 Carrefour
+notes: another side 15, move closer 28, shine 7, covered 5, move back 4, none 1 (three wrong
+matches found and fixed: "washing" contains "shin", "on the side" of a stove, "not readable").
+
+**Sideways.** The reader now says when label text is sideways (TURN): right on 7 of 7 test
+photos (3 sideways Heinz bottles, 4 upright). Its direction was wrong (turning by its "90" put
+the text upside down and the reading got worse), so the photo is not turned automatically:
+the tip asks the reader to turn the product.
+
+**Add another side.** A second photo of the same product is read and merged: facts from either
+side (a missing date filled in, the longer wording kept), notes about a now-found date removed.
+A different product is refused ("This looks like a different product"): brand, name or big
+words must match (HEINZ and 亨氏 match through the name). End to end on the preview with the
+real reader: yogurt front (9 s, tip "another side") + lid (14 s) → Dates 2026.12.23 added
+(right); a bulb box as "side 3" refused.
+
+**Medicine labels** (made-up names; `make_medicine_photos.py`, `run_medicine.py`): 繁體 cold
+tablets with adult/child doses, English Drug Facts, 简体 cough syrup, 繁體 children's syrup
+with a dose table by age; easy and hard: **every dose and every date right, and no number
+shown that is not on the label** (8 of 8 photos). Real medicine-box photos still to test.
+
+**Smaller fixes:** dates with spaces around dashes (2026 -12- 25) match the same date written
+without, and their parts get no dotted line; a quote mark alone is not a "word to check"; a
+nutrient amount ("每杯 蛋白質 27g") is never shown as the size.
+
+**Regression run** (60 Carrefour photos, `carrefour-v4.json`): no wrong number shown; the
+English % column fixed; a few dates or table values held back where the two reads differed
+this time (safe).
