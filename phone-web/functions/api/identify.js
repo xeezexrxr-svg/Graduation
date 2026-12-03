@@ -45,8 +45,10 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "(for example 有效日期, EXP), only if every digit is readable; a date that is not fully readable "
   + "goes only in \"unclear\". Fields hold only text printed on the label, never your own notes. "
   + "\"unclear\" is one short sentence in simple everyday English words that a child knows. "
-  + "Nutrition table (營養標示, Nutrition Facts): copy every row in order, each value in the row it is "
-  + "printed on; write \"?\" for a value you cannot read. "
+  + "Nutrition table (營養標示, Nutrition Facts): only if one is printed and visible in this photo, "
+  + "copy every row in order, each value in the row it is printed on; write \"?\" for a value you "
+  + "cannot read. Never fill in a table or allergens from what such products usually contain. "
+  + "Allergens: only a printed allergen line (過敏原, 含有, Contains, May contain). "
   + "Return JSON only, leaving out fields you cannot see: "
   + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
   + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\","
@@ -162,7 +164,9 @@ export function parseLabelReading(answer) {
     .filter(([, value]) => value && !EMPTY_VALUE.test(value))
     // A size is a number with its unit (500 g, 15.2W, 1入). A bare number may be
     // something else: both models once read the bread's unit price "48.0" as size "480".
-    .filter(([name, value]) => name !== "Size" || /[^\d\s.,]/u.test(value));
+    .filter(([name, value]) => name !== "Size" || /[^\d\s.,]/u.test(value))
+    // A brand is a word, not a stray mark ("i__" from a bread sticker).
+    .filter(([name, value]) => name !== "Brand" || (value.match(/\p{L}/gu) || []).length >= 2);
   const reading = {
     item: plainValue(fields.item).slice(0, 40),
     main,
@@ -178,7 +182,10 @@ export function parseLabelReading(answer) {
 // Dates, doses and sizes are checked by a second model: the same yogurt photo read as
 // 2026.12.16 once and 2025.12.16 the next time. One that the checker did not
 // read with the same digits is taken out and the reader is asked to check it.
-const CHECK_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+// The checker is a second Qwen read with its own question: on 6 generated labels
+// Llama 4 shifted nutrition rows on tilted photos and doubted 41 of 94 right
+// numbers; a second Qwen read confirmed all 94 and confirmed nothing wrong.
+const CHECK_MODEL = "@cf/qwen/qwen3.8-27b";
 const CHECK_QUESTION = "Copy every date, every dose or direction of use, and every size (weight, "
   + "volume, count, power) printed on the main product in this photo, exactly as printed (digits and "
   + "words), and every row of its nutrition table if it has one. Ignore shelf price tags. Leave out "
@@ -209,14 +216,19 @@ export function checkLabelReading(reading, checkAnswer) {
     notes.push(`I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`);
   }
   const nutrition = checkNutrition(reading.nutrition, checked.nutrition);
-  if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
+  // Not one number confirmed: the table may not be there at all (Qwen once
+  // invented one for the front of a yogurt tub), so leave it out.
+  const noTable = nutrition && !nutrition.confirmed;
+  if (noTable) notes.push("I could not read a nutrition table for sure.");
+  else if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
   if (!notes.length) return reading;
   const checkedReading = {
     ...reading,
     facts: reading.facts.filter((fact) => !doubtful.includes(fact)),
     unclear: [...notes, reading.unclear].filter(Boolean).join(" "),
   };
-  if (nutrition) checkedReading.nutrition = nutrition.table;
+  if (noTable) delete checkedReading.nutrition;
+  else if (nutrition) checkedReading.nutrition = nutrition.table;
   return checkedReading;
 }
 
@@ -227,6 +239,7 @@ function checkNutrition(table, checkerRows) {
   const theirs = (Array.isArray(checkerRows) ? checkerRows : []).filter(Array.isArray)
     .map((row) => ({ name: squashed(plainValue(row[0])), numbers: row.slice(1).map((cell) => digitsOf(plainValue(cell))) }));
   let doubted = 0;
+  let confirmed = 0;
   const rows = table.rows.map((row) => {
     const name = squashed(row[0]);
     // Same name first: "飽和脂肪" (saturated fat) also contains "脂肪" (fat).
@@ -238,12 +251,16 @@ function checkNutrition(table, checkerRows) {
         doubted += 1;
         return cell;
       }
-      if (!digits || match?.numbers.includes(digits)) return cell;
+      if (!digits) return cell;
+      if (match?.numbers.includes(digits)) {
+        confirmed += 1;
+        return cell;
+      }
       doubted += 1;
       return "?";
     })];
   });
-  return { table: { ...table, rows }, doubted };
+  return { table: { ...table, rows }, doubted, confirmed };
 }
 // Answers that describe the instructions or say "no text" instead of quoting text.
 const NOT_LABEL_TEXT = /^(none|no( readable| visible)? text|n\/a|empty|unknown)$|traditional chinese|chinese characters|label text|visible text|exact text|original language/i;

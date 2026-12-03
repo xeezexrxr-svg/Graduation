@@ -196,7 +196,7 @@ test("'Read the label' asks Qwen and returns the sorted reading only", async () 
     body: new Uint8Array([1, 2, 3]),
   });
   const body = await (await onRequestPost({ request, env })).json();
-  assert.deepEqual(used, ["@cf/qwen/qwen3.8-27b", "@cf/meta/llama-4-scout-17b-16e-instruct"]);
+  assert.deepEqual(used, ["@cf/qwen/qwen3.8-27b", "@cf/qwen/qwen3.8-27b"]);
   assert.deepEqual(body.reading.facts, [["Dates", "12-2035"]]);
   assert.equal(body.answer, undefined); // the raw answer is for test branches only
 });
@@ -254,8 +254,10 @@ test("nutrition numbers the checker did not read in the same row show ?", () => 
   assert.deepEqual(checked.nutrition.rows, [["熱量", "152大卡", "507大卡"], ["糖", "8.4公克", "?"]]);
   assert.match(checked.unclear, /nutrition table.*\?/);
   // A number found only in another row is not a confirmation.
+  // Not one number confirmed: the whole table is left out (it may be invented).
   const swapped = checkLabelReading(reading, '{"nutrition":[["熱量","8.4公克"],["糖","152大卡","507大卡"]]}');
-  assert.deepEqual(swapped.nutrition.rows, [["熱量", "?", "?"], ["糖", "?", "?"]]);
+  assert.equal(swapped.nutrition, undefined);
+  assert.match(swapped.unclear, /could not read a nutrition table/);
 });
 
 test("a row is matched by its own name before a shorter name inside it", () => {
@@ -266,4 +268,8 @@ test("a row is matched by its own name before a shorter name inside it", () => {
   };
   const checked = checkLabelReading(reading, '{"nutrition":[["脂肪","7.5公克"],["飽和脂肪","3.2公克"]]}');
   assert.deepEqual(checked, reading);
+});
+
+test("a stray mark is not shown as the brand", () => {
+  assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"brand":"i__","type":"白吐司半條"}').facts, [["Type", "白吐司半條"]]);
 });

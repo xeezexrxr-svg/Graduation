@@ -905,6 +905,7 @@ function renderResult(result) {
         body: reading.facts.map(([name, value]) => `${name}: ${value}`).join("\n"),
         className: "fact-lines",
       },
+      reading.nutrition && { heading: reading.nutrition.title || "Nutrition", nutrition: reading.nutrition },
       reading.unclear && { heading: "Check this yourself", lead: "Check this yourself: ", body: reading.unclear, className: "check-it" },
     ].filter(Boolean)
     : [
@@ -932,6 +933,16 @@ function renderResult(result) {
 
   currentDescription = "";
   wordElements = [];
+  // Puts text in `element` as tappable words and adds it to what Read aloud says.
+  // end: the mark that ends this piece in speech (a full stop pauses between blocks).
+  const addReadable = (element, text, lead = "", end = ".") => {
+    if (currentDescription) currentDescription += " ";
+    const offset = currentDescription.length + lead.length;
+    for (const word of renderReadableText(element, text)) {
+      wordElements.push({ ...word, start: word.start + offset, end: word.end + offset });
+    }
+    currentDescription += `${lead}${text}${/[.!?。！？:,]$/.test(text) ? "" : end}`;
+  };
   for (const block of blocks) {
     const section = document.createElement("div");
     section.className = "result-block";
@@ -941,16 +952,14 @@ function renderResult(result) {
       heading.textContent = block.heading;
       section.append(heading);
     }
-    const paragraph = document.createElement("p");
-    paragraph.className = block.className ? `object-description ${block.className}` : "object-description";
-    if (currentDescription) currentDescription += " ";
-    const offset = currentDescription.length + (block.lead || "").length;
-    for (const word of renderReadableText(paragraph, block.body)) {
-      wordElements.push({ ...word, start: word.start + offset, end: word.end + offset });
+    if (block.nutrition) {
+      renderNutrition(section, block.nutrition, addReadable);
+    } else {
+      const paragraph = document.createElement("p");
+      paragraph.className = block.className ? `object-description ${block.className}` : "object-description";
+      addReadable(paragraph, block.body, block.lead);
+      section.append(paragraph);
     }
-    // End each block with a full stop, so the voice pauses between them.
-    currentDescription += `${block.lead || ""}${block.body}${/[.!?。！？]$/.test(block.body) ? "" : "."}`;
-    section.append(paragraph);
     resultContent.append(section);
   }
   // The rest of the label is folded away and not read aloud, so the result stays short.
@@ -958,13 +967,63 @@ function renderResult(result) {
     const rest = document.createElement("details");
     rest.className = "result-block label-other";
     const summary = document.createElement("summary");
-    summary.textContent = "Everything else on the label";
+    summary.textContent = "All other words on the label";
     const text = document.createElement("p");
     text.textContent = reading.other.join("\n");
     rest.append(summary, text);
     resultContent.append(rest);
   }
   readButton.disabled = !("speechSynthesis" in window);
+}
+
+// The nutrition table as a table: serving lines, then one row per nutrient,
+// read aloud as "熱量: 152大卡, 507大卡." A "?" is a number that could not be
+// read for sure.
+function renderNutrition(section, table, addReadable) {
+  for (const line of table.serving) {
+    const paragraph = document.createElement("p");
+    paragraph.className = "object-description nutrition-serving";
+    addReadable(paragraph, line);
+    section.append(paragraph);
+  }
+  const values = Math.max(...table.rows.map((row) => row.length - 1));
+  // The column headings may or may not include one for the names.
+  const headings = table.columns.length === values ? ["", ...table.columns]
+    : table.columns.length === values + 1 ? table.columns : null;
+  const grid = document.createElement("table");
+  grid.className = "nutrition-table";
+  if (headings) {
+    const head = grid.createTHead().insertRow();
+    for (const text of headings) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = text;
+      head.append(cell);
+    }
+  }
+  const body = grid.createTBody();
+  for (const row of table.rows) {
+    const line = body.insertRow();
+    const name = document.createElement("th");
+    name.scope = "row";
+    line.append(name);
+    const cells = row.slice(1);
+    addReadable(name, row[0], "", cells.length ? ":" : ".");
+    cells.forEach((value, index) => {
+      const cell = line.insertCell();
+      const end = index < cells.length - 1 ? "," : ".";
+      if (value === "?") {
+        // Shown as "?", said as "not sure".
+        cell.textContent = "?";
+        cell.className = "unsure-value";
+        cell.title = "Not sure: check it yourself";
+        currentDescription += ` not sure${end}`;
+      } else {
+        addReadable(cell, value, "", end);
+      }
+    });
+  }
+  section.append(grid);
 }
 
 // Recent scans of this visit: tap one to see and hear it again.

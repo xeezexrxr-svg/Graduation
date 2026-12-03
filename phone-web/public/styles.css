@@ -680,6 +680,43 @@ button.camera-tool[aria-pressed="true"] {
   background: var(--raise);
 }
 
+/* The nutrition table: names left, numbers lined up, soft row lines. */
+.nutrition-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nutrition-table thead th {
+  color: var(--mute);
+  font-family: var(--font);
+  font-size: 0.8em;
+  font-weight: 800;
+}
+
+.nutrition-table tbody th {
+  font-weight: 600;
+}
+
+.nutrition-table .unsure-value {
+  color: var(--warning);
+  font-weight: 800;
+}
+
+.object-description.nutrition-serving {
+  font-size: 0.9em;
+}
+
 .label-other summary {
   cursor: pointer;
   color: var(--accent);
