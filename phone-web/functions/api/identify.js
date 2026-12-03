@@ -45,12 +45,16 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "(for example 有效日期, EXP), only if every digit is readable; a date that is not fully readable "
   + "goes only in \"unclear\". Fields hold only text printed on the label, never your own notes. "
   + "\"unclear\" is one short sentence in simple everyday English words that a child knows. "
+  + "Nutrition table (營養標示, Nutrition Facts): copy every row in order, each value in the row it is "
+  + "printed on; write \"?\" for a value you cannot read. "
   + "Return JSON only, leaving out fields you cannot see: "
   + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
   + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\","
   + "\"dates\":\"\",\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\","
-  + "\"unclear\":\"what important text you could not read\",\"other\":[\"up to 12 other "
-  + "short pieces of readable text on the product\"]}";
+  + "\"nutrition\":{\"title\":\"\",\"serving\":[\"lines above the table, such as the serving size\"],"
+  + "\"columns\":[\"the column headings\"],\"rows\":[[\"row name\",\"value\",\"value\"]]},"
+  + "\"unclear\":\"what important text you could not read\",\"other\":[\"every other line of "
+  + "readable text on the product, in reading order\"]}";
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -98,8 +102,55 @@ function looseLabelJson(text) {
     for (const [key, value] of Object.entries(fields)) {
       if (Array.isArray(value) && value.length === 1 && key !== "main" && key !== "other") fields[key] = value[0];
     }
+    const nutrition = balancedValue(body, "nutrition");
+    if (nutrition) {
+      try {
+        fields.nutrition = JSON.parse(nutrition);
+      } catch {
+        // A broken table is left out, never half-read.
+      }
+    }
     return Object.keys(fields).length ? fields : null;
   }
+}
+
+// The text of `"key": {...}` or `"key": [...]`, brackets balanced (strings respected).
+function balancedValue(text, key) {
+  const start = text.search(new RegExp(`"${key}"\\s*:\\s*[[{]`));
+  if (start < 0) return null;
+  const open = text.slice(start).search(/[[{]/) + start;
+  let depth = 0;
+  let inString = false;
+  for (let index = open; index < text.length; index += 1) {
+    const char = text[index];
+    if (inString) {
+      if (char === "\\") index += 1;
+      else if (char === '"') inString = false;
+    } else if (char === '"') inString = true;
+    else if (char === "[" || char === "{") depth += 1;
+    else if (char === "]" || char === "}") {
+      depth -= 1;
+      if (depth === 0) return text.slice(open, index + 1);
+    }
+  }
+  return null;
+}
+
+// { title, serving: [...], columns: [...], rows: [[name, value, ...]] }, or null.
+function parseNutrition(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const rows = (Array.isArray(value.rows) ? value.rows : [])
+    .filter(Array.isArray)
+    .map((row) => row.slice(0, 4).map((cell) => plainValue(cell).slice(0, 40)))
+    .filter((row) => row[0] && row.slice(1).some(Boolean))
+    .slice(0, 30);
+  if (!rows.length) return null;
+  return {
+    title: plainValue(value.title).slice(0, 40),
+    serving: listValue(value.serving).slice(0, 4),
+    columns: listValue(value.columns).slice(0, 4),
+    rows,
+  };
 }
 
 export function parseLabelReading(answer) {
@@ -117,9 +168,11 @@ export function parseLabelReading(answer) {
     main,
     facts,
     unclear: EMPTY_VALUE.test(plainValue(fields.unclear)) ? "" : plainValue(fields.unclear).slice(0, 240),
-    other: listValue(fields.other).slice(0, 12),
+    other: listValue(fields.other).slice(0, 40),
   };
-  return reading.main.length || reading.facts.length || reading.other.length ? reading : null;
+  const nutrition = parseNutrition(fields.nutrition);
+  if (nutrition) reading.nutrition = nutrition;
+  return reading.main.length || reading.facts.length || reading.other.length || nutrition ? reading : null;
 }
 
 // Dates, doses and sizes are checked by a second model: the same yogurt photo read as
@@ -128,8 +181,9 @@ export function parseLabelReading(answer) {
 const CHECK_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
 const CHECK_QUESTION = "Copy every date, every dose or direction of use, and every size (weight, "
   + "volume, count, power) printed on the main product in this photo, exactly as printed (digits and "
-  + "words). Ignore shelf price tags. Leave out anything not fully readable. Return JSON only: "
-  + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"]}";
+  + "words), and every row of its nutrition table if it has one. Ignore shelf price tags. Leave out "
+  + "anything not fully readable. Return JSON only: "
+  + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"],\"nutrition\":[[\"row name\",\"value\",\"value\"]]}";
 const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
 const digitsOf = (text) => String(text).replace(/\D/g, "");
 // One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
@@ -150,13 +204,44 @@ export function checkLabelReading(reading, checkAnswer) {
   // A size with no number in it ("large") has nothing to misread.
   const doubtful = reading.facts.filter(([name, value]) =>
     CHECKED_FACTS[name] && (name !== "Size" || digitsOf(value)) && !confirmed(value));
-  if (!doubtful.length) return reading;
-  const note = `I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`;
-  return {
+  const notes = [];
+  if (doubtful.length) {
+    notes.push(`I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`);
+  }
+  const nutrition = checkNutrition(reading.nutrition, checked.nutrition);
+  if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
+  if (!notes.length) return reading;
+  const checkedReading = {
     ...reading,
     facts: reading.facts.filter((fact) => !doubtful.includes(fact)),
-    unclear: reading.unclear ? `${note} ${reading.unclear}` : note,
+    unclear: [...notes, reading.unclear].filter(Boolean).join(" "),
   };
+  if (nutrition) checkedReading.nutrition = nutrition.table;
+  return checkedReading;
+}
+
+// Each number in the table must be in the checker's row of the same name; a
+// number it did not read (or read in another row) becomes "?".
+function checkNutrition(table, checkerRows) {
+  if (!table) return null;
+  const theirs = (Array.isArray(checkerRows) ? checkerRows : []).filter(Array.isArray)
+    .map((row) => ({ name: squashed(plainValue(row[0])), numbers: row.slice(1).map((cell) => digitsOf(plainValue(cell))) }));
+  let doubted = 0;
+  const rows = table.rows.map((row) => {
+    const name = squashed(row[0]);
+    const match = theirs.find((other) => other.name && (other.name === name || other.name.includes(name) || name.includes(other.name)));
+    return [row[0], ...row.slice(1).map((cell) => {
+      const digits = digitsOf(cell);
+      if (cell === "?") {
+        doubted += 1;
+        return cell;
+      }
+      if (!digits || match?.numbers.includes(digits)) return cell;
+      doubted += 1;
+      return "?";
+    })];
+  });
+  return { table: { ...table, rows }, doubted };
 }
 // Answers that describe the instructions or say "no text" instead of quoting text.
 const NOT_LABEL_TEXT = /^(none|no( readable| visible)? text|n\/a|empty|unknown)$|traditional chinese|chinese characters|label text|visible text|exact text|original language/i;
@@ -488,13 +573,16 @@ export async function onRequestPost({ request, env }) {
       const [{ answer = "", usage }, check] = await Promise.all([
         // No thinking step, sharp image: on 15 photos as accurate as thinking
         // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
-        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900, {
+        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
           thinking: testBranch && options.get("think") === "on" ? undefined : false,
           detail: (testBranch && options.get("detail")) || "high",
           json: testBranch && options.get("json") === "1",
         }),
         // A failed check leaves every date and dose unconfirmed, never trusted.
-        askChatModel(env, CHECK_MODEL, imageUri, CHECK_QUESTION, 200).catch((error) => {
+        askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri, CHECK_QUESTION, 900, {
+          detail: "high",
+          thinking: false,
+        }).catch((error) => {
           console.error("Date and dose check failed", error);
           return { answer: "" };
         }),

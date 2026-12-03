@@ -234,3 +234,26 @@ test("a size without a unit is not shown", () => {
   assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"size":"480"}').facts, []);
   assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"size":"1入"}').facts, [["Size", "1入"]]);
 });
+
+test("a nutrition table is read row by row, even from slightly broken JSON", () => {
+  const answer = '{"item":"cookies","main":["奶油夾心餅乾"],"nutrition":{"title":"營養標示","serving":["每一份量 30公克","本包裝含 10份"],'
+    + '"columns":["每份","每100公克"],"rows":[["熱量","152大卡","507大卡"],["鈉","95毫克","317毫克"],["","",""]]},'
+    + '"other":"成分：小麥粉","過敏原資訊：本產品含有小麥"}';
+  const reading = parseLabelReading(answer);
+  assert.deepEqual(reading.nutrition.rows, [["熱量", "152大卡", "507大卡"], ["鈉", "95毫克", "317毫克"]]);
+  assert.deepEqual(reading.nutrition.serving, ["每一份量 30公克", "本包裝含 10份"]);
+  assert.deepEqual(reading.other, ["成分：小麥粉", "過敏原資訊：本產品含有小麥"]);
+});
+
+test("nutrition numbers the checker did not read in the same row show ?", () => {
+  const reading = {
+    item: "cookies", main: ["餅乾"], facts: [], unclear: "", other: [],
+    nutrition: { title: "營養標示", serving: [], columns: ["每份", "每100公克"], rows: [["熱量", "152大卡", "507大卡"], ["糖", "8.4公克", "28.0公克"]] },
+  };
+  const checked = checkLabelReading(reading, '{"nutrition":[["熱量","152大卡","507大卡"],["糖","8.4公克","23.0公克"]]}');
+  assert.deepEqual(checked.nutrition.rows, [["熱量", "152大卡", "507大卡"], ["糖", "8.4公克", "?"]]);
+  assert.match(checked.unclear, /nutrition table.*\?/);
+  // A number found only in another row is not a confirmation.
+  const swapped = checkLabelReading(reading, '{"nutrition":[["熱量","8.4公克"],["糖","152大卡","507大卡"]]}');
+  assert.deepEqual(swapped.nutrition.rows, [["熱量", "?", "?"], ["糖", "?", "?"]]);
+});
