@@ -1,0 +1,28 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,The main object is a red and yellow striped apple. It is red with yellow streaks and has a stem.
+banana.jpg,banana,banana,banana,yes,A plastic bag of yellow bananas.
+pear1.jpg,pear,person,"round, yellowish-orange object",no,"A round, yellowish-orange object is being held by a hand. It appears to be a fruit, possibly a citrus fruit."
+pear2.jpg,pear,bread,"round, yellowish fruit",no,"A hand holding a round, yellowish fruit with stem visible. The fruit is surrounded by white net bags with red markings."
+orange1.jpg,orange,orange,orange,yes,A hand holding an orange. The orange is bright orange and shiny.
+orange2.jpg,orange,orange,orange,yes,A hand holding a small orange. The orange is round and bright orange in color.
+carrot1.jpg,carrot,vase,"bright orange, oblong object",no,"A bright orange, oblong object wrapped in clear plastic. It appears to be a frozen treat, possibly a popsicle or lolly."
+carrot2.jpg,carrot,orange,carrot,yes,This is a bright orange carrot. It is sealed in clear plastic and has a green label that says “SMILE” in English and Chinese characters.
+broccoli1.jpg,broccoli,basket,broccoli,yes,A plastic bag of broccoli. The broccoli is green and looks fresh.
+broccoli2.jpg,broccoli,broccoli,broccoli,yes,A plastic bag of broccoli. A hand is holding the bag.
+tomato.jpg,tomato,glass,tomato,yes,A plastic bag of tomatoes. The bag is clear plastic and contains four ripe red tomatoes.
+bread1.jpg,bread,person,packaged rectangular food item,no,"A packaged rectangular food item. The packaging is clear plastic and shows some yellow markings. The visible features include color (light brown/tan), shape (rectangular), and some Japanese text."
+bread2.jpg,bread,bread,sandwich,no,A sandwich in a clear plastic bag. The sandwich is white and appears to be whole.
+hotdog-bun.jpg,bread,,bread,yes,A plastic bag containing several round bread rolls. The rolls are golden brown and appear to have green herbs sprinkled on top. Some rolls have sesame seeds. The bag is clear plastic and rests on a light wooden surface.
+milk.jpg,milk carton,,milk,yes,This is a carton of FreshDelight milk. It is white with a picture of a cow and Chinese text.
+yogurt.jpg,yogurt,refrigerator,yogurt,yes,"The main objects are containers of Greek yogurt. They are blue with images of yogurt and spoons, and contain 27g each."
+cereal.jpg,cereal box,book,Koko milk chocolate,no,"This is a box of Koko milk chocolate. The box is brown with green accents and features the Koko brand name prominently displayed in large, bold letters. Nutritional information is also visible on the box."
+chips.jpg,snack bag,snack bag,chips,no,This is a bag of Lay's potato chips. The bag is brown with red and white text and images of potato chips.
+chocolate.jpg,chocolate bar,milk carton,chocolate bar,yes,This is a Hershey's Cookies 'n' Creme chocolate bar wrapper.
+noodles.jpg,noodles,snack bag,AnSung noodle soup,no,"This is a package of AnSung noodle soup. The package is primarily white with orange and red accents. It shows a picture of a bowl of soup with noodles, vegetables, and meat."
+pens.jpg,pen,snack bag,pen,yes,This is a package of Pentel EnerGel X pens. The package contains two black pens with black caps and textured grips.
+scissors.jpg,scissors,scissors,scissors,yes,A pair of green-handled scissors with stainless steel blades.
+batteries.jpg,battery,snack bag,battery,yes,The main object is a pack of Energizer Max batteries. The batteries are silver with red accents and have the Energizer logo prominently displayed. The packaging is yellow and white with red and black text.
+toothbrush1.jpg,toothbrush,credit card,toothbrush,yes,This is a Colgate toothbrush. The toothbrush has a green handle and a brown/white bristle head. The packaging is red and white with Chinese text.
+toothbrush2.jpg,toothbrush,,toothbrush,yes,"This is a package of Colgate toothbrushes. The package is red and shows three toothbrushes inside, each with blue handles and clear plastic wrappers. The package also displays “360°” branding and a circular mirror image."
+toothpaste1.jpg,toothpaste,cereal box,toothpaste,yes,"This is a stack of Colgate toothpaste boxes. The boxes are red, white, and teal with Chinese text and images of teeth and gums."
+toothpaste2.jpg,toothpaste,,Darlie breath strips,no,This is a box of Darlie breath strips. The box is white with pink stars and pink flowers printed on it. The text is in English and Chinese.

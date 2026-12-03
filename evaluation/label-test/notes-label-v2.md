@@ -198,3 +198,23 @@ nutrient amount ("每杯 蛋白質 27g") is never shown as the size.
 **Regression run** (60 Carrefour photos, `carrefour-v4.json`): no wrong number shown; the
 English % column fixed; a few dates or table values held back where the two reads differed
 this time (safe).
+
+**Tie-breaker (third read).** When a date, dose, size or table number is held back, a third
+short read of only the numbers decides: shown if the main read agrees with either other read;
+and if the other two agree on a different date, theirs is shown (2 of 3). Real case: the
+pork sticker says 2026.12.05; the main read said 2024.12.05 (twice), the other two 2026.12.05
+→ 2026.12.05 shown. In the regression it also brought back right values held before (UHA
+sodium 320/478, vitamin B2/B6/B12, ω-3 300毫克 — checked against the photos).
+
+**Size rule.** A size is a number with a unit; model codes (ZC703, M301W), "無添加" and
+"3000+ 柔絲" are no longer shown as sizes (all 48 real sizes in the runs kept).
+
+**Read aloud of the nutrition table** says each column: "熱量: 每份 152大卡, 每100公克 507大卡".
+
+**Final check** (two parts + tie-breaker, `check_final.py`): generated labels 78 numbers right,
+16 held back (one whole table on one photo), 0 wrong; store photos: every fact checked by hand
+right. Dark tint: all new parts ≥ 6.4:1 contrast.
+
+**Naming (first step), not changed** (`evaluation/naming-v4/`): Moondream 20/22 home, 18/27
+store, ~2 s; Qwen without thinking 20/22, 20/27, ~5–6 s. Not worth ~3× slower naming on every
+scan; "Not right? Try again" already uses Qwen.

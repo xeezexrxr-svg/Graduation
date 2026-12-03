@@ -1,0 +1,23 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+pear1.jpg,pear,orange,yellow citrus fruit,no,"A yellow citrus fruit, likely a lemon or orange, held in a hand. Its skin is textured with small, light-colored pores and has a few minor brown blemishes."
+pear2.jpg,pear,orange,yellow citrus fruit,no,"A yellow citrus fruit, likely a grapefruit or pomelo. It has a bumpy, dimpled skin with small white pores and a short brown stem at the top, held in a person's hand."
+mouse.jpg,computer mouse,computer mouse,mouse,yes,"A black computer mouse. It has a silver scroll wheel and two side buttons, resting on a grey patterned surface."
+water-bottle.jpg,water bottle,bottle,water bottle,yes,"A clear plastic water bottle. It has a light blue flip-top lid and white text on the side with time-based motivational messages, and it is partially filled with water."
+mug.jpg,mug,cup,mug,yes,A clear glass mug. It has a checkered pattern on its sides and a handle on the right.
+scissors.jpg,scissors,scissors,scissors,yes,"A pair of scissors. They have long, silver metal blades and black plastic handles, and they are resting on a dark, patterned surface."
+wallet-closed.jpg,wallet,suitcase,wallet,yes,"A grey wallet. It has a textured, pebbled surface with a repeating geometric pattern on the lower half and is resting on a dark, dotted mat."
+wallet-open.jpg,wallet,keyboard,wallet,yes,"A black leather wallet. It is open, showing several cards in its slots, including a green one and a blue one with text."
+laptop.jpg,laptop,person,laptop,yes,A black laptop. It has a dark grey logo on the lid and some visible smudges on its surface.
+tablet.jpg,tablet,,tablet,yes,"A tablet computer. It has a dark, dusty screen and is sitting in a clear protective case with a white stylus resting on top."
+eggs.jpg,egg,,egg,yes,A clear plastic egg carton. It has ten empty slots and holds two white eggs with red date stamps on them.
+fan.jpg,fan,plate,fan,yes,"A white Philips pedestal fan. It has a round wire cage, a central hub with the brand name, and stands on a white pole and base."
+light-bulbs.jpg,light bulb,cake,ceiling light fixture,yes,"A ceiling light fixture. It has a white, scalloped base with three glass shades, two of which hold bright, lit bulbs and one holds an unlit bulb."
+fridge.jpg,refrigerator,refrigerator,refrigerator,yes,"A stainless steel refrigerator. It has two doors, a silver handle on the bottom door, and a green energy label on the top right corner."
+glasses1.jpg,glasses,tissue box,glasses,yes,"A pair of silver-framed eyeglasses. They have clear lenses and are resting on a black, textured surface."
+glasses2.jpg,glasses,,glasses,yes,"A pair of rimless glasses. They have thin silver metal frames and clear lenses, resting on a dark, dotted surface."
+eraser.jpg,eraser,remote control,eraser,yes,"A Faber-Castell eraser. It has a dark green wrapper with white and red text, and a white eraser tip is visible at the bottom."
+pen.jpg,pen,,pen,yes,"A clear plastic pen. It has a silver clip on the top and is lying on a dark, textured surface."
+ruler.jpg,ruler,,ruler,yes,A clear plastic ruler. It has black measurement markings and numbers from 0 to 15 centimeters along its edge.
+hanger.jpg,hanger,bed,hanger,yes,A pink clothes hanger. It is made of thin wire and is resting on a white bed sheet.
+chair.jpg,chair,chair,chair,yes,"An orange plastic chair. It has a smooth, curved backrest and matching orange legs, viewed from directly above."
+banknote.jpg,banknote,person,banknote,yes,"A red and yellow banknote. It features a portrait of a man, the number 100, and Chinese characters."

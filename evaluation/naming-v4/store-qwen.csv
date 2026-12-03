@@ -1,0 +1,28 @@
+photo,expected,detector_said,app_said,correct,cloud_description
+apple.jpg,apple,apple,apple,yes,A red and yellow striped apple. It is being held in a person's hand and has a short green stem.
+banana.jpg,banana,banana,banana,yes,"A bunch of bananas. They are bright yellow with some green tips and brown spots, and they are sealed inside a clear plastic bag."
+pear1.jpg,pear,person,yellow kiwifruit,no,"A yellow kiwifruit. It is smooth and round, held in a hand above a box of other fruits wrapped in white foam netting."
+pear2.jpg,pear,bread,pear,yes,"A yellow Asian pear. It is being held in a hand, showing its smooth, speckled skin and round shape, with other pears in white foam nets visible in the background."
+orange1.jpg,orange,orange,orange,yes,"An orange. It is a round, bright orange fruit with a textured peel, held in a person's hand above a large pile of other oranges."
+orange2.jpg,orange,orange,orange,yes,An orange. A hand is holding one up in front of a large pile of other bright orange citrus fruits.
+carrot1.jpg,carrot,vase,carrot,yes,"A bag of carrots. They are bright orange, long, and wrapped in clear plastic with a twist-pull tab at the top."
+carrot2.jpg,carrot,orange,carrot,yes,A large orange carrot. It is sealed inside a clear plastic bag with a green sticker and white text on it.
+broccoli1.jpg,broccoli,basket,head,no,A head of broccoli. It is dark green and packed in a clear plastic container with a white barcode label on top.
+broccoli2.jpg,broccoli,broccoli,head,no,"A head of broccoli. It is dark green and bumpy, packed inside a clear plastic container held by a hand."
+tomato.jpg,tomato,glass,tomato,yes,"A clear plastic package of red tomatoes. It is held in a hand and features a blue label with the word ""TOMATO"" and a white sticker with a QR code."
+bread1.jpg,bread,person,bread,yes,A package of sliced white bread. It is held in a hand and has a white and yellow price label stuck to the clear plastic wrapping.
+bread2.jpg,bread,bread,loaf,no,A loaf of white bread. It is sealed in a clear plastic bag with a brown crust and a white label on the side.
+hotdog-bun.jpg,bread,,bread,yes,"A packaged bread roll. It has a golden-brown crust, is topped with chopped green onions and white sesame seeds, and sits inside a clear plastic bag with a yellow and white price label."
+milk.jpg,milk carton,,milk carton,yes,"A white milk carton. It has a white screw cap, blue and gold labels with Chinese text, and a picture of a black and white cow on the front."
+yogurt.jpg,yogurt,refrigerator,tub,no,"A tub of Greek-style yogurt. It has a dark blue label with white and gold text, a picture of a spoonful of white yogurt, and a clear plastic lid."
+cereal.jpg,cereal box,book,cereal box,yes,"A brown cereal box. It features a green Nestle logo, images of wheat stalks, and a bowl of cereal with milk at the bottom."
+chips.jpg,snack bag,snack bag,chips,no,"A bag of Lay's potato chips. It is a dark brown package featuring a picture of thick, ridged orange chips and a glazed pork rib, with the brand name printed in white on a red and yellow logo."
+chocolate.jpg,chocolate bar,milk carton,chocolate bar,yes,A Hershey's Cookies 'N' Creme chocolate bar. It is in a white and blue wrapper with a picture of the bar and cookie pieces on the front.
+noodles.jpg,noodles,snack bag,Ansung Noodle Soup,no,"A package of Ansung Noodle Soup. It is an orange and white bag featuring a picture of a bowl of spicy noodle soup with vegetables and the words ""Mild Spicy Soybean Taste Flavor."""
+pens.jpg,pen,snack bag,pen,yes,"A package of two black Pentel EnerGel-X gel pens. They are held in clear plastic packaging with a pink and purple header, and the pens have ribbed grips and are marked ""0.5""."
+scissors.jpg,scissors,scissors,scissors,yes,"A pair of scissors. They have bright green plastic handles and silver metal blades, and they are sealed in a blue and white cardboard package."
+batteries.jpg,battery,snack bag,battery,yes,"A pack of twelve Energizer AAA batteries. The packaging is white and yellow, and the batteries inside are silver and black with red logos."
+toothbrush1.jpg,toothbrush,credit card,toothbrush,yes,"A green and gold toothbrush. It has a textured green handle and light brown bristles, and it is hanging in front of its red and white packaging."
+toothbrush2.jpg,toothbrush,,toothbrush,yes,"A package of Colgate toothbrushes. It contains three white and purple toothbrushes with blue and white bristles, sealed in clear plastic with a red cardboard header."
+toothpaste1.jpg,toothpaste,cereal box,toothpaste,yes,"A stack of Colgate toothpaste boxes. They are red, white, and blue, and feature Chinese text and a picture of a tooth."
+toothpaste2.jpg,toothpaste,,toothpaste,yes,A stack of Darlie toothpaste boxes. They are white with pink flower designs and feature a green logo with a man in a top hat.
