@@ -739,6 +739,11 @@ button.camera-tool[aria-pressed="true"] {
   margin: 8px 0 0;
 }
 
+.label-other .label-other-note {
+  color: var(--mute);
+  font-size: 0.8em;
+}
+
 /* Recent scans, newest first. */
 .history-card {
   margin-top: 18px;

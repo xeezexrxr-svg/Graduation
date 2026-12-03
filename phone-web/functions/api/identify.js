@@ -61,6 +61,19 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "you could not read\n"
   + "TEXT: one line of any other readable text on the product, small print too (one TEXT line per "
   + "printed line, in reading order)";
+// Two parts, read at the same time, so a long label's important part comes fast:
+// "core" (main words, facts, nutrition table) and "text" (all other words).
+const CORE_LABEL_QUESTION = () => FULL_LABEL_QUESTION.replace(/\nTEXT: [^\n]*$/, "");
+const TEXT_LABEL_QUESTION = "Copy every line of readable text on the main product in this photo, exactly "
+  + "as printed, in its original language and script (do not translate), one printed line per line of "
+  + "your answer, in reading order. Leave out the nutrition table. Never guess or complete a word or "
+  + "number: leave out anything cut off, blurred or hidden. Ignore shelf price tags. Answer with the "
+  + "copied lines only.";
+const CHECK_CORE_QUESTION = "Copy, exactly as printed (do not translate), these lines from the main "
+  + "product in this photo: the biggest words, the brand, every line with a date, a dose or direction of "
+  + "use, a size, an allergen or a warning, and every row of the nutrition table (name and values on "
+  + "one line, separated by |). One printed line per line of your answer. Ignore shelf price tags. "
+  + "Leave out anything not fully readable. Answer with the copied lines only.";
 const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
@@ -293,8 +306,12 @@ function checkLines(checkAnswer) {
 // Marks with ⟦ ⟧ the words the checker did not read the same way. A Chinese,
 // Japanese or Korean character counts as read when it and a neighbour appear
 // together in the checker's text; other words and numbers must appear whole.
-const CJK_RUN = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+/u;
-const CHECK_UNIT = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+|\d+(?:[.\/\-:]\d+)*|[\p{L}\p{N}][\p{L}\p{N}'’]*/gu;
+const CJK_RUN = /^[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+$/u;
+// A Latin word stops where Chinese starts: "億光LED照明" is 億光 + LED + 照明. (Treating
+// "LED照明" as one Chinese run marked every Latin letter next to Chinese as unsure.)
+const CHECK_UNIT = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+|\d+(?:[.\/\-:]\d+)*|(?:(?![\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}])[\p{L}\p{N}'’])+/gu;
+// Text made comparable: full-width letters (ＬＥＤ) as normal ones, any case, no spaces.
+export const comparable = (text) => String(text).normalize("NFKC").toLowerCase().replace(/\s+/g, "").replace(/’/g, "'");
 
 export function markUnchecked(text, corpus, numbers) {
   let marked = "";
@@ -305,10 +322,12 @@ export function markUnchecked(text, corpus, numbers) {
     marked += text.slice(cursor, match.index);
     cursor = match.index + unit.length;
     if (CJK_RUN.test(unit)) {
-      const chars = [...unit];
-      const ok = chars.map((char, index) => (chars.length === 1 ? corpus.includes(char)
-        : (index > 0 && corpus.includes(chars[index - 1] + char))
-          || (index < chars.length - 1 && corpus.includes(char + chars[index + 1]))));
+      // Compared in normalised form, shown as printed.
+      const keys = [...comparable(unit)];
+      const chars = keys.length === [...unit].length ? [...unit] : keys;
+      const ok = keys.map((char, index) => (keys.length === 1 ? corpus.includes(char)
+        : (index > 0 && corpus.includes(keys[index - 1] + char))
+          || (index < keys.length - 1 && corpus.includes(char + keys[index + 1]))));
       chars.forEach((char, index) => {
         if (!ok[index] && (index === 0 || ok[index - 1])) marked += "⟦";
         marked += char;
@@ -318,12 +337,43 @@ export function markUnchecked(text, corpus, numbers) {
     } else {
       // A number as printed (2027.03.18) must be one the checker read; a word must appear in its text.
       const ok = /^\p{No}+$/u.test(unit) // a footnote mark such as ² is not a word
-        || (/^\d[\d.\/:-]*$/.test(unit) ? numbers.has(numberKey(unit)) : corpus.includes(unit.toLowerCase().replace(/’/g, "'")));
+        || (/^\d[\d.\/:-]*$/.test(unit) ? numbers.has(numberKey(unit)) : corpus.includes(comparable(unit)));
       marked += ok ? unit : `⟦${unit}⟧`;
       if (!ok) count += 1;
     }
   }
   return { text: marked + text.slice(cursor), count };
+}
+
+// The "text" part answers with plain lines: they become the other words.
+export function textOnlyReading(answer) {
+  const other = String(answer || "").split(/\r?\n/)
+    .map((line) => line.replace(/^[\s*•-]+/, "").replace(/^TEXT\s*[:：]\s*/, "").trim())
+    .filter((line) => line && !EMPTY_VALUE.test(line))
+    .slice(0, 60);
+  return { item: "", main: [], facts: [], unclear: "", other };
+}
+
+// A line stuck in a loop: the same 40 characters twice (both reads once repeated
+// "調味劑(水解大豆蛋白)、調味劑(水解乳清蛋白)…" on a sideways Heinz bottle). Shorter
+// repeats are normal: a fish-oil dose repeats "每次一顆，隨餐食用，或依專業人員建議食用"
+// for adults and children, and cheese ingredient lists repeat "(牛奶、食鹽、乳酸菌…)".
+export function loopingLine(text) {
+  const plain = String(text).replace(/[⟦⟧]/g, "");
+  const seen = new Set();
+  for (let index = 0; index + 40 <= plain.length; index += 1) {
+    const piece = plain.slice(index, index + 40);
+    if (seen.has(piece)) return true;
+    seen.add(piece);
+  }
+  return false;
+}
+
+// More than 40% of the line was not read the same way by the second read.
+export function mostlyUnsure(marked) {
+  const letters = String(marked).replace(/[⟦⟧\s]/g, "").length;
+  const unsure = (String(marked).match(/⟦[^⟧]*⟧/g) || []).join("").replace(/[⟦⟧\s]/g, "").length;
+  return letters > 12 && unsure / letters > 0.4;
 }
 
 export function checkLabelReading(reading, checkAnswer) {
@@ -356,11 +406,13 @@ export function checkLabelReading(reading, checkAnswer) {
   else if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
 
   let main = reading.main;
+  let unchecked = [];
   let facts = reading.facts.filter((fact) => !doubtful.includes(fact));
   let table = noTable ? null : nutrition?.table;
   // Words: only when the checker copied the whole label (not just numbers).
   if (fullText) {
-    const corpus = lines.map((line) => line.toLowerCase().replace(/\s+/g, "").replace(/’/g, "'")).join("\n");
+    // Joined without breaks: the checker often breaks a line inside a word ("未開" / "封後").
+    const corpus = lines.map(comparable).join("");
     let unsureWords = 0;
     const mark = (text) => {
       const result = markUnchecked(text, corpus, seenNumbers);
@@ -378,7 +430,24 @@ export function checkLabelReading(reading, checkAnswer) {
         rows: table.rows.map(([name, ...cells]) => [mark(name), ...cells]),
       };
     }
-    if (unsureWords) notes.push("Words with a dotted line could not be double-checked: check them yourself.");
+    // A line that is mostly unconfirmed, or that repeats itself, is left out: on a
+    // sideways Heinz bottle both reads got stuck in a loop and invented a long list.
+    // A looping line is invented text: left out. A mostly unconfirmed line may just be
+    // small print the second read skipped: kept, but apart, as "Not double-checked",
+    // and never as an Important fact.
+    const looped = [...other, ...facts.map(([, value]) => value)].filter(loopingLine).length;
+    other = other.filter((line) => !loopingLine(line));
+    facts = facts.filter(([, value]) => !loopingLine(value));
+    unchecked = [
+      ...facts.filter(([, value]) => mostlyUnsure(value)).map(([name, value]) => `${name}: ${value}`),
+      ...other.filter(mostlyUnsure),
+    ].map((line) => line.replace(/[⟦⟧]/g, ""));
+    facts = facts.filter(([, value]) => !mostlyUnsure(value));
+    other = other.filter((line) => !mostlyUnsure(line));
+    if (looped) notes.push("Some text could not be read reliably: check the label yourself.");
+    if (unsureWords && JSON.stringify([main, facts, other, table]).includes("⟦")) {
+      notes.push("Words with a dotted line could not be double-checked: check them yourself.");
+    }
   }
   if (table) {
     const sums = checkNutritionSums(table);
@@ -390,6 +459,7 @@ export function checkLabelReading(reading, checkAnswer) {
     ...reading,
     main,
     other,
+    ...(unchecked.length ? { uncheckedLines: unchecked } : {}),
     facts,
     unclear: [...notes, reading.unclear].filter(Boolean).join(" "),
   };
@@ -811,7 +881,10 @@ export async function onRequestPost({ request, env }) {
       const started = Date.now();
       const timing = {};
       const checkModel = (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL;
-      const checking = hedged(() => askChatModel(env, checkModel, imageUri, CHECK_QUESTION, 2500, {
+      const part = options.get("part"); // "core", "text", or both at once (older app pages)
+      const mainQuestion = part === "core" ? CORE_LABEL_QUESTION() : part === "text" ? TEXT_LABEL_QUESTION : FULL_LABEL_QUESTION;
+      const checkQuestion = part === "core" ? CHECK_CORE_QUESTION : CHECK_QUESTION;
+      const checking = hedged(() => askChatModel(env, checkModel, imageUri, checkQuestion, 2500, {
         detail: "high",
         thinking: false,
       })).then((result) => {
@@ -823,7 +896,7 @@ export async function onRequestPost({ request, env }) {
       });
       // No thinking step, sharp image: on 15 photos as accurate as thinking
       // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
-      const { answer = "", usage } = await hedged(() => askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
+      const { answer = "", usage } = await hedged(() => askChatModel(env, model, imageUri, mainQuestion, 2500, {
         thinking: testBranch && options.get("think") === "on" ? undefined : false,
         detail: (testBranch && options.get("detail")) || "high",
       }));
@@ -836,8 +909,17 @@ export async function onRequestPost({ request, env }) {
         new Promise((resolve) => { timer = setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
       ]);
       clearTimeout(timer);
-      const parsed = parseLabelReading(answer);
+      const parsed = part === "text" ? textOnlyReading(answer) : parseLabelReading(answer);
       let reading = checkLabelReading(parsed, check.answer);
+      if (part === "text") {
+        // Without a check, other words are not shown as if they were checked.
+        const words = check.answer ? reading
+          : { other: [], uncheckedLines: parsed.other, unclear: "" };
+        return jsonResponse({
+          words: { other: words.other, uncheckedLines: words.uncheckedLines || [], note: words.unclear || "" },
+          ...(testBranch ? { answer, usage, checkAnswer: check.answer, checkUsage: check.usage, timing } : {}),
+        });
+      }
       // No check came back (too slow or failed): every number is hidden, and the
       // note says why, so the reader knows trying again can help.
       if (reading && !check.answer && reading.unclear !== parsed.unclear) {

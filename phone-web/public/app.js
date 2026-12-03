@@ -965,20 +965,49 @@ function renderResult(result) {
     resultContent.append(section);
   }
   // The rest of the label is folded away and not read aloud, so the result stays short.
-  if (reading?.other.length) {
-    const rest = document.createElement("details");
-    rest.className = "result-block label-other";
-    const summary = document.createElement("summary");
-    summary.textContent = "All other words on the label";
+  const otherWords = renderLabelOther(reading);
+  if (otherWords) resultContent.append(otherWords);
+  readButton.disabled = !("speechSynthesis" in window);
+}
+
+// "All other words on the label", folded away and not read aloud. They come in
+// a second part that can take longer: until then the section says so.
+function renderLabelOther(reading) {
+  const other = reading?.other || [];
+  const unchecked = reading?.uncheckedLines || [];
+  if (!reading || (!other.length && !unchecked.length && !reading.wordsPending && !reading.wordsNote)) return null;
+  const rest = document.createElement("details");
+  rest.className = "result-block label-other";
+  const summary = document.createElement("summary");
+  summary.textContent = reading.wordsPending ? "All other words on the label: still reading…" : "All other words on the label";
+  rest.append(summary);
+  if (other.length) {
     const text = document.createElement("p");
-    for (const [index, line] of reading.other.entries()) {
+    for (const [index, line] of other.entries()) {
       if (index) text.append("\n");
       appendMarked(text, line);
     }
-    rest.append(summary, text);
-    resultContent.append(rest);
+    rest.append(text);
   }
-  readButton.disabled = !("speechSynthesis" in window);
+  // Lines only one read saw (often small print): shown apart, all dotted.
+  if (unchecked.length) {
+    const heading = document.createElement("h4");
+    heading.className = "result-block-heading";
+    heading.textContent = "Not double-checked: check these yourself";
+    const text = document.createElement("p");
+    for (const [index, line] of unchecked.entries()) {
+      if (index) text.append("\n");
+      appendMarked(text, `⟦${line}⟧`);
+    }
+    rest.append(heading, text);
+  }
+  if (reading.wordsNote) {
+    const note = document.createElement("p");
+    note.className = "label-other-note";
+    note.textContent = reading.wordsNote;
+    rest.append(note);
+  }
+  return rest;
 }
 
 // Words the second read did not read the same way come wrapped in ⟦ ⟧. Returns
@@ -1644,11 +1673,12 @@ const LABEL_TIMEOUT_MS = 150000;
 
 // Sends the photo (or the closest object's crop) to the ClearView cloud.
 // careful: use the slower, smarter model.
-async function askCloud(image, { careful = false, label = false } = {}) {
+// label: "core" (main words, facts, table) or "text" (all other words) of Read the label.
+async function askCloud(image, { careful = false, label = "" } = {}) {
   if (!navigator.onLine) throw new Error("You're offline. Connect to the internet and try again.");
   let response;
   try {
-    response = await fetch(label ? "/api/identify?label=1" : careful ? "/api/identify?careful=1" : "/api/identify", {
+    response = await fetch(label ? `/api/identify?label=1&part=${label}` : careful ? "/api/identify?careful=1" : "/api/identify", {
       method: "POST",
       headers: {
         "Content-Type": image.type || "image/jpeg",
@@ -1807,8 +1837,22 @@ async function readLabel() {
     if (!outdated()) setStatus("This label has a lot of text. Still reading… (up to 2 minutes)");
   }, 20000);
   try {
-    const { reading } = await askCloud(labelImage || selectedImage, { label: true });
+    // Both parts at once: the important part (short) comes first, all the other
+    // words (long on a busy label) follow into the folded section.
+    const image = labelImage || selectedImage;
+    const wordsPart = askCloud(image, { label: "text" }).catch((error) => {
+      console.error("Other words of the label failed", error);
+      return null;
+    });
+    const core = await askCloud(image, { label: "core" });
     if (outdated()) return;
+    let reading = core.reading && { ...core.reading, wordsPending: true };
+    if (!reading) {
+      // Nothing important was readable: the other words may still say something.
+      const words = (await wordsPart)?.words;
+      if (outdated()) return;
+      if (words?.other.length) reading = { item: "", main: [], facts: [], unclear: words.note, ...words };
+    }
     if (!reading) {
       setStatus("I couldn't read any words on this label. Move closer, avoid glare, and try again.", "warning");
       return;
@@ -1825,6 +1869,7 @@ async function readLabel() {
       reading.unclear ? "warning" : "success");
     resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
     if (autoReadInput.checked) readAloud();
+    if (reading.wordsPending) fillInOtherWords(result, wordsPart, outdated);
   } catch (error) {
     if (!outdated()) setStatus(error.message || "Could not read the label. Please try again.", "error");
   } finally {
@@ -1835,6 +1880,28 @@ async function readLabel() {
       retryButton.disabled = false;
     }
   }
+}
+
+// Puts the second part (all other words) into the result once it arrives, without
+// redrawing the rest (Read aloud may be speaking it).
+async function fillInOtherWords(result, wordsPart, outdated) {
+  const words = (await wordsPart)?.words;
+  if (outdated() || lastScan?.result !== result) return;
+  const reading = {
+    ...result.reading,
+    wordsPending: false,
+    other: words?.other || [],
+    uncheckedLines: words?.uncheckedLines || [],
+    wordsNote: words ? words.note : "The other words could not be read this time. Try Read the label again.",
+  };
+  const filled = { ...result, reading };
+  if (recentScans[0]?.result === result) recentScans[0].result = filled;
+  lastScan.result = filled;
+  const old = resultContent.querySelector(".label-other");
+  const fresh = renderLabelOther(reading);
+  if (old && fresh) old.replaceWith(fresh);
+  else if (fresh) resultContent.append(fresh);
+  else old?.remove();
 }
 
 const warmUpDetector = () => loadDetector().catch(() => {});

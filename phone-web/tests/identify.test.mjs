@@ -400,3 +400,29 @@ test("a nutrition table must add up", () => {
   // Heinz ketchup's own rounding (6.7 per 17 g, 42 per 100 g) is not a misread.
   assert.deepEqual(checkNutritionSums({ title: "", serving: ["每一份量 17公克"], columns: ["每份", "每100公克"], rows: [["熱量", "6.7大卡", "42大卡"], ["碳水化合物", "1.3公克", "8.4公克"], ["鈉", "194毫克", "1213毫克"]] }).notes, []);
 });
+
+test("Latin letters next to Chinese are checked as words (億光LED照明)", () => {
+  // Real false alarms from the Carrefour bulb box: LED and W were printed and read by both.
+  assert.equal(markUnchecked("億光LED照明", "億光led照明", new Set()).text, "億光LED照明");
+  assert.equal(markUnchecked("10W白光", "10w白光", new Set(["10"])).text, "10W白光");
+  assert.equal(markUnchecked("ＬＥＤ球泡燈", "led球泡燈", new Set()).text, "ＬＥＤ球泡燈");
+  // A real misread is still caught.
+  assert.equal(markUnchecked("億光LEB照明", "億光led照明", new Set()).text, "億光⟦LEB⟧照明");
+});
+
+test("a looping line is left out; a mostly unconfirmed line is kept apart", async () => {
+  const { loopingLine, mostlyUnsure } = await import("../functions/api/identify.js");
+  // Real loop from the sideways Heinz bottle.
+  assert.equal(loopingLine("調味酸(乳酸、檸檬酸)、調味劑(酵母萃取物)、調味劑(水解植物蛋白)、調味劑(水解大豆蛋白)、調味劑(水解乳清蛋白)、調味劑(水解酵母蛋白)、調味劑(水解玉米蛋白)、調味劑(水解小麥蛋白)、調味劑(水解大豆蛋白)、調味劑(水解乳清蛋白)、調味劑(水解酵母蛋白)、調味劑(水解玉米蛋白)、調味劑(水解小麥蛋白)"), true);
+  // Real long lists with short repeats are not loops.
+  assert.equal(loopingLine("WATER, SODIUM LAURETH SULFATE, SODIUM CHLORIDE, SODIUM CITRATE, SODIUM BENZOATE, SODIUM HYDROXIDE"), false);
+  assert.equal(loopingLine("切達乾酪(牛奶、食鹽、乳酸菌、凝乳酶)、馬蘇瑞拉起司(牛奶、食鹽、乳酸菌、凝乳酶)"), false);
+  // The fish-oil dose repeats a 20-character phrase for adults and children: it must stay.
+  assert.equal(loopingLine("成人及13-17歲青少年每日三次，每次一顆，隨餐食用，或依專業人員建議食用；4-12歲孩童，每日兩次，每次一顆，隨餐食用，或依專業人員建議食用。"), false);
+  assert.equal(mostlyUnsure("⟦負責廠商電話⟧：⟦0800⟧-⟦011169⟧"), true);
+  assert.equal(mostlyUnsure("成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑（碳酸氫⟦鈉⟧）、香料"), false);
+  const reading = parseLabelReading("MAIN: 餅乾\nTEXT: 成分：小麥粉、砂糖\nTEXT: 負責廠商電話：0800-011169");
+  const checked = checkLabelReading(reading, "餅乾\n成分：小麥粉、砂糖");
+  assert.deepEqual(checked.other, ["成分：小麥粉、砂糖"]);
+  assert.deepEqual(checked.uncheckedLines, ["負責廠商電話：0800-011169"]);
+});
