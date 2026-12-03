@@ -57,6 +57,9 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "ALLERGENS: \nWARNINGS: \n"
   + "TABLE: the nutrition table's title\nSERVING: a line above the table, such as the serving size\n"
   + "COLUMNS: column headings separated by |\nROW: row name | value | value (one ROW line per table row)\n"
+  + "TURN: only if most of the label's text runs sideways or upside down: how many degrees the photo must "
+  + "be turned clockwise for that text to be upright (90, 180 or 270)
+"
   + "UNCLEAR: one short sentence, in simple everyday English words a child knows, about important text "
   + "you could not read\n"
   + "TEXT: one line of any other readable text on the product, small print too (one TEXT line per "
@@ -189,6 +192,7 @@ function taggedFields(text) {
     const cells = () => value.split("|").map((cell) => cell.trim());
     if (tag === "MAIN" || tag === "TEXT") fields[TAGS[tag]].push(value);
     else if (TAGS[tag]) fields[TAGS[tag]] = fields[TAGS[tag]] ? `${fields[TAGS[tag]]}; ${value}` : value;
+    else if (tag === "TURN") fields.turn = value;
     else if (tag === "TABLE") table.title = value;
     else if (tag === "SERVING") table.serving.push(value);
     else if (tag === "COLUMNS") table.columns = cells().filter(Boolean);
@@ -226,6 +230,9 @@ export function parseLabelReading(answer) {
   };
   const nutrition = parseNutrition(fields.nutrition);
   if (nutrition) reading.nutrition = nutrition;
+  // The text is sideways or upside down: the app turns the photo and reads again.
+  const turn = Number(String(fields.turn || "").match(/\d+/)?.[0]);
+  if ([90, 180, 270].includes(turn)) reading.turn = turn;
   return reading.main.length || reading.facts.length || reading.other.length || nutrition ? reading : null;
 }
 
