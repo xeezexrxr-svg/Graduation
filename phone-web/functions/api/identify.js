@@ -71,8 +71,9 @@ const TEXT_LABEL_QUESTION = "Copy every line of readable text on the main produc
   + "copied lines only.";
 const CHECK_CORE_QUESTION = "Copy, exactly as printed (do not translate), these lines from the main "
   + "product in this photo: the biggest words, the brand, every line with a date, a dose or direction of "
-  + "use, a size, an allergen or a warning, and every row of the nutrition table (name and values on "
-  + "one line, separated by |). One printed line per line of your answer. Ignore shelf price tags. "
+  + "use, a size, an allergen or a warning, and every row of the nutrition table with all of its "
+  + "numbers, amounts and % values (name and values on one line, separated by |). One printed line per "
+  + "line of your answer. Ignore shelf price tags. "
   + "Leave out anything not fully readable. Answer with the copied lines only.";
 const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
 const LABEL_FACTS = [
