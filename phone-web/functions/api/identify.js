@@ -250,6 +250,14 @@ const CHECK_QUESTION = "Copy every line of readable text on the main product in 
   + "table row, put its name and values on one line, separated by |. Ignore shelf price tags. Leave out "
   + "anything not fully readable. Answer with the copied lines only.";
 const CHECK_GRACE_MS = 35000;
+// The tie-breaker: only the numbers, worded differently again.
+const TIE_BREAK_QUESTION = "Look closely at the main product in this photo and write down, exactly as "
+  + "printed, every date, every dose or direction of use, every size or weight, and every row of the "
+  + "nutrition table with all of its numbers (name and values on one line, separated by |). Ignore shelf "
+  + "price tags. Leave out anything not fully readable. Answer with those lines only.";
+// A date, dose or size left out, or a nutrition number shown as ?, after the check.
+export const heldBack = (reading) => Boolean(reading)
+  && /could not read (the date|the size|how much|a nutrition)|nutrition table could not be read for sure/.test(reading.unclear || "");
 
 // Read a page online. Two differently worded questions, so the reads are less alike.
 const PAGE_QUESTION = "Copy all the text on this page exactly as printed, in its original language and "
@@ -984,6 +992,15 @@ export async function onRequestPost({ request, env }) {
       clearTimeout(timer);
       const parsed = part === "text" ? textOnlyReading(answer) : parseLabelReading(answer);
       let reading = checkLabelReading(parsed, check.answer);
+      // Something was held back because the two reads differed: a third, short read of
+      // only the numbers decides. Shown when the main read agrees with either other read.
+      let tieBreak = null;
+      if (part !== "text" && check.answer && heldBack(reading)) {
+        tieBreak = await hedged(() => askChatModel(env, CHECK_MODEL, imageUri, TIE_BREAK_QUESTION, 1500, {
+          detail: "high", thinking: false,
+        })).catch(() => null);
+        if (tieBreak?.answer) reading = checkLabelReading(parsed, `${check.answer}\n${tieBreak.answer}`);
+      }
       if (part === "text") {
         // Without a check, other words are not shown as if they were checked.
         const words = check.answer ? reading
@@ -1006,7 +1023,8 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({
         reading: reading || undefined,
         // Test branches also return the raw answers and cost, for evaluation/label-test.
-        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage, checkLate: check.late, timing } : {}),
+        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage, checkLate: check.late, timing,
+          tieBreak: tieBreak?.answer, tieBreakUsage: tieBreak?.usage } : {}),
       });
     }
     // Describe and read the label at the same time; a failed label read

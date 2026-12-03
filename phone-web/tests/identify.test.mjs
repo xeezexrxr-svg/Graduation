@@ -471,3 +471,28 @@ test("a quote mark on its own is not a word to check", () => {
   assert.equal(markUnchecked("“咕咚”就在我們‘咕咚’", "咕咚就在我們咕咚", new Set()).count, 0);
   assert.equal(markUnchecked("Don’t", "don't", new Set()).count, 0); // the checker text is normalised first
 });
+
+test("a held-back date is decided by a third read", async () => {
+  const { heldBack } = await import("../functions/api/identify.js");
+  const questions = [];
+  const env = {
+    CF_PAGES_BRANCH: "main",
+    AI: {
+      run: async (model, input) => {
+        const question = input.messages[0].content[0].text;
+        questions.push(question.slice(0, 20));
+        if (question.startsWith("Read the label")) return { response: "ITEM: batteries\nMAIN: Energizer MAX\nDATES: 12-2035" };
+        if (question.startsWith("Look closely")) return { response: "12-2035" }; // the third read
+        return { response: "Energizer MAX\n10 YEAR SHELF LIFE" }; // the check missed the date
+      },
+    },
+  };
+  const request = new Request("https://graduation-6j1.pages.dev/api/identify?label=1&part=core", {
+    method: "POST", headers: { "Content-Type": "image/jpeg", [CLIENT_HEADER]: "test" }, body: new Uint8Array([1, 2, 3]),
+  });
+  const { reading } = await (await onRequestPost({ request, env })).json();
+  assert.deepEqual(reading.facts, [["Dates", "12-2035"]]);
+  assert.equal(questions.length, 3);
+  assert.equal(heldBack({ unclear: "I could not read the date for sure. Check it yourself." }), true);
+  assert.equal(heldBack({ unclear: "Some small text is blurry." }), false);
+});
