@@ -29,6 +29,16 @@ const LABEL_QUESTION = "Is any text printed or written on the object? If yes, co
   + "original language and script, without translating. If you cannot read any text, use an empty "
   + "string. Return JSON only: {\"visible_text\":\"\",\"product\":\"\"} where product is the product "
   + "name in English if the text names one.";
+// Test branches only (?label=1): read the whole label and sort it for the
+// label-first result screen. Being compared across models before any use.
+const FULL_LABEL_QUESTION = "Read the label of the main product in this photo. Copy words exactly as "
+  + "printed, in their original language and script (do not translate). Never guess: if a word, "
+  + "number or date is cut off, blurred or hidden, leave it out and say so in \"unclear\". "
+  + "Return JSON only, leaving out fields you cannot see: {\"item\":\"what it is, in 1-3 plain English "
+  + "words\",\"main\":[\"the biggest words on the label, 1-3 lines\"],\"brand\":\"\",\"type\":\"\","
+  + "\"size\":\"weight, volume or count\",\"price\":\"\",\"dates\":\"use-by / expiry dates with their label\","
+  + "\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\",\"unclear\":\"important text "
+  + "you could not read, in plain English\",\"other\":\"all other readable text on the label\"}";
 // Answers that describe the instructions or say "no text" instead of quoting text.
 const NOT_LABEL_TEXT = /^(none|no( readable| visible)? text|n\/a|empty|unknown)$|traditional chinese|chinese characters|label text|visible text|exact text|original language/i;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -351,6 +361,11 @@ export async function onRequestPost({ request, env }) {
       rawTypes[name] = describeResultType(raw);
       return readAiResult(raw);
     };
+    if (testBranch && options.get("label") === "1") {
+      const started = Date.now();
+      const { answer = "" } = (await ask("fullLabel", FULL_LABEL_QUESTION, 700)) || {};
+      return jsonResponse({ model: testModel || VISION_MODEL, seconds: (Date.now() - started) / 1000, answer });
+    }
     // Describe and read the label at the same time; a failed label read
     // doesn't block the description.
     const [objectResult, textResult] = await Promise.all([
