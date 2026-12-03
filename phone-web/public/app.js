@@ -2004,8 +2004,12 @@ function mergeSides(first, second) {
   const facts = [...first.facts];
   for (const [name, value] of second.facts) {
     const index = facts.findIndex(([other]) => other === name);
+    const known = index < 0 ? "" : facts[index][1].replace(/[⟦⟧\s]/g, "");
+    const added = value.replace(/[⟦⟧\s]/g, "");
     if (index < 0) facts.push([name, value]);
-    else if (!sameText(facts[index][1], value)) facts[index] = [name, `${facts[index][1]} · ${value}`];
+    // One side already says it, perhaps in fewer words ("無加糖" and "無加糖 無加膠"): keep the longer.
+    else if (added.includes(known)) facts[index] = [name, value];
+    else if (!known.includes(added)) facts[index] = [name, `${facts[index][1]} · ${value}`];
   }
   const tableRows = (reading) => reading.nutrition?.rows.length || 0;
   const other = [...first.other];
