@@ -182,7 +182,7 @@ export async function readAiResult(result) {
   }
   // Moondream wraps its output as { result: { answer, … }, usage }, unlike its docs.
   if (value && typeof value.result === "object" && value.result !== null && !("answer" in value)) {
-    value = value.result;
+    value = value.usage ? { ...value.result, usage: value.usage } : value.result;
   }
   return value;
 }
@@ -226,7 +226,7 @@ async function askChatModel(env, model, imageUri, question, maxTokens) {
   const value = await readAiResult(raw);
   const answer = value?.response ?? value?.choices?.[0]?.message?.content ?? value?.answer ?? "";
   const text = typeof answer === "string" ? answer : JSON.stringify(answer);
-  return { answer: text.replace(/<think>[\s\S]*?<\/think>/g, "").trim() };
+  return { answer: text.replace(/<think>[\s\S]*?<\/think>/g, "").trim(), usage: value?.usage };
 }
 
 function describeResultType(value) {
@@ -363,8 +363,8 @@ export async function onRequestPost({ request, env }) {
     };
     if (testBranch && options.get("label") === "1") {
       const started = Date.now();
-      const { answer = "" } = (await ask("fullLabel", FULL_LABEL_QUESTION, 700)) || {};
-      return jsonResponse({ model: testModel || VISION_MODEL, seconds: (Date.now() - started) / 1000, answer });
+      const { answer = "", usage } = (await ask("fullLabel", FULL_LABEL_QUESTION, 700)) || {};
+      return jsonResponse({ model: testModel || VISION_MODEL, seconds: (Date.now() - started) / 1000, answer, usage });
     }
     // Describe and read the label at the same time; a failed label read
     // doesn't block the description.
