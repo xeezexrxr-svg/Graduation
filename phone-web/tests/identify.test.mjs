@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
+import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
 
 // Calls /api/identify with a fake Workers AI and returns the models it was asked to use.
 async function modelsUsed(query, branch) {
@@ -183,7 +183,12 @@ test("'Read the label' asks Qwen and returns the sorted reading only", async () 
   const used = [];
   const env = {
     CF_PAGES_BRANCH: "main",
-    AI: { run: async (model) => { used.push(model); return { response: '{"item":"batteries","main":["Energizer MAX"],"dates":"12-2035"}' }; } },
+    AI: {
+      run: async (model) => {
+        used.push(model);
+        return { response: model.includes("qwen") ? '{"item":"batteries","main":["Energizer MAX"],"dates":"12-2035"}' : '{"dates":["12-2035"],"dose":[]}' };
+      },
+    },
   };
   const request = new Request("https://graduation-6j1.pages.dev/api/identify?label=1", {
     method: "POST",
@@ -191,7 +196,20 @@ test("'Read the label' asks Qwen and returns the sorted reading only", async () 
     body: new Uint8Array([1, 2, 3]),
   });
   const body = await (await onRequestPost({ request, env })).json();
-  assert.deepEqual(used, ["@cf/qwen/qwen3.8-27b"]);
+  assert.deepEqual(used, ["@cf/qwen/qwen3.8-27b", "@cf/meta/llama-4-scout-17b-16e-instruct"]);
   assert.deepEqual(body.reading.facts, [["Dates", "12-2035"]]);
   assert.equal(body.answer, undefined); // the raw answer is for test branches only
+});
+
+test("a date is shown only when the checking model read the same digits", () => {
+  const reading = { item: "yogurt", main: ["希臘式優酪"], facts: [["Size", "500 g"], ["Dates", "2025.12.16"]], unclear: "", other: [] };
+  // Real case: Qwen read 2025.12.16 once, but the tub says 2026.12.16.
+  const doubted = checkLabelReading(reading, '{"dates":["2026.12.16"],"dose":[]}');
+  assert.deepEqual(doubted.facts, [["Size", "500 g"]]);
+  assert.match(doubted.unclear, /could not read the date for sure/);
+  const agreed = checkLabelReading({ ...reading, facts: [["Dates", "2026.12.16"]] }, '{"dates":["2026/12/16"]}');
+  assert.deepEqual(agreed.facts, [["Dates", "2026.12.16"]]);
+  // A partial read or a failed check never confirms a date.
+  assert.equal(checkLabelReading(reading, '{"dates":["12.16"]}').facts.length, 1);
+  assert.equal(checkLabelReading(reading, "").facts.length, 1);
 });

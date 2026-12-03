@@ -118,6 +118,37 @@ export function parseLabelReading(answer) {
   };
   return reading.main.length || reading.facts.length || reading.other.length ? reading : null;
 }
+
+// Dates and doses are checked by a second model: the same yogurt photo read as
+// 2026.12.16 once and 2025.12.16 the next time. One that the checker did not
+// read with the same digits is taken out and the reader is asked to check it.
+const CHECK_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+const CHECK_QUESTION = "Copy every date and every dose or direction of use printed on the main product "
+  + "in this photo, exactly as printed (digits and words). Ignore shelf price tags. Leave out anything "
+  + "not fully readable. Return JSON only: {\"dates\":[\"\"],\"dose\":[\"\"]}";
+const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use" };
+const digitsOf = (text) => String(text).replace(/\D/g, "");
+const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
+
+export function checkLabelReading(reading, checkAnswer) {
+  if (!reading) return reading;
+  const checked = looseLabelJson(String(checkAnswer || "")) || {};
+  const seen = [...listValue(checked.dates), ...listValue(checked.dose)];
+  const confirmed = (value) => {
+    const digits = digitsOf(value);
+    // Every number in it must be one the checker read too, in the same order.
+    if (digits) return seen.some((piece) => digitsOf(piece).includes(digits));
+    return seen.some((piece) => squashed(piece).includes(squashed(value)) || squashed(value).includes(squashed(piece)));
+  };
+  const doubtful = reading.facts.filter(([name, value]) => CHECKED_FACTS[name] && !confirmed(value));
+  if (!doubtful.length) return reading;
+  const note = `I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`;
+  return {
+    ...reading,
+    facts: reading.facts.filter((fact) => !doubtful.includes(fact)),
+    unclear: reading.unclear ? `${note} ${reading.unclear}` : note,
+  };
+}
 // Answers that describe the instructions or say "no text" instead of quoting text.
 const NOT_LABEL_TEXT = /^(none|no( readable| visible)? text|n\/a|empty|unknown)$|traditional chinese|chinese characters|label text|visible text|exact text|original language/i;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -442,12 +473,19 @@ export async function onRequestPost({ request, env }) {
     };
     if (options.get("label") === "1") {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
-      const { answer = "", usage } = await askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900);
-      const reading = parseLabelReading(answer);
+      const [{ answer = "", usage }, check] = await Promise.all([
+        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900),
+        // A failed check leaves every date and dose unconfirmed, never trusted.
+        askChatModel(env, CHECK_MODEL, imageUri, CHECK_QUESTION, 200).catch((error) => {
+          console.error("Date and dose check failed", error);
+          return { answer: "" };
+        }),
+      ]);
+      const reading = checkLabelReading(parseLabelReading(answer), check.answer);
       return jsonResponse({
         reading: reading || undefined,
-        // Test branches also return the raw answer and cost, for evaluation/label-test.
-        ...(testBranch ? { answer, usage, model } : {}),
+        // Test branches also return the raw answers and cost, for evaluation/label-test.
+        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage } : {}),
       });
     }
     // Describe and read the label at the same time; a failed label read
