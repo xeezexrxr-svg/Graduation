@@ -193,6 +193,10 @@ const CHECK_QUESTION = "Copy every date, every dose or direction of use, and eve
   + "words), and every row of its nutrition table if it has one. Ignore shelf price tags. Leave out "
   + "anything not fully readable. Return JSON only: "
   + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"],\"nutrition\":[[\"row name\",\"value\",\"value\"]]}";
+// The checker can also copy every line of text, so words can be double-checked too.
+const CHECK_TEXT_QUESTION = CHECK_QUESTION.replace("Return JSON only: {",
+  "Also copy every line of readable text on the main product, exactly as printed, in reading order. "
+  + "Return JSON only: {\"text\":[\"\"],");
 const CHECK_GRACE_MS = 35000;
 // Looks like a date: 2026.11.23, 7.07.15, 12/2035, 2026-12-16.
 const DATE_LIKE = /\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4}|\b\d{1,2}[\/-]\d{4}\b/;
@@ -600,9 +604,16 @@ export async function onRequestPost({ request, env }) {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
       // A failed or late check leaves every date, dose, size and nutrition number
       // unconfirmed, never trusted.
-      const checking = askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri, CHECK_QUESTION, 900, {
+      const started = Date.now();
+      const timing = {};
+      const wordCheck = testBranch && options.get("wordcheck") === "1";
+      const checking = askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri,
+        wordCheck ? CHECK_TEXT_QUESTION : CHECK_QUESTION, wordCheck ? 2500 : 900, {
         detail: "high",
         thinking: false,
+      }).then((result) => {
+        timing.check = (Date.now() - started) / 1000;
+        return result;
       }).catch((error) => {
         console.error("Label check failed", error);
         return { answer: "" };
@@ -614,6 +625,7 @@ export async function onRequestPost({ request, env }) {
         detail: (testBranch && options.get("detail")) || "high",
         json: testBranch && options.get("json") === "1",
       });
+      timing.main = (Date.now() - started) / 1000;
       // The reader is waiting: give the check at most 35 more seconds (on a busy
       // evening 1 in 6 checks came back more than 20 s after the main read).
       let timer;
@@ -637,7 +649,7 @@ export async function onRequestPost({ request, env }) {
       return jsonResponse({
         reading: reading || undefined,
         // Test branches also return the raw answers and cost, for evaluation/label-test.
-        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage, checkLate: check.late } : {}),
+        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage, checkLate: check.late, timing } : {}),
       });
     }
     // Describe and read the label at the same time; a failed label read
