@@ -1774,7 +1774,9 @@ async function readLabel() {
     // Recent scans then show the label reading too.
     if (recentScans[0]?.result === lastScan.result) recentScans[0].result = result;
     lastScan.result = result;
-    labelButton.hidden = true; // a second read costs as much and says the same
+    // A second read costs as much and says the same, unless the numbers could
+    // not be double-checked in time: then trying again can help.
+    labelButton.hidden = !reading.unchecked;
     setStatus(reading.unclear ? "Read the label. Some of it couldn't be read: see below." : "Read the label.",
       reading.unclear ? "warning" : "success");
     resultContent.querySelector(".object-title")?.focus({ preventScroll: true });

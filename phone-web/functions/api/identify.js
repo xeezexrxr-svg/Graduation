@@ -619,7 +619,18 @@ export async function onRequestPost({ request, env }) {
         checking,
         new Promise((resolve) => { setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
       ]);
-      const reading = checkLabelReading(parseLabelReading(answer), check.answer);
+      const parsed = parseLabelReading(answer);
+      let reading = checkLabelReading(parsed, check.answer);
+      // No check came back (too slow or failed): every number is hidden, and the
+      // note says why, so the reader knows trying again can help.
+      if (reading && !check.answer && reading.unclear !== parsed.unclear) {
+        reading = {
+          ...reading,
+          unchecked: true,
+          unclear: ["I could not double-check the numbers in time, so they are hidden. Try Read the label again.",
+            parsed.unclear].filter(Boolean).join(" "),
+        };
+      }
       return jsonResponse({
         reading: reading || undefined,
         // Test branches also return the raw answers and cost, for evaluation/label-test.

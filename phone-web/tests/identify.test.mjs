@@ -290,3 +290,24 @@ test("big words past the third line are kept, not dropped", () => {
   assert.deepEqual(reading.main, ["PHILIPS", "LED ESSENTIAL 球泡", "15.2W LED"]);
   assert.deepEqual(reading.other, ["3000K 燈泡色", "2100 流明", "省電 88%*"]);
 });
+
+test("when the check does not come back, the numbers are hidden and the reader is told why", async () => {
+  const env = {
+    CF_PAGES_BRANCH: "main",
+    AI: {
+      run: async (model, input) => {
+        if (input.messages[0].content[0].text.startsWith("Copy every date")) throw new Error("timeout");
+        return { response: '{"item":"yogurt","main":["希臘式優酪"],"brand":"福樂","dates":"2026.12.16"}' };
+      },
+    },
+  };
+  const request = new Request("https://graduation-6j1.pages.dev/api/identify?label=1", {
+    method: "POST",
+    headers: { "Content-Type": "image/jpeg", [CLIENT_HEADER]: "test" },
+    body: new Uint8Array([1, 2, 3]),
+  });
+  const { reading } = await (await onRequestPost({ request, env })).json();
+  assert.deepEqual(reading.facts, [["Brand", "福樂"]]);
+  assert.equal(reading.unchecked, true);
+  assert.match(reading.unclear, /double-check the numbers in time/);
+});
