@@ -1179,3 +1179,11 @@ select {
   color: var(--mute);
   font-size: 15px;
 }
+
+/* "Better photo" tip under a label reading. */
+.object-description.photo-tip {
+  padding: 8px 12px;
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  background: var(--raise);
+}

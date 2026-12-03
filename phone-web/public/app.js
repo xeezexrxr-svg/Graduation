@@ -54,6 +54,8 @@ const textCameraTip = document.querySelector("#textCameraTip");
 const autoCaptureInput = document.querySelector("#autoCapture");
 const retryButton = document.querySelector("#retryButton");
 const labelButton = document.querySelector("#labelButton");
+const sideButton = document.querySelector("#sideButton");
+const sideInput = document.querySelector("#sideInput");
 const historyCard = document.querySelector("#historyCard");
 const historyList = document.querySelector("#historyList");
 const lineSpacingInput = document.querySelector("#lineSpacing");
@@ -202,6 +204,7 @@ function showSelectedImage(blob, sharper = blob) {
   retryButton.disabled = false;
   labelButton.hidden = true;
   labelButton.disabled = false;
+  sideButton.hidden = true;
 }
 
 // Light, zoom and tap-to-focus, on phones whose camera offers them to websites
@@ -908,6 +911,7 @@ function renderResult(result) {
       },
       reading.nutrition && { heading: splitMarks(reading.nutrition.title).text || "Nutrition", nutrition: reading.nutrition },
       reading.unclear && { heading: "Check this yourself", lead: "Check this yourself: ", body: reading.unclear, className: "check-it" },
+      photoTip(reading) && { heading: "Better photo", lead: "Tip: ", body: photoTip(reading), className: "photo-tip" },
     ].filter(Boolean)
     : [
       { body: `${nameSentence(label, unsure)} ${explanation}` },
@@ -1114,6 +1118,7 @@ function rememberScan(result) {
       renderResult(scan.result);
       retryButton.hidden = true;
       labelButton.hidden = true;
+      sideButton.hidden = true;
       setStatus(`Showing an earlier scan: ${scan.result.label}.`, "info");
       resultContent.querySelector(".object-title")?.focus();
     });
@@ -1920,6 +1925,7 @@ async function readLabel() {
     // A second read costs as much and says the same, unless the numbers could
     // not be double-checked in time: then trying again can help.
     labelButton.hidden = !reading.unchecked;
+    sideButton.hidden = false;
     setStatus(reading.unclear ? "Read the label. Some of it couldn't be read: see below." : "Read the label.",
       reading.unclear ? "warning" : "success");
     resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
@@ -1959,6 +1965,100 @@ async function fillInOtherWords(result, wordsPart, outdated) {
   else old?.remove();
 }
 
+// One tip for a better photo, from what the label reading could not read (the
+// reader writes notes like "hidden by a shiny glare"). In the 60 Carrefour photos:
+// glare 7, covered 4, another side 17, cut off 3, blurry or tiny print most others.
+const OUR_NOTES = /(I could not (read|double-check)[^.]*\.( Check it yourself\.| Try Read the label again\.)?|Some (numbers|text)[^.]*\.|Words with a dotted line[^.]*\.|The serving size does not match[^.]*\.)\s*/g;
+function photoTip(reading) {
+  const note = String(reading?.unclear || "").replace(OUR_NOTES, "");
+  if (reading?.turn) return "The label is sideways. Turn the product so the words are upright, then take a new photo.";
+  if (/glare|reflect|\bshin(e|y|ing)\b/i.test(note)) return "Tilt the product so the light doesn't shine on the label, then take a new photo.";
+  if (/sticker|hand|finger|fold|covered/i.test(note)) return "Something covers part of the label. Move it, then take a new photo.";
+  if (/(not|isn't) (shown|visible|on this side|on the front|printed on this)|back of|turned away|other side|printed on the (cup|bottle|box|bag|jar)|on the (back|bottom)\b/i.test(note)) {
+    return "Some of it is on another side. Use Add another side.";
+  }
+  if (/cut off|edge/i.test(note)) return "Move back a little so the whole label fits in the photo.";
+  if (/blur|tiny|too small|hard to read|not readable|unreadable/i.test(note)) return "Move closer and hold the phone still, then take a new photo.";
+  return "";
+}
+
+// Two sides of one product read as one result: facts from either side, the
+// first side's big words and table, all other words together.
+const FACT_NOTES = { Dates: /I could not read the date[^.]*\.( Check it yourself\.)?\s*/g,
+  Size: /I could not read the size[^.]*\.( Check it yourself\.)?\s*/g,
+  Dose: /I could not read how much to take or use[^.]*\.( Check it yourself\.)?\s*/g };
+const sameText = (left, right) => left.replace(/[⟦⟧\s]/g, "") === right.replace(/[⟦⟧\s]/g, "");
+function mergeSides(first, second) {
+  const facts = [...first.facts];
+  for (const [name, value] of second.facts) {
+    const index = facts.findIndex(([other]) => other === name);
+    if (index < 0) facts.push([name, value]);
+    else if (!sameText(facts[index][1], value)) facts[index] = [name, `${facts[index][1]} · ${value}`];
+  }
+  const tableRows = (reading) => reading.nutrition?.rows.length || 0;
+  const other = [...first.other];
+  for (const line of second.other) if (!other.some((known) => sameText(known, line))) other.push(line);
+  let unclear = [first.unclear, second.unclear && `Other side: ${second.unclear}`].filter(Boolean).join(" ");
+  // A note about a missing date, size or dose goes once the other side has it.
+  for (const [name, pattern] of Object.entries(FACT_NOTES)) {
+    if (!facts.some(([fact]) => fact === name)) continue;
+    unclear = unclear.replace(pattern, "");
+    // The reader's own sentence about it ("The exact date is not on this side") too.
+    const topic = { Dates: /date|expir|best before|use by/i, Size: /\bsize\b|weight|volume/i, Dose: /dose|how much to take/i }[name];
+    unclear = unclear.split(/(?<=[.!?])\s+/).filter((sentence) => !topic.test(sentence)).join(" ");
+  }
+  return {
+    ...first,
+    item: first.item || second.item,
+    main: first.main.length ? first.main : second.main,
+    facts,
+    nutrition: tableRows(second) > tableRows(first) ? second.nutrition : first.nutrition,
+    other,
+    uncheckedLines: [...(first.uncheckedLines || []), ...(second.uncheckedLines || [])],
+    unclear: unclear.replace(/Other side:\s*$/, "").trim(),
+    turn: second.turn,
+    wordsPending: false,
+    sides: (first.sides || 1) + 1,
+  };
+}
+
+// "Add another side": read a new photo of the same product and add it to the result.
+async function addAnotherSide(file) {
+  if (!file || !lastScan?.result.reading) return;
+  const run = scanRun;
+  const outdated = () => run !== scanRun;
+  stopReading();
+  sideButton.disabled = true;
+  labelButton.disabled = true;
+  setStatus("Reading the other side…");
+  try {
+    const photo = await shrinkPhoto(file, LABEL_IMAGE_SIDE);
+    const [core, text] = await Promise.all([
+      askCloud(photo, { label: "core" }),
+      askCloud(photo, { label: "text" }).catch(() => null),
+    ]);
+    if (outdated()) return;
+    const side = core.reading || { item: "", main: [], facts: [], unclear: "", other: [] };
+    side.other = text?.words?.other || side.other || [];
+    side.uncheckedLines = text?.words?.uncheckedLines || [];
+    const reading = mergeSides(lastScan.result.reading, side);
+    const result = { ...lastScan.result, reading };
+    renderResult(result);
+    if (recentScans[0]?.result === lastScan.result) recentScans[0].result = result;
+    lastScan.result = result;
+    setStatus(`Added side ${reading.sides}.`, "success");
+    resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
+    if (autoReadInput.checked) readAloud();
+  } catch (error) {
+    if (!outdated()) setStatus(error.message || "Could not read the other side. Please try again.", "error");
+  } finally {
+    if (!outdated()) {
+      sideButton.disabled = false;
+      labelButton.disabled = false;
+    }
+  }
+}
+
 const warmUpDetector = () => loadDetector().catch(() => {});
 cameraButton.addEventListener("click", warmUpDetector);
 photoButton.addEventListener("click", warmUpDetector);
@@ -1974,6 +2074,11 @@ photoInput.addEventListener("change", () => preparePhoto(photoInput.files?.[0]))
 scanButton.addEventListener("click", () => scanImage());
 retryButton.addEventListener("click", () => scanImage({ again: true }));
 labelButton.addEventListener("click", readLabel);
+sideButton.addEventListener("click", () => sideInput.click());
+sideInput.addEventListener("change", () => {
+  addAnotherSide(sideInput.files?.[0]);
+  sideInput.value = "";
+});
 autoCaptureInput.addEventListener("change", () => {
   if (cameraStream) watchObjectCamera();
 });
