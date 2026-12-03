@@ -452,3 +452,11 @@ test("a nutrient amount is not shown as the size", () => {
   assert.deepEqual(reading.other, ["每杯 蛋白質 27g"]);
   assert.deepEqual(parseLabelReading("MAIN: 優酪\nSIZE: 500 g").facts, [["Size", "500 g"]]);
 });
+
+test("a date with spaces around its dashes matches the same date without", () => {
+  const reading = { item: "eggs", main: ["鄉野土雞蛋"], facts: [["Dates", "有效日期：2026 -12- 25"]], unclear: "", other: [] };
+  assert.deepEqual(checkLabelReading(reading, '{"dates":["2026-12-25"]}').facts, reading.facts);
+  assert.deepEqual(checkLabelReading({ ...reading, facts: [["Dates", "2026-12-25"]] }, '{"dates":["有效日期： 2026 -12- 25"]}').facts, [["Dates", "2026-12-25"]]);
+  // A different day still does not match.
+  assert.deepEqual(checkLabelReading(reading, '{"dates":["2026-12-26"]}').facts, []);
+});

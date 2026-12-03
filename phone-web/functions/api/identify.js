@@ -325,6 +325,8 @@ const digitsOf = (text) => String(text).replace(/\D/g, "");
 // models once read a bread sticker's 48.0 as size 480g, and dropping the point
 // let that pass), but 2026/12/16 and 2026.12.16 are the same date.
 const numberKey = (number) => String(number).replace(/[\/\-:]/g, ".");
+// "2026 -12- 25" and "2026-12-25" are one date: no spaces around - . / : between digits.
+const tightNumbers = (text) => String(text).replace(/(\d)\s*([.\/\-:])\s*(?=\d)/g, "$1$2");
 // One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
 const NUMBER = /\d+(?:[.\/\-:]\d+)*/g;
 const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
@@ -424,11 +426,11 @@ export function checkLabelReading(reading, checkAnswer) {
   if (!reading) return reading;
   const { lines, fullText } = checkLines(checkAnswer);
   // Every number the checker read, as printed with its dots or dashes.
-  const seenNumbers = new Set(lines.flatMap((line) => (line.match(NUMBER) || []).map(numberKey)));
+  const seenNumbers = new Set(lines.flatMap((line) => (tightNumbers(line).match(NUMBER) || []).map(numberKey)));
   const confirmed = (value) => {
     // Each number in it ("2026.11.23", "500 g") must be one the checker read too.
     // Numbers are checked one by one: a fact can hold two dates.
-    const numbers = String(value).match(NUMBER) || [];
+    const numbers = tightNumbers(value).match(NUMBER) || [];
     if (numbers.length) return numbers.every((number) => seenNumbers.has(numberKey(number)));
     return lines.some((line) => squashed(line).includes(squashed(value)));
   };
