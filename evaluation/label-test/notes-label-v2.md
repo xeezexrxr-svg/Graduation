@@ -129,3 +129,37 @@ a lot of text. Still reading…" after 20 s.
 
 **Word marks seen:** typos caught (HENNZ for HEINZ, 烘焙課 brand guess), neighbouring
 products, codes; some correct words marked when the second read differed.
+
+---
+
+# v3 (2026-12-04, branch `label-v3`): faster on long labels, fewer false dotted lines
+
+**Two parts at once.** The important part (main words, facts, nutrition table) and all
+other words are read by separate requests at the same time; the result shows the
+important part first and fills in the folded section later. On the 60 Carrefour photos
+(`run_parts.py` → `carrefour-v3.json`, `compare_v3.py`):
+
+| | before (one part) | now |
+|---|---|---|
+| important part | median 12 s, slowest 118 s | median 7.5 s, slowest 43 s |
+| other words | — | median 8.6 s, slowest 68 s |
+| cost per label | ~430 neurons | ~730 neurons (≈ US$0.008) |
+
+**Accuracy changes found by the comparison (hand-checked):** photo 32 sodium now read
+46.5 (both earlier reads said 465); photo 4 beef date 2026.12.05 now shown (right).
+Photo 31's English % column showed ? because the second read left it out — its question
+now asks for every number of a row; re-run: all 13 rows confirmed and right.
+
+**False dotted lines** (on the 60 earlier answers, offline): 312 → 159.
+- Bug: Latin letters next to Chinese ("億光LED照明", "10W白光") were compared letter by
+  letter in the wrong case, so they were always marked. Fixed.
+- Full-width letters (ＬＥＤ) and line breaks inside a word in the second read now match.
+
+**Loops:** on the sideways Heinz bottle both reads repeated "調味劑(水解大豆蛋白)…" — a line
+that repeats 40 characters is left out. (20 characters wrongly caught the fish-oil dose,
+which repeats a phrase for adults and children, so 40 was chosen.) Lines mostly not
+confirmed (often small print one read skipped) are kept apart under "Not double-checked".
+
+**Not changed:** a table seen by only one read stays out (2 of 60 photos, both half
+cut off — leaving them out was right). Words both reads misread the same way still can't
+be caught; numbers in a nutrition table are covered by the add-up rule.
