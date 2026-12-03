@@ -61,6 +61,7 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "you could not read\n"
   + "TEXT: one line of any other readable text on the product, small print too (one TEXT line per "
   + "printed line, in reading order)";
+const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -199,12 +200,15 @@ export function parseLabelReading(answer) {
     .filter(([name, value]) => name !== "Size" || /[^\d\s.,]/u.test(value))
     // A brand is a word, not a stray mark ("i__" from a bread sticker).
     .filter(([name, value]) => name !== "Brand" || (value.match(/\p{L}/gu) || []).length >= 2);
+  // Allergens is only an allergen statement. Qwen also put "乳飲品" (milk drink) and a
+  // whole ingredient list there; those move to the other words.
+  const notAllergens = facts.filter(([name, value]) => name === "Allergens" && !ALLERGEN_LINE.test(value));
   const reading = {
     item: plainValue(fields.item).slice(0, 40),
     main,
-    facts,
+    facts: facts.filter((fact) => !notAllergens.includes(fact)),
     unclear: EMPTY_VALUE.test(plainValue(fields.unclear)) ? "" : plainValue(fields.unclear).slice(0, 240),
-    other: [...allMain.slice(3), ...listValue(fields.other)].slice(0, 40),
+    other: [...allMain.slice(3), ...notAllergens.map(([, value]) => value), ...listValue(fields.other)].slice(0, 40),
   };
   const nutrition = parseNutrition(fields.nutrition);
   if (nutrition) reading.nutrition = nutrition;
@@ -260,6 +264,10 @@ export function hedged(call, afterMs = HEDGE_AFTER_MS) {
 const DATE_LIKE = /\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4}|\b\d{1,2}[\/-]\d{4}\b/;
 const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
 const digitsOf = (text) => String(text).replace(/\D/g, "");
+// A number to compare, keeping its decimal point: "48.0" is not "480" (both
+// models once read a bread sticker's 48.0 as size 480g, and dropping the point
+// let that pass), but 2026/12/16 and 2026.12.16 are the same date.
+const numberKey = (number) => String(number).replace(/[\/\-:]/g, ".");
 // One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
 const NUMBER = /\d+(?:[.\/\-:]\d+)*/g;
 const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
@@ -309,7 +317,8 @@ export function markUnchecked(text, corpus, numbers) {
       count += ok.filter((value) => !value).length;
     } else {
       // A number as printed (2027.03.18) must be one the checker read; a word must appear in its text.
-      const ok = /^\d[\d.\/:-]*$/.test(unit) ? numbers.has(digitsOf(unit)) : corpus.includes(unit.toLowerCase().replace(/’/g, "'"));
+      const ok = /^\p{No}+$/u.test(unit) // a footnote mark such as ² is not a word
+        || (/^\d[\d.\/:-]*$/.test(unit) ? numbers.has(numberKey(unit)) : corpus.includes(unit.toLowerCase().replace(/’/g, "'")));
       marked += ok ? unit : `⟦${unit}⟧`;
       if (!ok) count += 1;
     }
@@ -321,12 +330,12 @@ export function checkLabelReading(reading, checkAnswer) {
   if (!reading) return reading;
   const { lines, fullText } = checkLines(checkAnswer);
   // Every number the checker read, as printed with its dots or dashes.
-  const seenNumbers = new Set(lines.flatMap((line) => (line.match(NUMBER) || []).map(digitsOf)));
+  const seenNumbers = new Set(lines.flatMap((line) => (line.match(NUMBER) || []).map(numberKey)));
   const confirmed = (value) => {
     // Each number in it ("2026.11.23", "500 g") must be one the checker read too.
     // Numbers are checked one by one: a fact can hold two dates.
     const numbers = String(value).match(NUMBER) || [];
-    if (numbers.length) return numbers.every((number) => seenNumbers.has(digitsOf(number)));
+    if (numbers.length) return numbers.every((number) => seenNumbers.has(numberKey(number)));
     return lines.some((line) => squashed(line).includes(squashed(value)));
   };
   // A size with no number in it ("large") has nothing to misread.
@@ -390,7 +399,7 @@ function checkNutrition(table, lines) {
   if (!table) return null;
   const theirs = lines.map((line) => {
     const name = line.includes("|") ? line.split("|")[0] : line.replace(/[\d.\/,%-].*$/, "");
-    return { name: squashed(name).replace(/[:：]$/, ""), numbers: (line.match(NUMBER) || []).map(digitsOf) };
+    return { name: squashed(name).replace(/[:：]$/, ""), numbers: (line.match(NUMBER) || []).map(numberKey) };
   }).filter((row) => row.name && row.numbers.length);
   let doubted = 0;
   let confirmed = 0;
@@ -400,13 +409,13 @@ function checkNutrition(table, lines) {
     const match = theirs.find((other) => other.name === name)
       || theirs.find((other) => other.name.includes(name) || name.includes(other.name));
     return [row[0], ...row.slice(1).map((cell) => {
-      const digits = digitsOf(cell);
+      const numbers = (cell.match(NUMBER) || []).map(numberKey);
       if (cell === "?") {
         doubted += 1;
         return cell;
       }
-      if (!digits) return cell;
-      if (match?.numbers.includes(digits)) {
+      if (!numbers.length) return cell;
+      if (numbers.every((number) => match?.numbers.includes(number))) {
         confirmed += 1;
         return cell;
       }

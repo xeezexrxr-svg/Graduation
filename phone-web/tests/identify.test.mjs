@@ -218,8 +218,8 @@ test("sizes with numbers are checked too", () => {
   const reading = { item: "light bulb", main: ["PHILIPS"], facts: [["Size", "15.2W"], ["Type", "球泡"]], unclear: "", other: [] };
   assert.deepEqual(checkLabelReading(reading, '{"dates":[],"size":["15.2W LED"]}').facts, reading.facts);
   const misread = checkLabelReading({ ...reading, facts: [["Size", "152W"]] }, '{"size":["15.2W"]}');
-  // Same digits, so "152W" still passes: the check compares digits, not the decimal point.
-  assert.equal(misread.facts.length, 1);
+  // The decimal point counts: "152W" is not "15.2W".
+  assert.equal(misread.facts.length, 0);
   assert.match(checkLabelReading(reading, '{"size":["12W"]}').unclear, /could not read the size for sure/);
 });
 
@@ -357,4 +357,22 @@ test("a slow read is asked again and the first answer wins", async () => {
   let once = 0;
   assert.equal(await hedged(async () => { once += 1; return "ok"; }, 50), "ok");
   assert.equal(once, 1);
+});
+
+test("a decimal point counts: 48.0 does not confirm 480", () => {
+  // Real bread sticker: the weight box was hidden and both reads gave "480g"; the checker had "48.0".
+  const reading = { item: "bread", main: ["白吐司半條"], facts: [["Size", "480g"]], unclear: "", other: [],
+    nutrition: { title: "", serving: [], columns: [], rows: [["蛋白質", "7.0公克"]] } };
+  const checked = checkLabelReading(reading, "單價(元/100g) 48.0\n蛋白質 | 70公克");
+  assert.deepEqual(checked.facts, []);
+  assert.equal(checked.nutrition, undefined);
+  assert.equal(checkLabelReading({ ...reading, facts: [["Dates", "2026.12.16"]] }, "2026/12/16").facts.length, 1);
+});
+
+test("only an allergen statement is shown as allergens", () => {
+  const milk = parseLabelReading("MAIN: 福樂\nALLERGENS: 乳飲品\nTEXT: Vit D");
+  assert.deepEqual(milk.facts, []);
+  assert.deepEqual(milk.other, ["乳飲品", "Vit D"]);
+  assert.deepEqual(parseLabelReading("MAIN: 餅乾\nALLERGENS: 本產品含有小麥、牛奶").facts, [["Allergens", "本產品含有小麥、牛奶"]]);
+  assert.equal(markUnchecked("幫助拋光去漬²", "幫助拋光去漬", new Set()).count, 0);
 });
