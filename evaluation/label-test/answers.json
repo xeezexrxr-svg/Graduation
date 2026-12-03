@@ -1,0 +1,213 @@
+{
+ "moondream": {
+  "milk.jpg": {
+   "seconds": 1.7,
+   "score": "1/8",
+   "missed": [
+    "福樂",
+    "鈣多多",
+    "低脂牛乳",
+    "乳飲品",
+    "補鈣金字塔",
+    "增進鈣吸收",
+    "有效日期"
+   ],
+   "answer": "{\n  \"item\": \"milk\",\n  \"main\": [\n    \"Fresh\",\n    \"Delight\"\n  ],\n  \"brand\": \"FreshDelight\",\n  \"type\": \"milk\",\n  \"size\": \"unclear\",\n  \"price\": \"unclear\",\n  \"dates\": \"unclear\",\n  \"dose\": \"unclear\",\n  \"allergens\": \"unclear\",\n  \"warnings\": \"unclear\",\n  \"unclear\": \"unclear\",\n  \"other\": \"unclear\"\n}",
+   "error": null
+  },
+  "toothpaste1.jpg": {
+   "seconds": 1.9,
+   "score": "2/8",
+   "missed": [
+    "高露潔",
+    "抗敏專家",
+    "含氟牙膏",
+    "1分鐘抗敏",
+    "牙齦護理",
+    "速效胺基酸"
+   ],
+   "answer": "{\n  \"item\": \"Colgate\",\n  \"main\": [\n    \"Colgate\",\n    \"Colgate\"\n  ],\n  \"brand\": \"Colgate\",\n  \"type\": \"Toothpaste\",\n  \"size\": \"110g\",\n  \"price\": \"119\",\n  \"dates\": \"2023-01-01\",\n  \"dose\": \"1 piece\",\n  \"allergens\": \"None\",\n  \"warnings\": \"None\",\n  \"unclear\": \"None\",\n  \"other\": \"None\"\n}",
+   "error": null
+  },
+  "cereal.jpg": {
+   "seconds": 2.1,
+   "score": "1/8",
+   "missed": [
+    "雀巢",
+    "KOKO KRUNCH",
+    "可可脆片",
+    "330",
+    "全穀",
+    "高鈣",
+    "無添加人工色素"
+   ],
+   "answer": "{\n  \"item\": \"KO KRUNCH\",\n  \"main\": [\n    \"KO\",\n    \"KRUNCH\"\n  ],\n  \"brand\": \"Nestle\",\n  \"type\": \"Whole Grain\",\n  \"size\": \"Unclear\",\n  \"price\": \"Unclear\",\n  \"dates\": \"Unclear\",\n  \"dose\": \"Unclear\",\n  \"allergens\": \"Unclear\",\n  \"warnings\": \"Unclear\",\n  \"unclear\": \"Unclear\",\n  \"other\": \"Unclear\"\n}",
+   "error": null
+  },
+  "noodles.jpg": {
+   "seconds": 2.6,
+   "score": "2/8",
+   "missed": [
+    "安城湯麵",
+    "안성탕면",
+    "MILD SPICY",
+    "SOYBEAN",
+    "PASTE FLAVOR",
+    "07.15"
+   ],
+   "answer": "{\n  \"item\": \"Noodle Soup\",\n  \"main\": [\n    \"ANSUNG\",\n    \"Noodle Soup\"\n  ],\n  \"brand\": \"ANSUNG\",\n  \"type\": \"Noodle Soup\",\n  \"size\": \"124g\",\n  \"price\": \"43\",\n  \"dates\": \"2019-04-02\",\n  \"dose\": \"unspecified\",\n  \"allergens\": \"unspecified\",\n  \"warnings\": \"unspecified\",\n  \"unclear\": [\n    \"unspecified\",\n    \"unspecified\",\n    \"unspecified\"\n  ],\n  \"other\": [\n    \"unspecified\",\n    \"unspecified\",\n    \"unspecified\"\n  ]\n}",
+   "error": null
+  },
+  "batteries.jpg": {
+   "seconds": 2.1,
+   "score": "3/8",
+   "missed": [
+    "MAX",
+    "SUPER SAVER PACK",
+    "10 YEAR",
+    "SHELF LIFE",
+    "2035"
+   ],
+   "answer": "{\n  \"item\": \"AAA batteries\",\n  \"main\": \"Energizer\",\n  \"brand\": \"Energizer\",\n  \"type\": \"AAA\",\n  \"size\": \"AAA\",\n  \"price\": \"12\",\n  \"dates\": \"12-month\",\n  \"dose\": \"AAA\",\n  \"allergens\": \"No\",\n  \"warnings\": \"No\",\n  \"unclear\": \"No\",\n  \"other\": \"No\"\n}",
+   "error": null
+  }
+ },
+ "llama4": {
+  "milk.jpg": {
+   "seconds": 4.8,
+   "score": "7/8",
+   "missed": [
+    "有效日期"
+   ],
+   "answer": "```\n{\n  \"item\": \"milk carton\",\n  \"main\": [\n    \"Fresh Delight\",\n    \"\",\n    \"\"\n  ],\n  \"brand\": \"Fresh Delight\",\n  \"type\": \"\",\n  \"size\": \"\",\n  \"price\": \"\",\n  \"dates\": \"\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"some Chinese characters and numbers on the top right corner of the carton are unclear\",\n  \"other\": \"福樂鈣多多, 低脂牛乳, 乳飲品, Vit D, 牛奶鈣, 鎂, 鋅, 補鈣金字塔, Vit D 增進鈣吸收\"\n}\n```",
+   "error": null
+  },
+  "toothpaste1.jpg": {
+   "seconds": 4.4,
+   "score": "6/8",
+   "missed": [
+    "含氟牙膏",
+    "牙齦護理"
+   ],
+   "answer": "```json\n{\n  \"item\": \"toothpaste\",\n  \"main\": [\n    \"Colgate\",\n    \"高露潔\",\n    \"抗敏專家\"\n  ],\n  \"brand\": \"Colgate\",\n  \"type\": \"\",\n  \"size\": \"110公克\",\n  \"price\": \"\",\n  \"dates\": \"\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"\",\n  \"other\": \"速效胺基酸  1分鐘抗敏+持久保護  推薦中重度牙敏感\"\n}\n```",
+   "error": null
+  },
+  "cereal.jpg": {
+   "seconds": 4.2,
+   "score": "3/8",
+   "missed": [
+    "雀巢",
+    "可可脆片",
+    "全穀",
+    "高鈣",
+    "無添加人工色素"
+   ],
+   "answer": "```\n{\n  \"item\": \"chocolate cereal\",\n  \"main\": [\n    \"KOKO KRUNCH\",\n    \"\"\n  ],\n  \"brand\": \"Nestle\",\n  \"type\": \"\",\n  \"size\": \"330g\",\n  \"price\": \"118\",\n  \"dates\": \"\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"\",\n  \"other\": \"Whole Grain* Guaranteed, No Artificial Colours, NET WEIGHT 330g\"\n}\n```",
+   "error": null
+  },
+  "noodles.jpg": {
+   "seconds": 4.7,
+   "score": "7/8",
+   "missed": [
+    "안성탕면"
+   ],
+   "answer": "```\n{\n  \"item\": \"noodle soup\",\n  \"main\": [\n    \"ANSUNG\",\n    \"Noodle Soup\",\n    \"安城湯麵\"\n  ],\n  \"brand\": \"ANSUNG\",\n  \"type\": \"Noodle Soup\",\n  \"size\": \"124g\",\n  \"price\": \"43\",\n  \"dates\": \"07.15\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"production batch number A 2314, some Chinese characters on the bottom left and right\",\n  \"other\": \"MILD SPICY SOYBEAN PASTE FLAVOR, 124g×1-01\"\n}\n```",
+   "error": null
+  },
+  "batteries.jpg": {
+   "seconds": 4.8,
+   "score": "7/8",
+   "missed": [
+    "2035"
+   ],
+   "answer": "```\n{\n  \"item\": \"batteries\",\n  \"main\": [\n    \"Energizer\",\n    \"MAX\"\n  ],\n  \"brand\": \"Energizer\",\n  \"type\": \"AAA\",\n  \"size\": \"12\",\n  \"price\": \"\",\n  \"dates\": \"\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"\",\n  \"other\": \"SUPER SAVER PACK, 10 YEAR SHELF LIFE, INCLUDES RECYCLED MATERIALS\"\n}\n```",
+   "error": null
+  }
+ },
+ "mistral": {
+  "milk.jpg": {
+   "seconds": 4.5,
+   "score": "8/8",
+   "missed": [],
+   "answer": "```json\n{\n  \"item\": \"milk\",\n  \"main\": [\"福樂 鈣多多\", \"低脂牛乳\"],\n  \"brand\": \"Fresh Delight\",\n  \"type\": \"低脂牛乳\",\n  \"dose\": \"unclear\",\n  \"allergens\": \"unclear\",\n  \"warnings\": \"unclear\",\n  \"unclear\": \"some text on the top of the carton\",\n  \"other\": [\"Vit D\", \"乳鈣\", \"補鈣金字塔\", \"Vit D增進鈣吸收\", \"有效日期\", \"乳飲品\"]\n}\n```",
+   "error": null
+  },
+  "toothpaste1.jpg": {
+   "seconds": 4.3,
+   "score": "3/8",
+   "missed": [
+    "高露潔",
+    "抗敏專家",
+    "1分鐘抗敏",
+    "牙齦護理",
+    "速效胺基酸"
+   ],
+   "answer": "```json\n{\n  \"item\": \"toothpaste\",\n  \"main\": [\"抗敏专家\", \"1分錠抗敏\", \"持久保護\"],\n  \"brand\": \"colgate\",\n  \"type\": \"含氟牙膏\",\n  \"size\": \"110克\",\n  \"price\": \"223元\",\n  \"dates\": {\"expiry\": \"12-102028-001\"},\n  \"dose\": \"unclear\",\n  \"allergens\": \"unclear\",\n  \"warnings\": \"unclear\",\n  \"unclear\": \"some text on the bottom left of the label\",\n  \"other\": [\"進階抗敏\", \"推薦中重度牙敏感\", \"特價\", \"超值組\"]\n}\n```",
+   "error": null
+  },
+  "cereal.jpg": {
+   "seconds": 7.0,
+   "score": "7/8",
+   "missed": [
+    "雀巢"
+   ],
+   "answer": "```json\n{\n  \"item\": \"cereal\",\n  \"main\": [\"KO KO KRUNCH\"],\n  \"brand\": \"Nestle\",\n  \"type\": \"Whole Grain\",\n  \"size\": \"330g\",\n  \"price\": \"118\",\n  \"dates\": [],\n  \"dose\": [],\n  \"allergens\": [],\n  \"warnings\": [],\n  \"unclear\": \"expiry date\",\n  \"other\": [\n    \"可可脆片\",\n    \"全穀營養好 含腸食纖維 多種維生素 高鈣\",\n    \"No Artificial Colours\",\n    \"NET WEIGHT 330g\",\n    \"Main Ingredient\",\n    \"Source of Fibre\",\n    \"7 Vitamins & Minerals\",\n    \"高鈣\",\n    \"無添加人工色素\",\n    \"高纖\",\n    \"高鐵\",\n    \"高維生素B2\",\n    \"高維生素B6\",\n    \"高維生素B12\",\n    \"高維生素D\",\n    \"高維生素E\",\n    \"高葉酸\",\n    \"高鋅\",\n    \"高磷\",\n    \"高維生素B1\"\n  ]\n}\n```",
+   "error": null
+  },
+  "noodles.jpg": {
+   "seconds": 4.8,
+   "score": "7/8",
+   "missed": [
+    "PASTE FLAVOR"
+   ],
+   "answer": "```json\n{\n  \"item\": \"Noodle Soup\",\n  \"main\": [\"ANSUNG Noodle Soup\", \"安城湯麵\", \"안성탕면\"],\n  \"brand\": \"ANSUNG\",\n  \"type\": \"MILD SPICY SOYBEAN FLAVOR\",\n  \"size\": \"124g\",\n  \"price\": \"52元\",\n  \"dates\": {\"best before\": \"07.15\"},\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"some text on the price tag\",\n  \"other\": [\"PRODUCT OF KOREA\", \"http://www.nongshim.com\", \"Tel: 82-2-820-1122\", \"A 2314\", \"日期: 07.15\"]\n}\n```",
+   "error": null
+  },
+  "batteries.jpg": {
+   "seconds": 4.1,
+   "score": "8/8",
+   "missed": [],
+   "answer": "```json\n{\n  \"item\": \"batteries\",\n  \"main\": [\"Energizer\", \"MAX\"],\n  \"brand\": \"Energizer\",\n  \"type\": \"Alkaline Batteries\",\n  \"size\": \"12\",\n  \"dates\": [\"USE BY: SEE BATTERY\", \"12-2035\"],\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"some expiry dates\",\n  \"other\": [\"AAA 12\", \"SUPER SAVER PACK\", \"10 YEAR SHELF LIFE\", \"INCLUDES RECYCLED MATERIALS\", \"USE UP TO 10 RECYCLED\", \"SIZE/FORMAT: AAA\", \"5VL\", \"ALKALINE BATTERIES\"]\n}\n```",
+   "error": null
+  }
+ },
+ "qwen": {
+  "milk.jpg": {
+   "seconds": 25.8,
+   "score": "8/8",
+   "missed": [],
+   "answer": "{\"item\":\"milk carton\",\"main\":[\"福樂\",\"鈣多多\"],\"brand\":\"FreshDelight\",\"type\":\"低脂牛乳\",\"dates\":\"有效日期 2026 (rest of date obscured by cap)\",\"unclear\":\"The full use-by/expiry date on the top seal is partly hidden behind the white cap; only '2026' and a fragment of digits are legible.\",\"other\":[\"低脂牛乳\",\"Vit D\",\"牛奶鈣\",\"鎂\",\"鋅\",\"補鈣金字塔\",\"Vit D 增進鈣吸收\",\"乳飲品\"]}",
+   "error": null
+  },
+  "toothpaste1.jpg": {
+   "seconds": 17.8,
+   "score": "8/8",
+   "missed": [],
+   "answer": "{\"item\":\"toothpaste\",\"main\":[\"抗敏專家\",\"1分鐘抗敏**\"],\"brand\":\"高露潔 Colgate\",\"type\":\"含氟牙膏\",\"size\":\"110公克\",\"price\":\"223-元\",\"unclear\":\"The special‑price figure on the shelf tag below the box is partly hidden by glare (only the leading '1' and a trailing '9' are legible), so it is not transcribed.\",\"other\":[\"速效胺基酸\",\"牙齦護理\"]}",
+   "error": null
+  },
+  "cereal.jpg": {
+   "seconds": 19.7,
+   "score": "7/8",
+   "missed": [
+    "Nestle"
+   ],
+   "answer": "{\"item\":\"breakfast cereal\",\"main\":[\"KOKO KRUNCH\",\"可可脆片\"],\"brand\":\"雀巢 Nestlé\",\"type\":\"可可脆片\",\"size\":\"NET WEIGHT 淨重 330 g (克/公克)\",\"other\":\"Whole Grain* Guaranteed TM\",\"無添加人工色素 No Artificial Colours\",\"(香港) 每食用分量 30克 (台灣) 每份 30公克\",\"能量 109千卡 5% 熱量 112大卡 6%\",\"中國營養素 參考值% 每日參考值 百分比\",\"全穀*營養好 含膳食纖維 多種維生素* 高鈣\",\"KoKo TM\",\"建議食用方法 serving suggestion\",\"★本產品部分原料使用全穀小麥\",\"*維生素B2,維生素B3/菸鹼素,維生素B5/泛酸,維生素B6,葉酸\",\"unclear\":\"The small footnote line at the very bottom listing the vitamins (維生素B2…葉酸) is partly cut off / hard to read; the exact full list of vitamins could not be confirmed.\"}",
+   "error": null
+  },
+  "noodles.jpg": {
+   "seconds": 13.7,
+   "score": "8/8",
+   "missed": [],
+   "answer": "{\"item\":\"instant noodle soup\",\"main\":[\"ANSUNG Noodle Soup\",\"安城湯麵\"],\"type\":\"MILD SPICY SOYBEAN PASTE FLAVOR\",\"dates\":\"日期: 7.07.15\",\"unclear\":\"The date label on the left edge is partly cut off by the bowl image; only '日期:' and the line '7.07.15' plus a code ending 'A 2314' are visible. No price, weight/volume, allergen or warning text is printed on the visible face of this package.\",\"other\":[\"안성탕면\"]}",
+   "error": null
+  },
+  "batteries.jpg": {
+   "seconds": 16.0,
+   "score": "8/8",
+   "missed": [],
+   "answer": "{\"item\":\"batteries\",\"main\":[\"AAA 12\",\"Energizer MAX\"],\"brand\":\"Energizer\",\"type\":\"ALKALINE BATTERIES\",\"size\":\"12 AAA\",\"dates\":\"USE BY: SEE BATTERY; 12-2035\",\"other\":\"SUPER SAVER PACK; INCLUDES RECYCLED MATERIALS; 10 YEAR SHELF LIFE; ALKALINE BATTERIES • USE BY: SEE BATTERY; البطاريات القلوية - تاريخ الانتهاء: انظر إلى البطارية; AAA; SIZE FORMAT E92 LR03 AM4 1.5V; PILE ALCALINE; 0725VB\",\"unclear\":\"Fine print on the individual battery cells (small warning/manufacturer text and some code numbers) is too small/blurry to read reliably.\"}",
+   "error": null
+  }
+ }
+}

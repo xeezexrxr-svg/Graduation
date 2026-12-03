@@ -1,0 +1,4344 @@
+{
+ "02 PHOTO-2026-12-04-02-06-21(2).jpg": {
+  "seconds": 8.5,
+  "timing": {
+   "check": 6.425,
+   "main": 8.096
+  },
+  "neurons": 225.154541015625,
+  "check_neurons": 186.7908935546875,
+  "reading": {
+   "item": "Chocolate bread",
+   "main": [
+    "巧克力生吐司",
+    "限時折扣"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "ZKPC"
+    ],
+    [
+     "Dates",
+     "製造日期 2026.12.02 有效日期 2026.12.04"
+    ],
+    [
+     "Warnings",
+     "當日用完完畢，請冷藏保存。"
+    ]
+   ],
+   "unclear": "Some numbers and the bottom address line are hidden by the yellow sticker.",
+   "other": [
+    "麵粉、水、上白糖、紐西蘭進口奶油、無糖烘焙專用脂、巧克力豆、巧克力甘納許、奶粉、酵母、鹽",
+    "數量/重量(g) 單價(元/100g) 售價(元)",
+    "23",
+    "烘焙",
+    "巧克力生吐司_H",
+    "原價",
+    "7折",
+    "折扣後",
+    "69",
+    "此售價不再參與其他促銷活動",
+    "202602101000000692612042",
+    "台北市北投區大業路136號5樓 客服專線:0809-001-365"
+   ]
+  },
+  "answer": "ITEM: Chocolate bread\nMAIN: 巧克力生吐司\nMAIN: 限時折扣\nBRAND: ZKPC\nSIZE: 396\nDATES: 製造日期 2026.12.02 有效日期 2026.12.04\nALLERGENS: 麵粉、水、上白糖、紐西蘭進口奶油、無糖烘焙專用脂、巧克力豆、巧克力甘納許、奶粉、酵母、鹽\nWARNINGS: 當日用完完畢，請冷藏保存。\nTEXT: 數量/重量(g) 單價(元/100g) 售價(元)\nTEXT: 23\nTEXT: 烘焙\nTEXT: 巧克力生吐司_H\nTEXT: 原價\nTEXT: 7折\nTEXT: 折扣後\nTEXT: 69\nTEXT: 此售價不再參與其他促銷活動\nTEXT: 202602101000000692612042\nTEXT: 台北市北投區大業路136號5樓 客服專線:0809-001-365\nUNCLEAR: Some numbers and the bottom address line are hidden by the yellow sticker.",
+  "check": "巧克力生吐司\n麵粉、水、上白糖、紐西蘭進口奶油、無糖烘焙專用脂、巧克\n力豆、巧克力甘納許、奶粉、酵母、鹽\n當日未食用完畢，請冷藏保存。 製造日期 有效日期\n台灣 ZKPC 2026.12.02 2026.12.04\n數量/重量(g) 單價(元/100g) 售價(元) 23\n限時折扣\n巧克力生吐司_H\n原價 7折 折扣後\n-99- 69\n此售價不再參與其他促銷活動\n202602101000000692612042\n台北市北投區大業路136號5樓 客服專線:0809-001-365",
+  "error": null
+ },
+ "04 PHOTO-2026-12-04-02-06-21.jpg": {
+  "seconds": 9.1,
+  "timing": {
+   "check": 5.631,
+   "main": 8.907
+  },
+  "neurons": 223.1181640625,
+  "check_neurons": 180.97271728515625,
+  "reading": {
+   "item": "sliced beef",
+   "main": [
+    "澳洲牛肉",
+    "*冷藏澳洲牛穀飼板腱火鍋片"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "安平店"
+    ],
+    [
+     "Type",
+     "穀飼"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. some small text on the left label is cut off at the edge of the photo",
+   "other": [
+    "安格斯牛肉",
+    "Black Angus Beef",
+    "穀物飼養",
+    "Grain-fed",
+    "●鮮嫩又多汁",
+    "Tender & Juicy",
+    "●健康又美味",
+    "Healthy & Tasty",
+    "原產地 澳大利亞",
+    "冷藏於7℃以下",
+    "PC",
+    "精肉⟦膜⟧",
+    "數量/重量(g) 單價(元/100g) 售價(元)",
+    "258 79.0 204",
+    "203975000258002042612053",
+    "台北市北投區大業路136號5樓 0809-001-365"
+   ]
+  },
+  "answer": "ITEM: sliced beef\nMAIN: 澳洲牛肉\nMAIN: *冷藏澳洲牛穀飼板腱火鍋片\nBRAND: 安平店\nTYPE: 穀飼\nSIZE: 258\nDATES: 有效日期 2026.12.05\nALLERGENS:\nUNCLEAR: some small text on the left label is cut off at the edge of the photo\nTEXT: 安格斯牛肉\nTEXT: Black Angus Beef\nTEXT: 穀物飼養\nTEXT: Grain-fed\nTEXT: ●鮮嫩又多汁\nTEXT: Tender & Juicy\nTEXT: ●健康又美味\nTEXT: Healthy & Tasty\nTEXT: 原產地 澳大利亞\nTEXT: 冷藏於7℃以下\nTEXT: PC\nTEXT: 精肉膜\nTEXT: 數量/重量(g) 單價(元/100g) 售價(元)\nTEXT: 258 79.0 204\nTEXT: 203975000258002042612053\nTEXT: 台北市北投區大業路136號5樓 0809-001-365",
+  "check": "*冷藏澳洲牛穀飼板腱火鍋片\n原產地 澳大利亞 請藏於7℃以下 安平店\n有效日期 2024.12.05\n數量/重量(g) 單價(元/100g) 售價(元) PC\n258 79.0 204 精肉\n203975000258002042612053\n台北市北投區大業路136號5樓 0809-001-365\n澳洲\n牛肉 穀飼\n安格斯牛肉\nBlack Angus Beef\n穀物飼養\nGrain-fed\n●鮮嫩又多汁\nTender & Juicy\n●健康又美味\nHealthy & Tasty",
+  "error": null
+ },
+ "06 PHOTO-2026-12-04-02-06-22(10).jpg": {
+  "seconds": 5.5,
+  "timing": {
+   "check": 4.189,
+   "main": 5.336
+  },
+  "neurons": 168.71817016601562,
+  "check_neurons": 138.5,
+  "reading": {
+   "item": "Dry noodles",
+   "main": [
+    "⟦老媽⟧拌麵",
+    "红油擔擔麵",
+    "SPICY OIL DAN DAN NOODLES"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Mom's Dry Noodle"
+    ],
+    [
+     "Type",
+     "⟦純素⟧ VEGAN"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some text on the right side of the package is cut off and cannot be read.",
+   "other": [
+    "⟦調⟧",
+    "⟦參⟧"
+   ]
+  },
+  "answer": "ITEM: Dry noodles\nMAIN: 老媽拌麵\nMAIN: 红油擔擔麵\nMAIN: SPICY OIL DAN DAN NOODLES\nBRAND: Mom's Dry Noodle\nTYPE: 純素 VEGAN\nTEXT: 調\nTEXT: 參\nUNCLEAR: Some text on the right side of the package is cut off and cannot be read.",
+  "check": "Mom's Dry Noodle\n老妈拌麵\n红油擔擔麵\nSPICY OIL DAN DAN NOODLES\nVEGAN\n纯素",
+  "error": null
+ },
+ "08 PHOTO-2026-12-04-02-06-22(12).jpg": {
+  "seconds": 38.2,
+  "timing": {
+   "main": 15.28,
+   "check": 38.012
+  },
+  "neurons": 225.154541015625,
+  "check_neurons": 180.09999084472656,
+  "reading": {
+   "item": "Mixed nuts",
+   "main": [
+    "營養標示",
+    "過敏原"
+   ],
+   "facts": [
+    [
+     "Allergens",
+     "本產品含有堅果類及其製品，不適合對其過敏體質者食用"
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table are hidden by a bright reflection on the plastic.",
+   "other": [
+    "本包裝含12份"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量30公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "57 大卡",
+      "569.2 大卡"
+     ],
+     [
+      "蛋白質",
+      "1.7 公克",
+      "16.9 公克"
+     ],
+     [
+      "脂肪",
+      "5 公克",
+      "50 公克"
+     ],
+     [
+      "飽和脂肪",
+      "0.3 公克",
+      "2.6 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "1.3 公克",
+      "12.9 公克"
+     ],
+     [
+      "糖",
+      "0.2 公克",
+      "1.7 公克"
+     ],
+     [
+      "鈉",
+      "10 毫克",
+      "103 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Mixed nuts\nMAIN: 營養標示\nMAIN: 過敏原\nSIZE: 420\nTABLE: 營養標示\nSERVING: 每一份量30公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 57 大卡 | 569.2 大卡\nROW: 蛋白質 | 1.7 公克 | 16.9 公克\nROW: 脂肪 | 5 公克 | 50 公克\nROW: 飽和脂肪 | 0.3 公克 | 2.6 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 1.3 公克 | 12.9 公克\nROW: 糖 | 0.2 公克 | 1.7 公克\nROW: 鈉 | 10 毫克 | 103 毫克\nALLERGENS: 本產品含有堅果類及其製品，不適合對其過敏體質者食用\nTEXT: 本包裝含12份\nUNCLEAR: Some numbers in the nutrition table are hidden by a bright reflection on the plastic.",
+  "check": "營養標示\n每一份量30公克\n本包裝含12份\n每份 每100公克\n熱量 57 大卡 569.2 大卡\n蛋白質 1.7 公克 16.9 公克\n脂肪 5 公克 50 公克\n飽和脂肪 0.3 公克 2.6 公克\n反式脂肪 0 公克 0 公克\n碳水化合物 1.3 公克 12.9 公克\n糖 0.2 公克 1.7 公克\n鈉 10 毫克 103 毫克\n過敏原\n本產品含有堅果類及其製品，不適合\n對其過敏體質者食用",
+  "error": null
+ },
+ "10 PHOTO-2026-12-04-02-06-22(14).jpg": {
+  "seconds": 16.8,
+  "timing": {
+   "main": 10.395,
+   "check": 16.55
+  },
+  "neurons": 270.8272705078125,
+  "check_neurons": 224.6090850830078,
+  "reading": {
+   "item": "CoQ10 supplement capsules",
+   "main": [
+    "愛司盟-輔酵素⟦Q⟧10複方膠囊 (純素)"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "愛司盟"
+    ],
+    [
+     "Type",
+     "複方膠囊"
+    ],
+    [
+     "Size",
+     "60顆/瓶"
+    ],
+    [
+     "Dose",
+     "成人每日食用1顆,一日請勿超過1顆,⟦多⟧食無益"
+    ],
+    [
+     "Warnings",
+     "15歲以下小孩、懷孕或哺乳期間婦女及服⟦用⟧⟦W⟧arfarin抗凝血藥品之病患不宜食用"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The exact expiration date is not printed on this side of the label.",
+   "other": [
+    "成份:微晶纖維素,維生素E,羥丙基甲基纖維素,輔酵素Q10,二氧化鈦,硒酵母。",
+    "保存期限:48個月",
+    "食用方式:成人每日食用1顆,一日請勿超過1顆,⟦多⟧食無益。",
+    "原產地:美國",
+    "儲存方式:請將瓶蓋旋緊,保存於15℃~25℃以下環⟦境⟧,並避免陽光直接曝曬。",
+    "製造廠:ESMOND NATURAL INC.",
+    "5316 IRWINDALE AVENUE",
+    "IRWINDALE,CA 91706,U.S.A.",
+    "電話:+1-626-337-1588",
+    "進口商:香港商愛司盟生技有限公司台灣分公司",
+    "⟦台⟧北市信義區富台里忠孝東路5段475號1樓",
+    "www.esmondnatural.com.tw",
+    "有效日期:標示於瓶標上(西元年月日)",
+    "服務電話:0800-600777",
+    "MADE IN USA",
+    "本公司產品已投保富邦產物保險股份有限公司產品責任險新台幣1仟萬,投保金額不等於理賠金額。",
+    "本產品為美國進口",
+    "食品"
+   ]
+  },
+  "answer": "ITEM: CoQ10 supplement capsules\nMAIN: 愛司盟-輔酵素Q10複方膠囊 (純素)\nBRAND: 愛司盟\nTYPE: 複方膠囊\nSIZE: 60顆/瓶\nDOSE: 成人每日食用1顆,一日請勿超過1顆,多食無益\nWARNINGS: 15歲以下小孩、懷孕或哺乳期間婦女及服用Warfarin抗凝血藥品之病患不宜食用\nUNCLEAR: The exact expiration date is not printed on this side of the label.\nTEXT: 成份:微晶纖維素,維生素E,羥丙基甲基纖維素,輔酵素Q10,二氧化鈦,硒酵母。\nTEXT: 保存期限:48個月\nTEXT: 食用方式:成人每日食用1顆,一日請勿超過1顆,多食無益。\nTEXT: 原產地:美國\nTEXT: 儲存方式:請將瓶蓋旋緊,保存於15℃~25℃以下環境,並避免陽光直接曝曬。\nTEXT: 製造廠:ESMOND NATURAL INC.\nTEXT: 5316 IRWINDALE AVENUE\nTEXT: IRWINDALE,CA 91706,U.S.A.\nTEXT: 電話:+1-626-337-1588\nTEXT: 進口商:香港商愛司盟生技有限公司台灣分公司\nTEXT: 台北市信義區富台里忠孝東路5段475號1樓\nTEXT: www.esmondnatural.com.tw\nTEXT: 有效日期:標示於瓶標上(西元年月日)\nTEXT: 服務電話:0800-600777\nTEXT: MADE IN USA\nTEXT: 本公司產品已投保富邦產物保險股份有限公司產品責任險新台幣1仟萬,投保金額不等於理賠金額。\nTEXT: 本產品為美國進口\nTEXT: 食品",
+  "check": "愛司盟-輔酵素Q10複方膠囊(純素)\n成份:微晶纖維素,維生素E,羥丙基甲基纖維素,\n輔酵素Q10,二氧化鈦,硒酵母。\n數量:60顆/瓶\n保存期限:48個月\n食用方式:成人每日食用1顆,一日請勿超過1顆,多\n食無益。\n原產地:美國\n儲存方式:請將瓶蓋旋緊,保存於15℃~25℃以下環\n境,並避免陽光直接曝曬。\n製造廠:ESMOND NATURAL INC.\n5316 IRWINDALE AVENUE\nIRWINDALE,CA 91706,U.S.A.\n本產品為\n美國進口。\n電話:+1-626-337-1588\n進口商:香港商愛司盟生技有限公司台灣分公司\n臺北市信義區富台里忠孝東路5段475號1樓\nwww.esmondnatural.com.tw\n有效日期:標示於瓶標上(西元年月日)\n服務電話:0800-600777\nMADE IN USA\n食品\n警語:15歲以下小孩、懷孕或哺乳期間婦女及服\n用Warfarin抗凝血藥品之病患不宜食用。\n本公司產品已投保富邦產物保險股份有限公司產\n品責任險新台幣1仟萬,投保金額不等於理賠金額。",
+  "error": null
+ },
+ "12 PHOTO-2026-12-04-02-06-22(16).jpg": {
+  "seconds": 29.5,
+  "timing": {
+   "check": 25.024,
+   "main": 29.301
+  },
+  "neurons": 316.2090759277344,
+  "check_neurons": 239.154541015625,
+  "reading": {
+   "item": "Fish oil capsules",
+   "main": [
+    "澳佳寶 濃縮深海魚油 迷你膠囊食品"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "澳佳寶"
+    ],
+    [
+     "Type",
+     "迷你膠囊食品"
+    ],
+    [
+     "Size",
+     "本包裝含200⟦粒⟧"
+    ],
+    [
+     "Dose",
+     "成人及13-17歲青少年每日三次，每次一顆，隨餐食用，或依專業人員建議食用；4-12歲孩童，每日兩次，每次一顆，隨餐食用，或依專業人員建議食用。"
+    ],
+    [
+     "Allergens",
+     "本產品含魚製品"
+    ],
+    [
+     "Warnings",
+     "不適用於4歲以下兒童。避免兒童自行取食。請依建議食用，多食無益。存放於30℃以下之陰涼乾燥處，避免陽光直射。"
+    ]
+   ],
+   "unclear": "I could not read a nutrition table in this photo. Words with a dotted line could not be double-checked: check them yourself. The numbers in the nutrition table and the dates on the bottle are too blurry to read.",
+   "other": [
+    "成分：濃縮魚油、明膠、甘油、純水、檸檬油(香料)、維生素E(濃縮d-α-生育醇、混合濃縮生育醇、大豆油)(抗氧化劑)、⟦香荳⟧蘭醛、香草油(香料)。",
+    "•定期汞含量及戴奧辛檢測",
+    "•迷你膠囊，好吞食",
+    "實際大小",
+    "用法與儲存方法：",
+    "無法吞服膠囊的小孩可刺破擠出並混入牛奶或果汁中立即食用。孩童請在成人的陪伴下服用。",
+    "進口商：台灣百麗康美股份有限公司",
+    "地址：台北市信義區信義路四段456號26樓",
+    "電話：02-23450138",
+    "原產地：澳大利亞",
+    "日期格式：日/月/西元年",
+    "*參考值未訂定",
+    "每日參考值⟦百分比⟧：熱量⟦900⟧⟦大卡⟧、脂肪60公克、脂肪60公克、碳水化合物300公克"
+   ]
+  },
+  "answer": "ITEM: Fish oil capsules\nMAIN: 澳佳寶 濃縮深海魚油 迷你膠囊食品\nBRAND: 澳佳寶\nTYPE: 迷你膠囊食品\nSIZE: 本包裝含200粒\nDOSE: 成人及13-17歲青少年每日三次，每次一顆，隨餐食用，或依專業人員建議食用；4-12歲孩童，每日兩次，每次一顆，隨餐食用，或依專業人員建議食用。\nALLERGENS: 本產品含魚製品\nWARNINGS: 不適用於4歲以下兒童。避免兒童自行取食。請依建議食用，多食無益。存放於30℃以下之陰涼乾燥處，避免陽光直射。\nTABLE: 營養標示\nSERVING: 每一份量1顆 (0.7克)\nCOLUMNS: 項目 | 每份 | 每日參考值百分比\nROW: 熱量 | ? | ?\nROW: 蛋白質 | ? | ?\nROW: 脂肪 | ? | ?\nROW: 飽和脂肪 | ? | ?\nROW: 反式脂肪 | ? | ?\nROW: 碳水化合物 | ? | ?\nROW: 糖 | ? | ?\nROW: 鈉 | ? | ?\nROW: ω-3脂肪酸 | ? | ?\nROW: 二十碳五烯酸 (EPA) | ? | ?\nROW: 二十二碳六烯酸 (DHA) | ? | ?\nUNCLEAR: The numbers in the nutrition table and the dates on the bottle are too blurry to read.\nTEXT: 成分：濃縮魚油、明膠、甘油、純水、檸檬油(香料)、維生素E(濃縮d-α-生育醇、混合濃縮生育醇、大豆油)(抗氧化劑)、香荳蘭醛、香草油(香料)。\nTEXT: •定期汞含量及戴奧辛檢測\nTEXT: •迷你膠囊，好吞食\nTEXT: 實際大小\nTEXT: 用法與儲存方法：\nTEXT: 無法吞服膠囊的小孩可刺破擠出並混入牛奶或果汁中立即食用。孩童請在成人的陪伴下服用。\nTEXT: 進口商：台灣百麗康美股份有限公司\nTEXT: 地址：台北市信義區信義路四段456號26樓\nTEXT: 電話：02-23450138\nTEXT: 原產地：澳大利亞\nTEXT: 日期格式：日/月/西元年\nTEXT: *參考值未訂定\nTEXT: 每日參考值百分比：熱量900大卡、脂肪60公克、脂肪60公克、碳水化合物300公克",
+  "check": "品名：澳佳寶 濃縮深海魚油 迷你膠囊食品\n成分：濃縮魚油、明膠、甘油、純水、檸檬油(香料)、維生素E(濃縮d-α-生育醇、混合濃縮生育醇、大豆油)(抗氧化劑)、香莢蘭醛、香草油(香料)。本產品含魚製品。\n•定期汞含量及戴奧辛檢測\n•迷你膠囊，好吞食\n實際大小\n用法與儲存方法：\n成人及13-17歲青少年每日三次，每次一顆，隨餐食用，或依專業人員建議食用；4-12歲孩童，每日兩次，每次一顆，隨餐食用，或依專業人員建議食用。無法吞服膠囊的小孩可刺破擠出並混入牛奶或果汁中立即食用。孩童請在成人的陪伴下服用。不適用於4歲以下兒童。避免兒童自行取食。請依建議食用，多食無益。存放於30℃以下之陰涼乾燥處，避免陽光直射。\n進口商：台灣百麗康美股份有限公司\n地址：台北市信義區信義路四段456號26樓\n電話：02-23450138\n原產地：澳大利亞\n日期格式：日/月/西元年\n每一份量1顆(0.7g)\n本包裝含200份\n熱量\n蛋白質\n脂肪\n飽和脂肪\n反式脂肪\n碳水化合物\n糖\n鈉\nω-3脂肪酸\n二十碳五烯酸\n(EPA)\n二十二碳六烯酸\n(DHA)\n*參考值未訂定\n每日參考值%：能量\n公克、脂肪60g\n碳水化合物300g",
+  "error": null
+ },
+ "14 PHOTO-2026-12-04-02-06-22(2).jpg": {
+  "seconds": 41.6,
+  "timing": {
+   "check": 8.979,
+   "main": 41.406
+  },
+  "neurons": 230.6818084716797,
+  "check_neurons": 199.88180541992188,
+  "reading": {
+   "item": "instant noodle cup",
+   "main": [
+    "調理參考"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "維力"
+    ],
+    [
+     "Type",
+     "⟦即食麵⟧"
+    ],
+    [
+     "Size",
+     "95公克"
+    ],
+    [
+     "Allergens",
+     "本產品含有含麩質之穀物、大豆、芝麻及其製品；該生產線亦生產含花生及其製品。"
+    ],
+    [
+     "Warnings",
+     "常溫保存、避免太陽直射、防止受潮。"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. Some of the warning text and the nutrition table on the right side are hidden by a shiny plastic wrap.",
+   "other": [
+    "淨重 95公克",
+    "保存期限 產地 台灣",
+    "沖泡方法 開蓋後將調味粉包、⟦實⟧物包及油包倒入，並沖入500⟦cc⟧滾水，待三分鐘後開蓋，⟦充⟧分將調味粉與麵身攪拌後，即可享用。",
+    "製造商 維力食品工業股份有限公司",
+    "地址 台灣彰化縣田中鎮員集路三段465號",
+    "消費者專線 ⟦0800-480040⟧",
+    "版次：© 2025.02 ⟦WEILIHI⟧ FOOD(V-1.3)",
+    "TQF 080200000"
+   ]
+  },
+  "answer": "ITEM: instant noodle cup\nMAIN: 調理參考\nBRAND: 維力\nTYPE: 即食麵\nSIZE: 95公克\nDATES: 有效日期 (西元年月日)標示於碗底。\nALLERGENS: 本產品含有含麩質之穀物、大豆、芝麻及其製品；該生產線亦生產含花生及其製品。\nWARNINGS: 常溫保存、避免太陽直射、防止受潮。\nTEXT: 淨重 95公克\nTEXT: 保存期限 產地 台灣\nTEXT: 沖泡方法 開蓋後將調味粉包、實物包及油包倒入，並沖入500cc滾水，待三分鐘後開蓋，充分將調味粉與麵身攪拌後，即可享用。\nTEXT: 製造商 維力食品工業股份有限公司\nTEXT: 地址 台灣彰化縣田中鎮員集路三段465號\nTEXT: 消費者專線 0800-480040\nTEXT: 版次：© 2025.02 WEILIHI FOOD(V-1.3)\nTEXT: TQF 080200000\nUNCLEAR: Some of the warning text and the nutrition table on the right side are hidden by a shiny plastic wrap.",
+  "check": "調理參考\n淨重 | 95公克\n有效日期 | (西元年月日)標示於碗底。\n保存方法 | 常溫保存、避免太陽直射、防止受潮。\n保存期限 | 產地 台灣\n警語 | 本產品含有含麩質之穀物、\n大豆、芝麻及其製品；該生產線亦生產含\n花生及其製品。本產品部分調味料採食品\n輻照殺菌，符合國家安全標準。\n沖泡方法 | 開蓋後將調味粉包、寶物包及油包倒入，\n並沖入500ml滾水，待三分鐘後開蓋，充\n分將醃料與麵身攪拌後，即可享用。\n製造商 | 維力食品工業股份有限公司\n地址 | 台灣彰化縣田中鎮員集路三段465號\n消費者專線 | 0800-48-040\n版次：© 2025.02 WELIH FOOD(V-1.3)\nTQF\n080200000",
+  "error": null
+ },
+ "16 PHOTO-2026-12-04-02-06-22(4).jpg": {
+  "seconds": 24.9,
+  "timing": {
+   "check": 15.175,
+   "main": 24.655
+  },
+  "neurons": 364.7908935546875,
+  "check_neurons": 302.57269287109375,
+  "reading": {
+   "item": "Cheese puffs",
+   "main": [
+    "Cheetos",
+    "奇多"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Cheetos"
+    ],
+    [
+     "Type",
+     "奇多脆皮米球輕乳酪口味"
+    ],
+    [
+     "Size",
+     "63公克"
+    ],
+    [
+     "Allergens",
+     "本產品含有奶類、大豆及其製品。本產品與其它含有甲殼類、芒果、花生、堅果、堅果類、芝麻、魚類、⟦鵪鶉蛋⟧、腰果類、芹菜、芥末及種子類的產品於同一工廠生產，食物過敏者請留意。"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. The last digit of the customer service phone number is cut off.",
+   "other": [
+    "品名:奇多脆皮米球輕乳酪口味",
+    "原料:白米、糖、玉米、棕櫚油、精製菜籽油、芥末、調味⟦粉⟧(奶粉、",
+    "⟦化糖油⟧、混合濃縮生⟦質精⟧、5'-次黃嘌呤核苷酸二鈉、",
+    "棕櫚油、調味劑(味精二鈉)、麥芽糊精、食鹽、起司、",
+    "5'-鳥嘌呤核苷酸二鈉)、酵母抽⟦提物⟧、蒜粉、洋蔥粉、調味劑(乳酸、",
+    "檸檬酸鈉、檸檬酸)、二氧化鈦、磷酸氫二鈉、香料、",
+    "著色劑(薑黃素、食用黃色五號、焦糖色素)、乳化劑",
+    "(脂肪酸甘油酯)、抗氧化劑(維生素E(生育酚)、L-抗",
+    "壞血酸棕榈酸酯)、全脂奶粉、碳酸鈣、大豆卵磷",
+    "脂、抗氧化劑(混合濃縮生育酚)。",
+    "淨重:63公克",
+    "有效日期:標示於包裝上(西元年/月/日)",
+    "保存期限:9個月 產地:台灣",
+    "貯存條件:請放置於乾燥陰涼處，避免陽光直接",
+    "照射，常溫保存，開封後請盡早食用完畢。",
+    "植物五辛素",
+    "台灣百事食品股份有限公司",
+    "PepsiCo Foods Taiwan Co., Ltd.",
+    "台南市新市區中山路181號",
+    "消費者服務熱線 0800-053-51",
+    "(週一至週五上班日9:00~17:30)"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 21公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "99 大卡",
+      "472 大卡"
+     ],
+     [
+      "蛋白質",
+      "1.1 公克",
+      "5.4 公克"
+     ],
+     [
+      "脂肪",
+      "3.7 公克",
+      "17.8 公克"
+     ],
+     [
+      "飽和脂肪",
+      "1.8 公克",
+      "8.7 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "15.2 公克",
+      "72.5 公克"
+     ],
+     [
+      "糖",
+      "5.6 公克",
+      "26.7 公克"
+     ],
+     [
+      "鈉",
+      "70 毫克",
+      "335 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Cheese puffs\nMAIN: Cheetos\nMAIN: 奇多\nBRAND: Cheetos\nTYPE: 奇多脆皮米球輕乳酪口味\nSIZE: 63公克\nDATES: 2027/06/09 19:41\nALLERGENS: 本產品含有奶類、大豆及其製品。本產品與其它含有甲殼類、芒果、花生、堅果、堅果類、芝麻、魚類、鵪鶉蛋、腰果類、芹菜、芥末及種子類的產品於同一工廠生產，食物過敏者請留意。\nTABLE: 營養標示\nSERVING: 每一份量 21公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 99 大卡 | 472 大卡\nROW: 蛋白質 | 1.1 公克 | 5.4 公克\nROW: 脂肪 | 3.7 公克 | 17.8 公克\nROW: 飽和脂肪 | 1.8 公克 | 8.7 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 15.2 公克 | 72.5 公克\nROW: 糖 | 5.6 公克 | 26.7 公克\nROW: 鈉 | 70 毫克 | 335 毫克\nTEXT: 品名:奇多脆皮米球輕乳酪口味\nTEXT: 原料:白米、糖、玉米、棕櫚油、精製菜籽油、芥末、調味粉(奶粉、\nTEXT: 化糖油、混合濃縮生質精、5'-次黃嘌呤核苷酸二鈉、\nTEXT: 棕櫚油、調味劑(味精二鈉)、麥芽糊精、食鹽、起司、\nTEXT: 5'-鳥嘌呤核苷酸二鈉)、酵母抽提物、蒜粉、洋蔥粉、調味劑(乳酸、\nTEXT: 檸檬酸鈉、檸檬酸)、二氧化鈦、磷酸氫二鈉、香料、\nTEXT: 著色劑(薑黃素、食用黃色五號、焦糖色素)、乳化劑\nTEXT: (脂肪酸甘油酯)、抗氧化劑(維生素E(生育酚)、L-抗\nTEXT: 壞血酸棕榈酸酯)、全脂奶粉、碳酸鈣、大豆卵磷\nTEXT: 脂、抗氧化劑(混合濃縮生育酚)。\nTEXT: 淨重:63公克\nTEXT: 有效日期:標示於包裝上(西元年/月/日)\nTEXT: 保存期限:9個月 產地:台灣\nTEXT: 貯存條件:請放置於乾燥陰涼處，避免陽光直接\nTEXT: 照射，常溫保存，開封後請盡早食用完畢。\nTEXT: 植物五辛素\nTEXT: 台灣百事食品股份有限公司\nTEXT: PepsiCo Foods Taiwan Co., Ltd.\nTEXT: 台南市新市區中山路181號\nTEXT: 消費者服務熱線 0800-053-51\nTEXT: (週一至週五上班日9:00~17:30)\nUNCLEAR: The last digit of the customer service phone number is cut off.",
+  "check": "Cheetos\n奇多\n2027/06/0\n19:41\n品名:奇多脆皮米球輕乳酪乳酪口味\n原料:白米、糖、玉米、棕櫚油、精製菜籽油、芥末粉、\n乳化劑(混合濃縮生育酚、芥花油)、調味劑(奶粉、\n棕櫚油、調味劑(味精、5'-次黃嘌呤核苷酸二鈉、\n5'-鳥嘌呤核苷酸二鈉)、麥芽糊精、食鹽、起司、\n酵母抽出物、蒜菜粉(蒜粉、洋蔥粉)、調味劑(乳酸、\n檸檬酸鈉、檸檬酸)、二氧化鈦、磷酸氫二鈉、香料、\n著色劑(薑黃素、食用黃色五號、焦糖色素)、乳化劑\n(脂肪酸甘油酯)、抗氧化劑(維生素E(生育酚))、L-抗\n壞血酸棕榈酸酯)、全脂奶粉、碳酸鈣、大豆卵磷\n脂、抗氧化劑(混合濃縮生育酚)。\n本產品含有奶類、含麩質之穀物、大豆及其製品。本\n產品與其它含有甲殼類、芒果、花生、蛋類、堅果類、\n芝麻、魚類、鵝足類、腰果類、蕎麥、芹菜、芥末及\n種子類的產品於同一工廠生產，食物過敏者請留意。\n淨重:63公克\n有效日期:標示於包裝上(西元年/月/日)\n保存期限:9個月 產地:台灣\n貯存條件:請放置於乾燥陰涼處，避免陽光直接\n照射，常溫保存，開封後請盡早食用完畢。\n營養標示\n每一份量 21公克 每份 每100公克\n本包裝含 3份\n熱量 99大卡 472大卡\n蛋白質 1.1公克 5.4公克\n脂肪 3.7公克 17.8公克\n飽和脂肪 1.8公克 8.7公克\n反式脂肪 0公克 0公克\n碳水化合物 15.2公克 72.5公克\n糖 5.6公克 26.7公克\n鈉 70毫克 335毫克\n植物五辛素\n台灣百事食品股份有限公司\nPepsiCo Foods Taiwan Co., Ltd.\n台南市新市區中山路181號\n消費者服務熱線 0800-053-51\n(週一至週五上班日9:00~17:30)\n脆皮\n落八啦!!",
+  "error": null
+ },
+ "18 PHOTO-2026-12-04-02-06-22(6).jpg": {
+  "seconds": 32.9,
+  "timing": {
+   "check": 6.122,
+   "main": 32.616
+  },
+  "neurons": 275.4818115234375,
+  "check_neurons": 193.77272033691406,
+  "reading": {
+   "item": "Fish oil supplement",
+   "main": [
+    "營養標示"
+   ],
+   "facts": [
+    [
+     "Type",
+     "⟦膠囊食品⟧"
+    ],
+    [
+     "Size",
+     "本包裝含200份"
+    ]
+   ],
+   "unclear": "I could not read how much to take or use for sure. Check it yourself. Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. The brand name and the dates on the label are cut off or hidden by the hand.",
+   "other": [
+    "本包裝含200份",
+    "*參考值未訂定",
+    "每日參考值：熱量2000大卡、蛋白質60",
+    "公克、脂肪60公克、飽和脂肪18公克、",
+    "碳水化合物300公克、鈉2000毫克。",
+    "⟦4-12⟧⟦歲孩童⟧，每日",
+    "⟦或依專業人員建議食⟧",
+    "⟦可破開膠囊擠出並混入牛奶⟧",
+    "⟦在成人的陪伴下服用⟧。",
+    "⟦量自行取食⟧。⟦請依⟧",
+    "⟦30⟧℃⟦以下之陰涼乾⟧",
+    "⟦456⟧⟦號⟧⟦26⟧⟦樓⟧"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量1顆 (0.7公克)"
+    ],
+    "columns": [
+     "每份",
+     "每日參考值百分比"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "5大卡",
+      "0.3%"
+     ],
+     [
+      "蛋白質",
+      "0.2公克",
+      "0.3%"
+     ],
+     [
+      "脂肪",
+      "0.5公克",
+      "0.8%"
+     ],
+     [
+      "飽和脂肪",
+      "0.03公克",
+      "0.2%"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "*"
+     ],
+     [
+      "碳水化合物",
+      "0.1公克",
+      "0%"
+     ],
+     [
+      "糖",
+      "0公克",
+      "*"
+     ],
+     [
+      "鈉",
+      "0.2毫克",
+      "0%"
+     ],
+     [
+      "ω-3脂肪酸",
+      "?",
+      "*"
+     ],
+     [
+      "二十碳五烯酸 (EPA)",
+      "180毫克",
+      "*"
+     ],
+     [
+      "二十二碳六烯酸 (DHA)",
+      "120毫克",
+      "*"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Fish oil supplement\nMAIN: 營養標示\nTYPE: 膠囊食品\nSIZE: 本包裝含200份\nDOSE: 每日三次，每次一顆，隨餐\nTABLE: 營養標示\nSERVING: 每一份量1顆 (0.7公克)\nCOLUMNS: 每份 | 每日參考值百分比\nROW: 熱量 | 5大卡 | 0.3%\nROW: 蛋白質 | 0.2公克 | 0.3%\nROW: 脂肪 | 0.5公克 | 0.8%\nROW: 飽和脂肪 | 0.03公克 | 0.2%\nROW: 反式脂肪 | 0公克 | *\nROW: 碳水化合物 | 0.1公克 | 0%\nROW: 糖 | 0公克 | *\nROW: 鈉 | 0.2毫克 | 0%\nROW: ω-3脂肪酸 | 300毫克 | *\nROW: 二十碳五烯酸 (EPA) | 180毫克 | *\nROW: 二十二碳六烯酸 (DHA) | 120毫克 | *\nTEXT: 本包裝含200份\nTEXT: *參考值未訂定\nTEXT: 每日參考值：熱量2000大卡、蛋白質60\nTEXT: 公克、脂肪60公克、飽和脂肪18公克、\nTEXT: 碳水化合物300公克、鈉2000毫克。\nTEXT: 4-12歲孩童，每日\nTEXT: 或依專業人員建議食\nTEXT: 可破開膠囊擠出並混入牛奶\nTEXT: 在成人的陪伴下服用。\nTEXT: 量自行取食。請依\nTEXT: 30℃以下之陰涼乾\nTEXT: 456號26樓\nUNCLEAR: The brand name and the dates on the label are cut off or hidden by the hand.",
+  "check": "營養標示\n每一份量1顆 (0.7公克)\n本包裝含200份\n每份 每日參考值百分比\n熱量 5大卡 0.3%\n蛋白質 0.2公克 0.3%\n脂肪 0.5公克 0.8%\n飽和脂肪 0.03公克 0.2%\n反式脂肪 0公克 *\n碳水化合物 0.1公克 0%\n糖 0公克 *\n鈉 0.2毫克 0%\nω-3脂肪酸 300毫克 *\n二十碳五烯酸 180毫克 *\n(EPA)\n二十二碳六烯酸 120毫克 *\n(DHA)\n*參考值未訂定\n每日參考值：熱量2000大卡、蛋白質60\n公克、脂肪60公克、飽和脂肪18公克、\n碳水化合物300公克、鈉2000毫克。",
+  "error": null
+ },
+ "20 PHOTO-2026-12-04-02-06-22(8).jpg": {
+  "seconds": 5.2,
+  "timing": {
+   "check": 3.29,
+   "main": 4.929
+  },
+  "neurons": 191.40908813476562,
+  "check_neurons": 151.0090789794922,
+  "reading": {
+   "item": "Milk candy",
+   "main": [
+    "⟦UHA⟧味覚糖",
+    "UHA",
+    "特濃ミルク"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "UHA"
+    ],
+    [
+     "Type",
+     "⟦SALT⟧ MILK CANDY"
+    ],
+    [
+     "Size",
+     "67g"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The full weight text is partly hidden by a fold, and the bottom English name is partly covered.",
+   "other": [
+    "塩ミルク",
+    "MADE IN JAPAN",
+    "北海道産",
+    "生クリーム",
+    "使用",
+    "塩で引き立つミルクのおいしさ",
+    "ミルクのおいしさたっぷり",
+    "フランス産",
+    "ロレーヌ岩塩",
+    "使用",
+    "おいしさ",
+    "やさしさ",
+    "et :67g"
+   ]
+  },
+  "answer": "ITEM: Milk candy\nMAIN: UHA味覚糖\nMAIN: UHA\nMAIN: 特濃ミルク\nMAIN: 塩ミルク\nBRAND: UHA\nTYPE: SALT MILK CANDY\nSIZE: 67g\nTEXT: MADE IN JAPAN\nTEXT: 北海道産\nTEXT: 生クリーム\nTEXT: 使用\nTEXT: 塩で引き立つミルクのおいしさ\nTEXT: ミルクのおいしさたっぷり\nTEXT: フランス産\nTEXT: ロレーヌ岩塩\nTEXT: 使用\nTEXT: おいしさ\nTEXT: やさしさ\nTEXT: et :67g\nUNCLEAR: The full weight text is partly hidden by a fold, and the bottom English name is partly covered.",
+  "check": "MADE IN\nJAPAN\n北海道産\n生クリーム\n使用\nUHA味覚糖\nUHA\n特濃ミルク\n塩ミルク\n塩で引き立つミルクのおいしさ\nミルクのおいしさたっぷり\nフランス産\nロレーヌ岩塩\n使用\net :67g\nLT MILK CANDY\nおいしさ\nやさしさ",
+  "error": null
+ },
+ "22 PHOTO-2026-12-04-02-06-22.jpg": {
+  "seconds": 24.6,
+  "timing": {
+   "main": 21.221,
+   "check": 24.404
+  },
+  "neurons": 422.97271728515625,
+  "check_neurons": 352.0272521972656,
+  "reading": {
+   "item": "Cheese sandwich",
+   "main": [
+    "INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder [Reduced Lactose Whey,",
+    "成分:小麥粉、植物油(棕櫚油)、糖、起士粉{低乳糖乳清、乳清、起士{發酵乳(牛奶、乳酸菌)、鹽、凝乳酵素(微"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Julie's"
+    ],
+    [
+     "Type",
+     "Cheese Sandwich"
+    ],
+    [
+     "Size",
+     "168g"
+    ],
+    [
+     "Dates",
+     "保存期限:1年"
+    ],
+    [
+     "Warnings",
+     "Store in a cool dry place, away from strong light and odours / 請保存在陰涼乾爽處, 遠離日光"
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. The last line of the nutrition table is hidden by a shiny reflection on the package.",
+   "other": [
+    "Lacto-vegetarians/ 奶素",
+    "Whey, Cheese [Cultured Milk (Milk, Lactic Acid Bacteria), Salt, Rennet (Microbial)], Vegetable Oil (Palm",
+    "Oil), Maltodextrin, Salt, Quality Improvement Agent (Disodium Phosphate), Flavouring Agent (Citric Acid),",
+    "Quality Improvement Agent (Silicon Dioxide)], Glucose Syrup, Corn Starch, Leavening Agents",
+    "(Ammonium Bicarbonate, Sodium Bicarbonate), Lactose, Whey Powder, Skimmed Milk Powder, Salt,",
+    "Quality Improvement Agent (Disodium Diphosphate), Soya Lecithin, Butter Flavour, Yeast.",
+    "生物來源)、植物油(棕櫚油)、麥芽糊精、鹽、品質改良劑(磷酸氫二鈉)、調味劑(檸檬酸)、品質改良劑(二氧化",
+    "矽))、葡萄糖漿、玉米澱粉、膨脹劑(碳酸氫銨、碳酸氫鈉)、乳糖、乳清粉、脫脂奶粉、鹽、品質改良劑(酸性",
+    "焦磷酸鈉)、大豆卵磷脂、奶油香料、酵母。",
+    "Manufactured by/ 製造商:",
+    "Julie's Manufacturing Sdn. Bhd.",
+    "茱莉製造有限公司",
+    "AG 6876, Alor Gajah Industrial Estate,",
+    "78000 Alor Gajah, Melaka, Malaysia",
+    "Tel: +(606) - 5561401",
+    "Fax: +(606) - 5562476",
+    "Email: enquiry@julies.com.my",
+    "www.julies.com.my",
+    "進口商 :順禾國際有限公司",
+    "地址 :新北市新莊區昌隆街67號5樓之",
+    "電話 :0800-666-199",
+    "原產地:",
+    "馬來西亞",
+    "Production Date/",
+    "製造日期",
+    "As Printed",
+    "Best Before/",
+    "有效日期",
+    "如包裝上標示",
+    "Date Sequence: Day/Month/Year (DD/MM/YYYY)",
+    "日期排列 :日/月/西元年",
+    "The illustration on the packet is for decorative",
+    "purpose only / 包裝上圖片僅供參考",
+    "澳門獨家經銷商:",
+    "美俊(澳門)有限公司",
+    "Tel: (853) 28703011",
+    "Fax: (853) 28703034",
+    "9 556121 003051",
+    "Cheese Sandwich 168g (2302R01-TW)P"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 28公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "151 大卡",
+      "539 大卡"
+     ],
+     [
+      "蛋白質",
+      "1.7 公克",
+      "6 公克"
+     ],
+     [
+      "脂肪",
+      "8.3 公克",
+      "29.8公克"
+     ],
+     [
+      "飽和脂肪",
+      "4.6 公克",
+      "16.6 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "⟦碳水化合物⟧",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Cheese sandwich\nMAIN: INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder [Reduced Lactose Whey,\nMAIN: 成分:小麥粉、植物油(棕櫚油)、糖、起士粉{低乳糖乳清、乳清、起士{發酵乳(牛奶、乳酸菌)、鹽、凝乳酵素(微\nBRAND: Julie's\nTYPE: Cheese Sandwich\nSIZE: 168g\nDATES: 保存期限:1年\nALLERGENS: Lacto-vegetarians/ 奶素\nWARNINGS: Store in a cool dry place, away from strong light and odours / 請保存在陰涼乾爽處, 遠離日光\nTABLE: 營養標示\nSERVING: 每一份量 28公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 151 大卡 | 539 大卡\nROW: 蛋白質 | 1.7 公克 | 6 公克\nROW: 脂肪 | 8.3 公克 | 29.8公克\nROW: 飽和脂肪 | 4.6 公克 | 16.6 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | ? | ?\nUNCLEAR: The last line of the nutrition table is hidden by a shiny reflection on the package.\nTEXT: Whey, Cheese [Cultured Milk (Milk, Lactic Acid Bacteria), Salt, Rennet (Microbial)], Vegetable Oil (Palm\nTEXT: Oil), Maltodextrin, Salt, Quality Improvement Agent (Disodium Phosphate), Flavouring Agent (Citric Acid),\nTEXT: Quality Improvement Agent (Silicon Dioxide)], Glucose Syrup, Corn Starch, Leavening Agents\nTEXT: (Ammonium Bicarbonate, Sodium Bicarbonate), Lactose, Whey Powder, Skimmed Milk Powder, Salt,\nTEXT: Quality Improvement Agent (Disodium Diphosphate), Soya Lecithin, Butter Flavour, Yeast.\nTEXT: 生物來源)、植物油(棕櫚油)、麥芽糊精、鹽、品質改良劑(磷酸氫二鈉)、調味劑(檸檬酸)、品質改良劑(二氧化\nTEXT: 矽))、葡萄糖漿、玉米澱粉、膨脹劑(碳酸氫銨、碳酸氫鈉)、乳糖、乳清粉、脫脂奶粉、鹽、品質改良劑(酸性\nTEXT: 焦磷酸鈉)、大豆卵磷脂、奶油香料、酵母。\nTEXT: Manufactured by/ 製造商:\nTEXT: Julie's Manufacturing Sdn. Bhd.\nTEXT: 茱莉製造有限公司\nTEXT: AG 6876, Alor Gajah Industrial Estate,\nTEXT: 78000 Alor Gajah, Melaka, Malaysia\nTEXT: Tel: +(606) - 5561401\nTEXT: Fax: +(606) - 5562476\nTEXT: Email: enquiry@julies.com.my\nTEXT: www.julies.com.my\nTEXT: 進口商 :順禾國際有限公司\nTEXT: 地址 :新北市新莊區昌隆街67號5樓之\nTEXT: 電話 :0800-666-199\nTEXT: 原產地:\nTEXT: 馬來西亞\nTEXT: Production Date/\nTEXT: 製造日期\nTEXT: As Printed\nTEXT: Best Before/\nTEXT: 有效日期\nTEXT: 如包裝上標示\nTEXT: Date Sequence: Day/Month/Year (DD/MM/YYYY)\nTEXT: 日期排列 :日/月/西元年\nTEXT: The illustration on the packet is for decorative\nTEXT: purpose only / 包裝上圖片僅供參考\nTEXT: 澳門獨家經銷商:\nTEXT: 美俊(澳門)有限公司\nTEXT: Tel: (853) 28703011\nTEXT: Fax: (853) 28703034\nTEXT: 9 556121 003051\nTEXT: Cheese Sandwich 168g (2302R01-TW)P",
+  "check": "INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder [Reduced Lactose Whey,\nWhey, Cheese [Cultured Milk (Milk, Lactic Acid Bacteria), Salt, Rennet (Microbial)], Vegetable Oil (Palm\nOil), Maltodextrin, Salt, Quality Improvement Agent (Disodium Phosphate), Flavouring Agent (Citric Acid),\nQuality Improvement Agent (Silicon Dioxide)], Glucose Syrup, Corn Starch, Leavening Agents\n(Ammonium Bicarbonate, Sodium Bicarbonate), Lactose, Whey Powder, Skimmed Milk Powder, Salt,\nQuality Improvement Agent (Disodium Diphosphate), Soya Lecithin, Butter Flavour, Yeast.\n成分:小麥粉、植物油(棕櫚油)、糖、起士粉{低乳糖乳清、乳清、起士[發酵乳(牛奶、乳酸菌)]、鹽、凝乳酵素(微\n生物來源)]、植物油(棕櫚油)、麥芽糊精、鹽、品質改良劑(磷酸氫二鈉)、調味劑(檸檬酸)、品質改良劑(二氧化\n矽))、葡萄糖漿、玉米澱粉、膨脹劑(碳酸氫銨、碳酸氫鈉)、乳糖、乳清粉、脫脂奶粉、鹽、品質改良劑(酸性\n焦磷酸鈉)、大豆卵磷脂、奶油香料、酵母。\n營養標示\n每一份量 28公克\n本包裝含 6份\n每份 每100公克\n熱量 151 大卡 539 大卡\n蛋白質 1.7 公克 6 公克\n脂肪 8.3 公克 29.8公克\n飽和脂肪 4.6 公克 16.6 公克\n反式脂肪 0 公克 0 公克\nManufactured by/製造商:\nJulie's Manufacturing Sdn. Bhd.\n茱莉製造有限公司\nAG 6876, Alor Gajah Industrial Estate,\n78000 Alor Gajah, Melaka, Malaysia\nTel: +(606) - 5561401\nFax: +(606) - 5562476\nEmail: enquiry@julies.com.my\nwww.julies.com.my\n澳門獨家經銷商:\n美俊(澳門)有限公司\nTel: (853) 28703011\nFax: (853) 28703034\n保存期限:1年\n進口商 :順禾國際有限公司\n地址 :新北市新莊區昌隆街67號5樓之\n電話 :0800-666-199\n原產地:\n馬來西亞\n9 556121 003051\nCheese Sandwich 168g (2302R01-TW)P\nProduction Date/\n製造日期\nAs Printed\nBest Before/\n有效日期\n如包裝上標示\nDate Sequence: Day/Month/Year (DD/MM/YYYY)\n日期排列 :日/月/西元年\nThe illustration on the packet is for decorative\npurpose only / 包裝上圖片僅供參考\nStore in a cool dry place, away from strong light\nand odours / 請保存在陰涼乾爽處,遠離日光\nLacto-vegetarians/ 奶素",
+  "error": null
+ },
+ "24 PHOTO-2026-12-04-02-06-23(10).jpg": {
+  "seconds": 15.1,
+  "timing": {
+   "check": 2.98,
+   "main": 14.923
+  },
+  "neurons": 186.463623046875,
+  "check_neurons": 154.20907592773438,
+  "reading": {
+   "item": "ketchup",
+   "main": [
+    "HEINZ",
+    "TOMATO KETCHUP",
+    "ZERO SUGAR ADDED"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HEINZ"
+    ],
+    [
+     "Type",
+     "ZERO SUGAR ADDED"
+    ],
+    [
+     "Size",
+     "13 OZ (369g)"
+    ]
+   ],
+   "unclear": "The back of the bottle is not shown, so the full ingredient list and nutrition table are not visible.",
+   "other": [
+    "EST. 1869",
+    "10 CALORIES PER 1 TBSP",
+    "SEE NUTRITION INFORMATION FOR SODIUM CONTENT",
+    "NET WT",
+    "04050036846700"
+   ]
+  },
+  "answer": "ITEM: ketchup\nMAIN: HEINZ\nMAIN: TOMATO KETCHUP\nMAIN: ZERO SUGAR ADDED\nBRAND: HEINZ\nTYPE: ZERO SUGAR ADDED\nSIZE: 13 OZ (369g)\nTEXT: EST. 1869\nTEXT: 10 CALORIES PER 1 TBSP\nTEXT: SEE NUTRITION INFORMATION FOR SODIUM CONTENT\nTEXT: NET WT\nTEXT: 04050036846700\nUNCLEAR: The back of the bottle is not shown, so the full ingredient list and nutrition table are not visible.",
+  "check": "HEINZ\nESTD 1869\nTOMATO\nKETCHUP\nZERO\nSUGAR ADDED\n10\nCALORIES\nPER 1 TBSP\nSEE NUTRITION\nINFORMATION\nFOR SODIUM\nCONTENT\nNET WT\n13 OZ (369g)\n04050036846700",
+  "error": null
+ },
+ "26 PHOTO-2026-12-04-02-06-23(12).jpg": {
+  "seconds": 11.7,
+  "timing": {
+   "check": 6.857,
+   "main": 11.481
+  },
+  "neurons": 260.35455322265625,
+  "check_neurons": 185.62725830078125,
+  "reading": {
+   "item": "LED light bulb",
+   "main": [
+    "EVERLIGHT",
+    "LED 球泡燈"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "EVERLIGHT"
+    ],
+    [
+     "Type",
+     "LED 球泡燈"
+    ],
+    [
+     "Warnings",
+     "燈泡可能產生高溫，不論在任何情況下，觸碰燈泡前請務必先關閉電源，並注意燈泡的溫度; ⟦LED⟧燈泡之重量明顯大於所替換之光源時，應留意所增加之重量可能降低某些燈具及燈座之機械穩定⟦性⟧，並可能損及⟦LED⟧燈泡與燈座之接觸性及固著性"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The small text inside the recycling and safety symbols at the bottom is too small to read.",
+   "other": [
+    "好省電",
+    "好簡便",
+    "好明亮",
+    "好環保",
+    "愛台灣",
+    "注意事項 Cautions.",
+    "適用於溫度-20℃~+40℃環境下",
+    "請勿與調光器一起使用，除非您購買的是可調光產品",
+    "請勿安裝在密閉燈具內",
+    "此燈為室內專用燈",
+    "請勿拆卸或修改此燈",
+    "燈泡可能產生高溫，不論在任何情況下，觸碰燈泡前",
+    "請務必先關閉電源，並注意燈泡的溫度",
+    "保固期限：1年",
+    "警告 Warning.",
+    "⟦LED⟧燈泡之重量明顯大於所替換之光源時，應留意",
+    "所增加之重量可能降低某些燈具及燈座之機械穩定",
+    "性，並可能損及⟦LED⟧燈泡與燈座之接觸性及固著性",
+    "⟦護光⟧ LED ⟦照明⟧",
+    "環保 | ⟦節能⟧ | ⟦健康⟧",
+    "R36060",
+    "RoHS"
+   ]
+  },
+  "answer": "ITEM: LED light bulb\nMAIN: EVERLIGHT\nMAIN: LED 球泡燈\nBRAND: EVERLIGHT\nTYPE: LED 球泡燈\nTEXT: 好省電\nTEXT: 好簡便\nTEXT: 好明亮\nTEXT: 好環保\nTEXT: 愛台灣\nTEXT: 注意事項 Cautions.\nTEXT: 適用於溫度-20℃~+40℃環境下\nTEXT: 請勿與調光器一起使用，除非您購買的是可調光產品\nTEXT: 請勿安裝在密閉燈具內\nTEXT: 此燈為室內專用燈\nTEXT: 請勿拆卸或修改此燈\nTEXT: 燈泡可能產生高溫，不論在任何情況下，觸碰燈泡前\nTEXT: 請務必先關閉電源，並注意燈泡的溫度\nTEXT: 保固期限：1年\nTEXT: 警告 Warning.\nTEXT: LED燈泡之重量明顯大於所替換之光源時，應留意\nTEXT: 所增加之重量可能降低某些燈具及燈座之機械穩定\nTEXT: 性，並可能損及LED燈泡與燈座之接觸性及固著性\nTEXT: 護光 LED 照明\nTEXT: 環保 | 節能 | 健康\nTEXT: R36060\nTEXT: RoHS\nWARNINGS: 燈泡可能產生高溫，不論在任何情況下，觸碰燈泡前請務必先關閉電源，並注意燈泡的溫度\nWARNINGS: LED燈泡之重量明顯大於所替換之光源時，應留意所增加之重量可能降低某些燈具及燈座之機械穩定性，並可能損及LED燈泡與燈座之接觸性及固著性\nUNCLEAR: The small text inside the recycling and safety symbols at the bottom is too small to read.",
+  "check": "EVERLIGHT\nLED 球泡燈\n好省電\n好簡便\n好明亮\n好環保\n愛台灣\n注意事項 Cautions.\n適用於溫度-20℃~+40℃環境下\n請勿與調光器一起使用，除非您購買的是可調光產品\n請勿安裝在密閉燈具內\n此燈為室內專用燈\n請勿拆卸或修改此燈\n燈泡可能產生高溫，不論在任何情況下，觸碰燈泡前\n請務必先關閉電源，並注意燈泡的溫度\n保固期限：1年\n警告 Warning.\nLED燈泡之重量明顯大於所替換之光源時，應留意\n所增加之重量可能降低某些燈具及燈座之機械穩定\n性，並可能損及LED燈泡與燈座之接觸性及固著性\nWE CARE\nLED\nR36060\nRoHS",
+  "error": null
+ },
+ "28 PHOTO-2026-12-04-02-06-23(14).jpg": {
+  "seconds": 65.3,
+  "timing": {
+   "check": 64.451,
+   "main": 65.13
+  },
+  "neurons": 871.845458984375,
+  "check_neurons": 856.463623046875,
+  "reading": {
+   "item": "Mayonnaise",
+   "main": [
+    "亨氏四種起司白醬義大利麵醬485G"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "⟦HENNZ⟧"
+    ],
+    [
+     "Type",
+     "義大利麵醬"
+    ],
+    [
+     "Size",
+     "485⟦公克⟧"
+    ],
+    [
+     "Allergens",
+     "⟦本產品含有生⟧牛奶"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. I could not read a nutrition table in this photo. Words with a dotted line could not be double-checked: check them yourself.",
+   "other": [
+    "品名：亨氏四種起司白醬義大利麵醬485G",
+    "成分：水、牛奶乾酪【⟦可⟧達乾酪(牛奶、⟦食鹽⟧、乳酸菌、凝乳⟦酶⟧)、乾酪起司(⟦乳清⟧、⟦食鹽⟧)、⟦可麗馬奇改乳酪⟧、帕瑪⟦森⟧起司、⟦馬蘇瑞拉⟧起司(牛奶、⟦食鹽⟧、乳酸菌、凝乳⟦酶⟧)】、奶油、橄欖油、洋蔥、蒜、⟦白胡椒⟧、鹽、糖、香料、調味料、⟦增稠劑⟧(⟦玉米⟧澱粉)、調味⟦酸⟧(乳酸、⟦檸檬酸⟧)、調味⟦劑⟧(酵母萃取物)、調味⟦劑⟧(⟦水解植物蛋白⟧)、調味⟦劑⟧(⟦水解大豆蛋白⟧)、調味⟦劑⟧(⟦水解乳清蛋白⟧)、調味⟦劑⟧(⟦水解⟧酵母⟦蛋白⟧)、調味⟦劑⟧(⟦水解玉米蛋白⟧)、調味⟦劑⟧(⟦水解⟧小麥⟦蛋白⟧)、調味⟦劑⟧(⟦水解大豆蛋白⟧)、調味⟦劑⟧(⟦水解乳清蛋白⟧)、調味⟦劑⟧(⟦水解⟧酵母⟦蛋白⟧)、調味⟦劑⟧(⟦水解玉米蛋白⟧)、調味⟦劑⟧(⟦水解⟧小麥⟦蛋白⟧)",
+    "⟦過敏原資訊⟧：⟦本產品含有生⟧牛奶",
+    "⟦可能同時產生於含有大豆之製品⟧",
+    "⟦保存期限⟧：⟦455⟧⟦天⟧",
+    "⟦進口商⟧：⟦甜西蘭⟧",
+    "⟦股份有限公司⟧",
+    "⟦地址⟧：⟦台北市南京東路⟧",
+    "⟦三段⟧⟦70⟧⟦號⟧⟦4⟧⟦樓⟧",
+    "⟦製造商⟧：⟦HENNZ⟧ ⟦WATTIE⟧ ⟦S⟧ ⟦LTD⟧. ⟦513⟧ ⟦KING⟧ ⟦ST⟧.",
+    "⟦NORTH⟧ ⟦HASTINGS⟧ ⟦4122⟧ ⟦N⟧.⟦Z⟧",
+    "⟦消費者服務電話⟧：⟦0800-095-555⟧",
+    "⟦標示於包裝上⟧(⟦日⟧/⟦月⟧/⟦西元年⟧)",
+    "⟦保存條件⟧：⟦請保存於陰涼乾燥處⟧；⟦開封後⟧",
+    "⟦請保存於冰箱並在⟧⟦3⟧⟦天內⟧食用⟦完畢⟧。",
+    "⟦本營養標示僅限台灣使用⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧",
+    "485⟦公克⟧"
+   ]
+  },
+  "answer": "ITEM: Mayonnaise\nMAIN: 亨氏四種起司白醬義大利麵醬485G\nBRAND: HENNZ\nTYPE: 義大利麵醬\nSIZE: 485公克\nDATES: 有效日期：455天\nALLERGENS: 本產品含有生牛奶\nTABLE: 營養標示\nSERVING: 每一份量 10公克\nCOLUMNS: 每包裝含 48.5份 | 每份 | 每份每100公克\nROW: 熱量 | 6.6大卡 | 66.4大卡\nROW: 蛋白質 | 0.2公克 | 2.1公克\nROW: 脂肪 | 0.4公克 | 4.4公克\nROW: 飽和脂肪 | 0.3公克 | 2.9公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 0.5公克 | 4.6公克\nROW: 糖 | 0.1公克 | 1.2公克\nROW: 鈉 | 46.5毫克 | 465毫克\nTEXT: 品名：亨氏四種起司白醬義大利麵醬485G\nTEXT: 成分：水、牛奶乾酪【可達乾酪(牛奶、食鹽、乳酸菌、凝乳酶)、乾酪起司(乳清、食鹽)、可麗馬奇改乳酪、帕瑪森起司、馬蘇瑞拉起司(牛奶、食鹽、乳酸菌、凝乳酶)】、奶油、橄欖油、洋蔥、蒜、白胡椒、鹽、糖、香料、調味料、增稠劑(玉米澱粉)、調味酸(乳酸、檸檬酸)、調味劑(酵母萃取物)、調味劑(水解植物蛋白)、調味劑(水解大豆蛋白)、調味劑(水解乳清蛋白)、調味劑(水解酵母蛋白)、調味劑(水解玉米蛋白)、調味劑(水解小麥蛋白)、調味劑(水解大豆蛋白)、調味劑(水解乳清蛋白)、調味劑(水解酵母蛋白)、調味劑(水解玉米蛋白)、調味劑(水解小麥蛋白)\nTEXT: 過敏原資訊：本產品含有生牛奶\nTEXT: 可能同時產生於含有大豆之製品\nTEXT: 保存期限：455天\nTEXT: 進口商：甜西蘭\nTEXT: 股份有限公司\nTEXT: 地址：台北市南京東路\nTEXT: 三段70號4樓\nTEXT: 製造商：HENNZ WATTIE S LTD. 513 KING ST.\nTEXT: NORTH HASTINGS 4122 N.Z\nTEXT: 消費者服務電話：0800-095-555\nTEXT: 標示於包裝上(日/月/西元年)\nTEXT: 保存條件：請保存於陰涼乾燥處；開封後\nTEXT: 請保存於冰箱並在3天內食用完畢。\nTEXT: 本營養標示僅限台灣使用\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT: 485公克\nTEXT:",
+  "check": "品名:亨氏四種起司白醬義大利麵醬485G\n成分:水,牛奶乾酪【切達乾酪(牛奶,乾酪,乳酸菌,凝乳\n酵素),帕瑪起司(乳,磷酸鹽,乳酸,品質改良劑(酸性焦磷酸鈉,磷酸鈉,磷酸氫鈉),多磷酸鈉(452)),多磷酸鈉(452)],鮮奶油,橄欖油,洋蔥,大蒜,番茄糊(番茄,水),奶油(牛奶),馬鈴薯澱粉(馬鈴薯澱粉,澱粉酶),食用鹽,酵母(大麥,小麥,水),食用醋,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料,酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(酵母萃取物,酵母,葡萄糖,乳酸鈉,食用鹽,香料),食用鹽,香料,調味料(",
+  "error": null
+ },
+ "30 PHOTO-2026-12-04-02-06-23(16).jpg": {
+  "seconds": 37.7,
+  "timing": {
+   "main": 16.587,
+   "check": 37.415
+  },
+  "neurons": 382.24542236328125,
+  "check_neurons": 486.7181396484375,
+  "reading": {
+   "item": "dark chocolate bar",
+   "main": [
+    "LINDT & SPRÜNGLI",
+    "EXCELLENCE DARK 100%"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "LINDT & SPRÜNGLI"
+    ],
+    [
+     "Type",
+     "100% dark ⟦chocolate⟧"
+    ],
+    [
+     "Size",
+     "50g"
+    ],
+    [
+     "Dates",
+     "14/09/2027"
+    ],
+    [
+     "Allergens",
+     "May contain milk components, soya, sesame seeds, hazelnuts, almonds and other nuts."
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some of the small text in the middle of the label is covered by the white sticker.",
+   "other": [
+    "MASTER SWISS CHOCOLATIER",
+    "SINCE 1845",
+    "Cocoa preparation 100% cocoa 50g",
+    "Ingredients: cocoa mass, cocoa butter, fat-reduced cocoa.",
+    "Cocoa solids: 100%.",
+    "品名:瑞士蓮極醇系列100%黑巧克力",
+    "淨重:50公克",
+    "成分:可可塊、可可脂、低脂可可",
+    "有效日期:如包裝上Best before所示(日/月/西元年)",
+    "保存期限:15個月",
+    "進口代理商:正聯股份有限公司",
+    "地址:台北市南港區三重路19-2號11樓",
+    "FALKEN 服務專線:02-26552049",
+    "全球資訊網:www.falken.com.tw",
+    "製造商:Lindt & Sprüngli SAS (France)",
+    "地址:FR-64400 Oloron-Sainte-Marie, France",
+    "原產地:法國",
+    "保存方法:建議存放於15°C-20°⟦C⟧乾燥⟦處⟧,開封後請儘早食用完畢",
+    "過敏原:本產品生產製造廠房,其設備或生產線⟦曾⟧有處理牛奶、堅果類、芝麻、大豆及其製品",
+    "【成分內容及營養標示依台灣規定標示,請以中文標示為準】",
+    "QUALITY GUARANTEE",
+    "CHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG",
+    "KILCHBERG / SWITZERLAND",
+    "MANUFACTURED IN FRANCE BY:",
+    "LINDT & SPRÜNGLI SAS",
+    "FR-64400 OLORON-SAINT-MARIE",
+    "LINDT SUSTAINABILITY",
+    "www.lindt.com",
+    "3 046920 016377",
+    "596630",
+    "L4756AA",
+    "259503",
+    "STORE IN A COOL AND DRY PLACE"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 10 公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "62 大卡",
+      "617 大卡"
+     ],
+     [
+      "蛋白質",
+      "1.3公克",
+      "13.2公克"
+     ],
+     [
+      "脂肪",
+      "5.4公克",
+      "54.4公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.4公克",
+      "34.0公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "2.7公克",
+      "26.9公克"
+     ],
+     [
+      "糖",
+      "0公克",
+      "0.5公克"
+     ],
+     [
+      "膳食纖維",
+      "1.6公克",
+      "16.3公克"
+     ],
+     [
+      "鈉",
+      "1毫克",
+      "14毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: dark chocolate bar\nMAIN: LINDT & SPRÜNGLI\nMAIN: EXCELLENCE DARK 100%\nBRAND: LINDT & SPRÜNGLI\nTYPE: 100% dark chocolate\nSIZE: 50g\nDATES: 14/09/2027\nALLERGENS: May contain milk components, soya, sesame seeds, hazelnuts, almonds and other nuts.\nTABLE: 營養標示\nSERVING: 每一份量 10 公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 62 大卡 | 617 大卡\nROW: 蛋白質 | 1.3公克 | 13.2公克\nROW: 脂肪 | 5.4公克 | 54.4公克\nROW: 飽和脂肪 | 3.4公克 | 34.0公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 2.7公克 | 26.9公克\nROW: 糖 | 0公克 | 0.5公克\nROW: 膳食纖維 | 1.6公克 | 16.3公克\nROW: 鈉 | 1毫克 | 14毫克\nTEXT: MASTER SWISS CHOCOLATIER\nTEXT: SINCE 1845\nTEXT: Cocoa preparation 100% cocoa 50g\nTEXT: Ingredients: cocoa mass, cocoa butter, fat-reduced cocoa.\nTEXT: Cocoa solids: 100%.\nTEXT: 品名:瑞士蓮極醇系列100%黑巧克力\nTEXT: 淨重:50公克\nTEXT: 成分:可可塊、可可脂、低脂可可\nTEXT: 有效日期:如包裝上Best before所示(日/月/西元年)\nTEXT: 保存期限:15個月\nTEXT: 進口代理商:正聯股份有限公司\nTEXT: 地址:台北市南港區三重路19-2號11樓\nTEXT: FALKEN 服務專線:02-26552049\nTEXT: 全球資訊網:www.falken.com.tw\nTEXT: 製造商:Lindt & Sprüngli SAS (France)\nTEXT: 地址:FR-64400 Oloron-Sainte-Marie, France\nTEXT: 原產地:法國\nTEXT: 保存方法:建議存放於15°C-20°C乾燥處,開封後請儘早食用完畢\nTEXT: 過敏原:本產品生產製造廠房,其設備或生產線曾有處理牛奶、堅果類、芝麻、大豆及其製品\nTEXT: 【成分內容及營養標示依台灣規定標示,請以中文標示為準】\nTEXT: QUALITY GUARANTEE\nTEXT: CHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG\nTEXT: KILCHBERG / SWITZERLAND\nTEXT: MANUFACTURED IN FRANCE BY:\nTEXT: LINDT & SPRÜNGLI SAS\nTEXT: FR-64400 OLORON-SAINT-MARIE\nTEXT: LINDT SUSTAINABILITY\nTEXT: www.lindt.com\nTEXT: 3 046920 016377\nTEXT: 596630\nTEXT: L4756AA\nTEXT: 259503\nTEXT: STORE IN A COOL AND DRY PLACE\nUNCLEAR: Some of the small text in the middle of the label is covered by the white sticker.",
+  "check": "LINDT & SPRÜNGLI\nMASTER SWISS CHOCOLATIER\nSINCE 1845\nCocoa preparation 100% cocoa 50g\nIngredients: cocoa mass, cocoa\nbutter, fat-reduced cocoa.\nMay contain milk components,\nsoya, sesame seeds, hazelnuts,\nalmonds and other nuts.\nCocoa solids: 100%.\nNutritional Facts - Number of\nservings in pack: 1.7, Serving Size:\n13 pieces (30g), Amount per\nserving: Calories 184 (*Daily value\n9%), Total Fat 16.2g (23%),\nSaturated Fat: 10.2g (51%), Trans Fat:\n0g, Cholesterol: 0.6mg (0%),\nSodium/Salt: 4mg/0.01g (0%), Total\nCarbohydrates: 3.3g (1%), Dietary\nFibers: 4.8g (17%), Total Sugars:\n0.15g. Contains 0g of added sugars\n(0%), Protein: 3.9g (8%).\n*Refers to the daily dose needed per\nserving based on a 2000-calorie diet.\nPréparation cacao-tée 100% de cacao\nIngrédients: pâte de cacao, beurre de ca-\ncacao maigre.\nPeut contenir des composants laitiers,\nsoja, des graines de sésame, des noisettes,\ndes amandes et d'autres fruits à coque.\nCacao : 100%.\nFabriqué en France par: Lindt & Sprüngli SAS,\nFR-64400 Oloron-Sainte-Marie, Cedex FRANCE\nValeur nutritive - Nombre de portions\npar emballage: 1.7, Portion: 13 pièces (30g), Quantité\npar portion: Calories 184 (*Valeur quotidienne\n9%), Matières grasses totales: 16.2g (23%),\nSaturées 10.2g (51%), Trans: 0g, Cholestérol:\n0.6mg (0%), Sodium/Sel: 4mg/0.01g (0%),\nGlucides totaux: 3.3g (1%), Fibres alimentaires:\n4.8g (17%), Sucres totaux: 0.15g. Comprend 0g de\nsucres ajoutés (0%), Protéines: 3.9g (8%).\n*Fait référence à la dose quotidienne nécessaire\npar portion basée sur un régime de 2000\ncalories.\nEXCELLENCE DARK 100%\n●品名:瑞士蓮極醇系列100%黑巧克力\n●淨重:50公克 ●成分:可可塊、可可脂、低脂可可\n●有效日期:如包裝上Best before所示(日/月/西元年)\n●保存期限:15個月\n●進口代理商:正聯股份有限公司\n●地址:台北市南港區三重路19-2號11樓\n●FALKEN 服務專線:02-26552049\n●全球資訊網:www.falken.com.tw\n●製造商:Lindt & Sprüngli SAS (France)\n●地址:FR-64400 Oloron-Sainte-Marie,\nFrance ●原產地:法國\n●保存方法:建議存放於15°C-20°C乾燥\n處,開封後請儘早食用完畢\n●過敏原:本產品生產製程廠房,其設備\n或生產線有處理牛奶、堅果類、芝麻、\n大豆及其製品\n【成分內容及營養標示依台灣規定標示,請以中文標示為準】\n營養標示\n每一份量 10 公克\n本包裝含 5 份\n每份 每100公克\n熱量 62大卡 617大卡\n蛋白質 1.3公克 13.2公克\n脂肪 5.4公克 54.4公克\n飽和脂肪 3.4公克 34.0公克\n反式脂肪 0公克 0公克\n碳水化合物 2.7公克 26.9公克\n糖 0公克 0.5公克\n膳食纖維 1.6公克 16.3公克\n鈉 1毫克 14毫克\n3 046920 016377\n596630\n14/09/2027\nL4756AA\n259503\nBest before - À consommer de préférence avant le -\nKuala Lumpur, Tel: 03-4288 5738. /\nLindt & Sprüngli (South Africa) (Pty) Ltd.,\n4 Bree Street, Cape Town, 8001, ZA.\nQUALITY GUARANTEE\nCHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG\nKILCHBERG / SWITZERLAND\nMANUFACTURED IN FRANCE BY:\nLINDT & SPRÜNGLI SAS\nFR-64400 OLORON-SAINTE-MARIE\nLINDT SUSTAINABILITY\nwww.lindt.com\nSTORE IN A COOL\nAND DRY PLACE",
+  "error": null
+ },
+ "32 PHOTO-2026-12-04-02-06-23(18).jpg": {
+  "seconds": 28.9,
+  "timing": {
+   "check": 23.646,
+   "main": 28.596
+  },
+  "neurons": 342.0999755859375,
+  "check_neurons": 293.5545349121094,
+  "reading": {
+   "item": "Bread spread",
+   "main": [
+    "亨氏四種起司白醬義大利麵醬 485G"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HEINZ"
+    ],
+    [
+     "Type",
+     "四種起司白醬義大利麵醬"
+    ],
+    [
+     "Size",
+     "485公克"
+    ],
+    [
+     "Allergens",
+     "本產品含有牛奶"
+    ],
+    [
+     "Warnings",
+     "請保存於陰涼乾燥處；開封後，請保存於冰箱並在3天內食用完畢。"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself.",
+   "other": [
+    "成分：水、牛奶、乾酪【切達乾酪(牛奶)、食鹽、乳酸菌、凝乳酵素、⟦鈣⟧質起司(乳脂、食鹽、乳酸、品質改良劑(酸性焦磷酸鈉、焦磷酸鈉、多磷酸鈉(E452)、多磷酸鈉(E451))、磷酸二氫鈉、海藻酸鈉、天然香料】、硬質起司(起司(牛奶、食鹽、乳酸菌、凝乳酵素、氯化鈣))、⟦馬鈴⟧薯澱粉、乳(清粉(牛奶))、馬自拉乾酪(牛奶、食鹽、乳酸菌、凝乳酵素、氯化鈣)】、煙丙基磷酸二澱粉、乳脂(牛奶)、奶油(牛奶)、食鹽、牛乳蛋白、⟦粘劑⟧(玉米糖膠)、檸檬酸鈉、⟦燕麥⟧、香辛料(黑胡椒)、碳酸氫鈉。",
+    "本產品生產設備可能同時生產含有大豆之製品",
+    "保存期限：455天",
+    "產地：紐西蘭",
+    "進口商：紐西蘭",
+    "⟦依歸⟧企業股份有限公司",
+    "地址：台北市南京東路三段70號4樓",
+    "製造商：HEINZ WATTIE S LTD, 513 KING ST. NORTH, HASTINGS 4122, N.Z.",
+    "消費者服務電話：0800-095-555",
+    "本營養標示僅限台灣使用",
+    "0 ⟦9925⟧ ⟦39500⟧ ⟦6⟧"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 10公克"
+    ],
+    "columns": [
+     "每一份量 10公克",
+     "本包裝含 48.5份",
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "6.6大卡",
+      "66.4大卡"
+     ],
+     [
+      "蛋白質",
+      "0.2公克",
+      "2.1公克"
+     ],
+     [
+      "脂肪",
+      "0.4公克",
+      "4.4公克"
+     ],
+     [
+      "飽和脂肪",
+      "0.3公克",
+      "2.9公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "0.5公克",
+      "4.6公克"
+     ],
+     [
+      "糖",
+      "0.1公克",
+      "1.2公克"
+     ],
+     [
+      "鈉",
+      "465毫克",
+      "465毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Bread spread\nMAIN: 亨氏四種起司白醬義大利麵醬 485G\nBRAND: HEINZ\nTYPE: 四種起司白醬義大利麵醬\nSIZE: 485公克\nDATES: 有效日期：標示於包裝上（日/月/西元年）\nALLERGENS: 本產品含有牛奶\nWARNINGS: 請保存於陰涼乾燥處；開封後，請保存於冰箱並在3天內食用完畢。\nTABLE: 營養標示\nSERVING: 每一份量 10公克\nCOLUMNS: 每一份量 10公克 | 本包裝含 48.5份 | 每份 | 每100公克\nROW: 熱量 | 6.6大卡 | 66.4大卡\nROW: 蛋白質 | 0.2公克 | 2.1公克\nROW: 脂肪 | 0.4公克 | 4.4公克\nROW: 飽和脂肪 | 0.3公克 | 2.9公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 0.5公克 | 4.6公克\nROW: 糖 | 0.1公克 | 1.2公克\nROW: 鈉 | 465毫克 | 465毫克\nTEXT: 成分：水、牛奶、乾酪【切達乾酪(牛奶)、食鹽、乳酸菌、凝乳酵素、鈣質起司(乳脂、食鹽、乳酸、品質改良劑(酸性焦磷酸鈉、焦磷酸鈉、多磷酸鈉(E452)、多磷酸鈉(E451))、磷酸二氫鈉、海藻酸鈉、天然香料】、硬質起司(起司(牛奶、食鹽、乳酸菌、凝乳酵素、氯化鈣))、馬鈴薯澱粉、乳(清粉(牛奶))、馬自拉乾酪(牛奶、食鹽、乳酸菌、凝乳酵素、氯化鈣)】、煙丙基磷酸二澱粉、乳脂(牛奶)、奶油(牛奶)、食鹽、牛乳蛋白、粘劑(玉米糖膠)、檸檬酸鈉、燕麥、香辛料(黑胡椒)、碳酸氫鈉。\nTEXT: 本產品生產設備可能同時生產含有大豆之製品\nTEXT: 保存期限：455天\nTEXT: 產地：紐西蘭\nTEXT: 進口商：紐西蘭\nTEXT: 依歸企業股份有限公司\nTEXT: 地址：台北市南京東路三段70號4樓\nTEXT: 製造商：HEINZ WATTIE S LTD, 513 KING ST. NORTH, HASTINGS 4122, N.Z.\nTEXT: 消費者服務電話：0800-095-555\nTEXT: 本營養標示僅限台灣使用\nTEXT: 0 9925 39500 6",
+  "check": "品名:亨氏四種起司白醬義大利麵醬485G\n成分:水,牛奶,乾酪【切達乾酪(牛奶,食鹽,乳酸菌,凝乳\n酵素),軟質起司(乳脂,食鹽,乳酸,品質改良劑(酸性焦磷\n酸鈉,焦磷酸鈉,多磷酸鈉(E452),多磷酸鈉(E451)),磷酸\n二氫鈉,海藻酸鈉,天然香料),硬質起司(起司(牛奶,食鹽,\n乳酸菌,凝乳酵素,氯化鈣)),馬薯澱粉,乳清粉(牛奶),馬自\n拉乾酪(牛奶,食鹽,乳酸菌,凝乳酵素,氯化鈣)],煙丙基\n磷酸二澱粉,乳脂(牛奶),奶油(牛奶),食鹽,牛乳蛋白,粘稠\n劑(玉米糖膠),檸檬酸鈉,蒜蓉,香辛料(黑胡椒粉),碳酸氫鈉。\n淨重:485公克\n過敏原資訊:\n本產品含有牛奶\n:本產品生產設\n備可能同時生產\n含有大豆之製品\n保存期限:455天\n產地:紐西蘭\n進口商:\n欣臨企業股份有\n限公司\n地址:\n台北市南京東路\n三段70號4樓\n製造商:\nHEINZ WATTIE S LTD, 513 KING ST.\nNORTH, HASTINGS 4122, N.Z.\n消費者服務電話:0800-095-555\n有效日期:標示於包裝上(日/月/西元年)\n保存條件:請保存於陰涼乾燥處,開封後,\n請保存於冰箱並在3天內食用完畢。\n營養標示\n每一份量 10公克\n本包裝含 48.5份\n每份 每100公克\n熱量 6.6大卡 66.4大卡\n蛋白質 0.2公克 2.1公克\n脂肪 0.4公克 4.4公克\n飽和脂肪 0.3公克 2.9公克\n反式脂肪 0公克 0公克\n碳水化合物 0.5公克 4.6公克\n糖 0.1公克 1.2公克\n鈉 465毫克 465毫克\n本營養標示僅限台灣使用\n0 699259 350095",
+  "error": null
+ },
+ "34 PHOTO-2026-12-04-02-06-23(2).jpg": {
+  "seconds": 13.4,
+  "timing": {
+   "main": 5.195,
+   "check": 12.895
+  },
+  "neurons": 195.19090270996094,
+  "check_neurons": 161.4818115234375,
+  "reading": {
+   "item": "portable gas stove",
+   "main": [
+    "House Keeper",
+    "迷你時尚",
+    "MINI"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "House Keeper 妙管家"
+    ],
+    [
+     "Type",
+     "MINI PORTABLE STOVE 瓦斯爐 白色 M301W"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. some small text on the side of the box is cut off and cannot be read.",
+   "other": [
+    "過壓自動退罐",
+    "防止不對位上罐",
+    "未歸零無法上罐",
+    "雙重密封接頭",
+    "安全防護開關",
+    "磁吸上罐",
+    "附硬盒",
+    "5S+2 安全機制",
+    "M301W",
+    "MINI PORTABLE STOVE",
+    "1.8 kW",
+    "⟦ROTARY⟧ TURN",
+    "OFF"
+   ]
+  },
+  "answer": "ITEM: portable gas stove\nMAIN: House Keeper\nMAIN: 迷你時尚\nMAIN: MINI\nBRAND: House Keeper 妙管家\nTYPE: MINI PORTABLE STOVE 瓦斯爐 白色 M301W\nTEXT: 過壓自動退罐\nTEXT: 防止不對位上罐\nTEXT: 未歸零無法上罐\nTEXT: 雙重密封接頭\nTEXT: 安全防護開關\nTEXT: 磁吸上罐\nTEXT: 附硬盒\nTEXT: 5S+2 安全機制\nTEXT: M301W\nTEXT: MINI PORTABLE STOVE\nTEXT: 1.8 kW\nTEXT: ROTARY TURN\nTEXT: OFF\nUNCLEAR: some small text on the side of the box is cut off and cannot be read.",
+  "check": "House\nKeeper\n妙管家\nMINI\n迷你時尚\nMINI PORTABLE STOVE\n瓦斯爐 白色\nM301W\nHouse\nKeeper\nM301W\nMINI PORTABLE STOVE\n1.8 KW\nROTA TURN\nOFF\n過壓自動退罐\n防止不對位上罐\n未歸零無法上罐\n雙重密封接頭\n安全防護開關\n磁吸上罐\n附硬盒\n5S\n+2\n安全\n機制\nMINI",
+  "error": null
+ },
+ "36 PHOTO-2026-12-04-02-06-23(4).jpg": {
+  "seconds": 4.4,
+  "timing": {
+   "check": 3.674,
+   "main": 4.167
+  },
+  "neurons": 181.22726440429688,
+  "check_neurons": 152.17271423339844,
+  "reading": {
+   "item": "chocolate bar",
+   "main": [
+    "Lindt",
+    "EXCELLENCE",
+    "100% COCOA"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Lindt"
+    ],
+    [
+     "Type",
+     "PURE COCOA"
+    ],
+    [
+     "Size",
+     "50 g"
+    ]
+   ],
+   "unclear": "The back of the box is not shown, so the nutrition facts and any allergy warnings are not visible.",
+   "other": [
+    "Pure, powerful and surprisingly velvety",
+    "Pur, puissant et étonnamment velouté",
+    "LINDT & SPRÜNGLI",
+    "SWISS CHOCOLATIER SINCE 1845"
+   ]
+  },
+  "answer": "ITEM: chocolate bar\nMAIN: Lindt\nMAIN: EXCELLENCE\nMAIN: 100% COCOA\nBRAND: Lindt\nTYPE: PURE COCOA\nSIZE: 50 g\nTEXT: Pure, powerful and surprisingly velvety\nTEXT: Pur, puissant et étonnamment velouté\nTEXT: LINDT & SPRÜNGLI\nTEXT: SWISS CHOCOLATIER SINCE 1845\nUNCLEAR: The back of the box is not shown, so the nutrition facts and any allergy warnings are not visible.",
+  "check": "Lindt\nEXCELLENCE\n100%\nCOCOA\nLindt\nPURE COCOA\nPure, powerful and\nsurprisingly velvety\nLINDT & SPRÜNGLI\nSWISS CHOCOLATIER SINCE 1845\nPur, puissant et\nétonnamment velouté\n50 g",
+  "error": null
+ },
+ "38 PHOTO-2026-12-04-02-06-23(6).jpg": {
+  "seconds": 3.5,
+  "timing": {
+   "check": 2.351,
+   "main": 3.252
+  },
+  "neurons": 166.09999084472656,
+  "check_neurons": 138.20909118652344,
+  "reading": {
+   "item": "Fridge magnet",
+   "main": [
+    "冰箱貼",
+    "Magnet",
+    "TAIWAN"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "TAIWAN"
+    ],
+    [
+     "Type",
+     "Bubble Tea"
+    ]
+   ],
+   "unclear": "Some small text on the packaging is hidden by glare and the hanging hook.",
+   "other": [
+    "珍珠奶茶",
+    "Milk",
+    "Bubble Tea",
+    "TAIWAN"
+   ]
+  },
+  "answer": "ITEM: Fridge magnet\nMAIN: 冰箱貼\nMAIN: Magnet\nMAIN: TAIWAN\nBRAND: TAIWAN\nTYPE: Bubble Tea\nTEXT: 珍珠奶茶\nTEXT: Milk\nTEXT: Bubble Tea\nTEXT: TAIWAN\nUNCLEAR: Some small text on the packaging is hidden by glare and the hanging hook.",
+  "check": "冰箱貼\nMagnet\n珍珠\n奶茶\nMilk\n珍珠\n奶茶\nMilk\nTAIWAN\nBubble Tea\nTAIWAN",
+  "error": null
+ },
+ "40 PHOTO-2026-12-04-02-06-23(8).jpg": {
+  "seconds": 6.8,
+  "timing": {
+   "check": 3.197,
+   "main": 6.517
+  },
+  "neurons": 184.42727661132812,
+  "check_neurons": 154.20907592773438,
+  "reading": {
+   "item": "Bagel chips",
+   "main": [
+    "Baked BAGEL CR!SPS",
+    "Honey Butter Flavor"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HAN·CHEF KOREAN DELIGHTS"
+    ],
+    [
+     "Type",
+     "Honey Butter Flavor"
+    ],
+    [
+     "Size",
+     "NET WT. 2.12oz (60g)"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The small text for the country of origin is too blurry to read.",
+   "other": [
+    "Tear Off",
+    "Serving Suggestion",
+    "허니버터 베이글칩",
+    "ハニーバターベーグルチップス • 烘烤貝果片-蜂蜜奶油口味",
+    "PRODUCT OF KOREA",
+    "⟦原產地⟧: ⟦韓國⟧"
+   ]
+  },
+  "answer": "ITEM: Bagel chips\nMAIN: Baked BAGEL CR!SPS\nMAIN: Honey Butter Flavor\nBRAND: HAN·CHEF KOREAN DELIGHTS\nTYPE: Honey Butter Flavor\nSIZE: NET WT. 2.12oz (60g)\nTEXT: Tear Off\nTEXT: Serving Suggestion\nTEXT: 허니버터 베이글칩\nTEXT: ハニーバターベーグルチップス • 烘烤貝果片-蜂蜜奶油口味\nTEXT: PRODUCT OF KOREA\nTEXT: 原產地: 韓國\nUNCLEAR: The small text for the country of origin is too blurry to read.",
+  "check": "HAN·CHEF\nKOREAN DELIGHTS\nBaked\nBAGEL CR!SPS\nTear Off\nHoney Butter\nFlavor\nServing\nSuggestion\n허니버터 베이글칩\nハニーバターベーグルチップス・烘烤貝果片-蜂蜜奶油口味\nPRODUCT OF KOREA\nNET WT. 2.12oz (60g)",
+  "error": null
+ },
+ "42 PHOTO-2026-12-04-02-06-23.jpg": {
+  "seconds": 93.6,
+  "timing": {
+   "check": 37.571,
+   "main": 93.384
+  },
+  "neurons": 547.772705078125,
+  "check_neurons": 477.70001220703125,
+  "reading": {
+   "item": "dark chocolate",
+   "main": [
+    "LINDT & SPRÜNGLI",
+    "EXCELLENCE DARK 100%"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "LINDT & SPRÜNGLI"
+    ],
+    [
+     "Type",
+     "MASTER SWISS CHOCOLATIER"
+    ],
+    [
+     "Size",
+     "50 g NET"
+    ],
+    [
+     "Dates",
+     "14/09/2027"
+    ],
+    [
+     "Allergens",
+     "May contain milk components, soya, sesame seeds, hazelnuts, almonds and other nuts.; 過敏原:本產品生產製程廠房,其設備或生產管線有處理牛奶、堅果類、芝麻、大豆及其製品"
+    ],
+    [
+     "Warnings",
+     "STORE IN A COOL AND DRY PLACE."
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. some of the small text in the middle and bottom sections is too blurry to read.",
+   "other": [
+    "MASTER SWISS CHOCOLATIER",
+    "SINCE 1845",
+    "品名:瑞士蓮極醇系列100%黑巧克力",
+    "淨重:50公克 成分:可可塊、可可脂、低脂可可",
+    "有效日期:如包裝上Best before所示(日/月/西元年)",
+    "保存期限:15個月",
+    "進口代理商:正暉股份有限公司",
+    "地址:台北市南港區三重路19-2號11樓",
+    "FALKEN 服務專線:02-26552049",
+    "全球資訊網:www.falken.com.tw",
+    "製造商:Lindt & Sprüngli SAS (France)",
+    "地址:FR-64400 Oloron-Sainte-Marie, France 原產地:法國",
+    "保存方法:建議存放於15°C-20°⟦C⟧乾燥⟦處⟧,開封後⟦請⟧儘早食用完畢",
+    "【成分內容及營養標示依台灣規定標示,請以中文標示為準】",
+    "Cocoa preparation 100% cocoa 50g",
+    "Ingredients: cocoa mass, cocoa butter, fat-reduced cocoa.",
+    "Cocoa solids: 100%.",
+    "Nutritional Facts - Number of servings in pack: 1.7, Serving Size: 13 pieces (30g), Amount per serving: Calories 184 (*Daily value 9%), Total Fat: 16.2g (23%), Saturated Fat: 10.2g (51%), Trans Fat: 0g, Cholesterol: 0.6mg (0%), Sodium/Salt: 4mg/0.01g (0%), Total Carbohydrates: 3.3g (1%), Dietary Fibers: 4.8g (17%), Total Sugars: 4.8g (17%), Sucres totaux: 0.15g, Comprend 0g de sucres ajoutés (0%), Protéines: 3.9g (8%).",
+    "*Refers to the daily dose needed per serving based on a 2000-calorie diet.",
+    "Préparation cacaotée 100% de cacao",
+    "Ingrédients: pâte de cacao, beurre de cacao, cacao maigre.",
+    "Peut contenir des composants laitiers, soja, les graines de sésame, des noisettes, des amandes et d'autres fruits à coque.",
+    "Cacao: 100%.",
+    "Fabriqué en France par: Lindt & Sprüngli SAS, FR-64400 Oloron Sainte-Marie, Cedex, FRANCE",
+    "Valeur nutritive - Nombres de portions par emballage: 1.7, Portion: 13 pieces (30g), Quantité par portion: Calories 184 (Valeur quotidienne 9%), Matières grasses totales: 16.2g (23%), Saturées 10.2g (51%), Trans: 0g, Cholestérol: 0.6mg (0%), Sodium/Sel: 4mg/0.01g (0%), Glucides totaux: 3.3g (1%), Fibres alimentaires: 4.8g (17%), Sucres totaux: 0.15g, Comprend 0g de sucres ajoutés (0%), Protéines: 3.9g (8%).",
+    "*Fait référence à la dose quotidienne nécessaire par portion basée sur un régime de 2000 calories.",
+    "3 046920 016377",
+    "596630",
+    "259503",
+    "L4756AA",
+    "Best before · À consommer de préférence avant le · ⟦تاريخ⟧ ⟦الانتهاء⟧ · ⟦此⟧日期⟦前最佳⟧ (⟦d日⟧/⟦m月⟧/⟦y年⟧)",
+    "QUALITY GUARANTEE",
+    "CHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG",
+    "KILCHBERG / SWITZERLAND",
+    "MANUFACTURED IN FRANCE BY:",
+    "LINDT & SPRÜNGLI SAS",
+    "FR-64400 OLORON-SAINTE-MARIE",
+    "LINDT SUSTAINABILITY",
+    "www.lindt.com",
+    "COCOA"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 10 公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "62大卡",
+      "617大卡"
+     ],
+     [
+      "蛋白質",
+      "1.3公克",
+      "13.2公克"
+     ],
+     [
+      "脂肪",
+      "5.4公克",
+      "54.4公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.4公克",
+      "34.0公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "2.7公克",
+      "26.9公克"
+     ],
+     [
+      "糖",
+      "0公克",
+      "0.5公克"
+     ],
+     [
+      "膳食纖維",
+      "1.6公克",
+      "16.3公克"
+     ],
+     [
+      "鈉",
+      "1毫克",
+      "14毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: dark chocolate\nMAIN: LINDT & SPRÜNGLI\nMAIN: EXCELLENCE DARK 100%\nBRAND: LINDT & SPRÜNGLI\nTYPE: MASTER SWISS CHOCOLATIER\nSIZE: 50 g NET\nDATES: 14/09/2027\nALLERGENS: May contain milk components, soya, sesame seeds, hazelnuts, almonds and other nuts.\nALLERGENS: 過敏原:本產品生產製程廠房,其設備或生產管線有處理牛奶、堅果類、芝麻、大豆及其製品\nWARNINGS: STORE IN A COOL AND DRY PLACE.\nTABLE: 營養標示\nSERVING: 每一份量 10 公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 62大卡 | 617大卡\nROW: 蛋白質 | 1.3公克 | 13.2公克\nROW: 脂肪 | 5.4公克 | 54.4公克\nROW: 飽和脂肪 | 3.4公克 | 34.0公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 2.7公克 | 26.9公克\nROW: 糖 | 0公克 | 0.5公克\nROW: 膳食纖維 | 1.6公克 | 16.3公克\nROW: 鈉 | 1毫克 | 14毫克\nTEXT: MASTER SWISS CHOCOLATIER\nTEXT: SINCE 1845\nTEXT: 品名:瑞士蓮極醇系列100%黑巧克力\nTEXT: 淨重:50公克 成分:可可塊、可可脂、低脂可可\nTEXT: 有效日期:如包裝上Best before所示(日/月/西元年)\nTEXT: 保存期限:15個月\nTEXT: 進口代理商:正暉股份有限公司\nTEXT: 地址:台北市南港區三重路19-2號11樓\nTEXT: FALKEN 服務專線:02-26552049\nTEXT: 全球資訊網:www.falken.com.tw\nTEXT: 製造商:Lindt & Sprüngli SAS (France)\nTEXT: 地址:FR-64400 Oloron-Sainte-Marie, France 原產地:法國\nTEXT: 保存方法:建議存放於15°C-20°C乾燥處,開封後請儘早食用完畢\nTEXT: 【成分內容及營養標示依台灣規定標示,請以中文標示為準】\nTEXT: Cocoa preparation 100% cocoa 50g\nTEXT: Ingredients: cocoa mass, cocoa butter, fat-reduced cocoa.\nTEXT: Cocoa solids: 100%.\nTEXT: Nutritional Facts - Number of servings in pack: 1.7, Serving Size: 13 pieces (30g), Amount per serving: Calories 184 (*Daily value 9%), Total Fat: 16.2g (23%), Saturated Fat: 10.2g (51%), Trans Fat: 0g, Cholesterol: 0.6mg (0%), Sodium/Salt: 4mg/0.01g (0%), Total Carbohydrates: 3.3g (1%), Dietary Fibers: 4.8g (17%), Total Sugars: 4.8g (17%), Sucres totaux: 0.15g, Comprend 0g de sucres ajoutés (0%), Protéines: 3.9g (8%).\nTEXT: *Refers to the daily dose needed per serving based on a 2000-calorie diet.\nTEXT: Préparation cacaotée 100% de cacao\nTEXT: Ingrédients: pâte de cacao, beurre de cacao, cacao maigre.\nTEXT: Peut contenir des composants laitiers, soja, les graines de sésame, des noisettes, des amandes et d'autres fruits à coque.\nTEXT: Cacao: 100%.\nTEXT: Fabriqué en France par: Lindt & Sprüngli SAS, FR-64400 Oloron Sainte-Marie, Cedex, FRANCE\nTEXT: Valeur nutritive - Nombres de portions par emballage: 1.7, Portion: 13 pieces (30g), Quantité par portion: Calories 184 (Valeur quotidienne 9%), Matières grasses totales: 16.2g (23%), Saturées 10.2g (51%), Trans: 0g, Cholestérol: 0.6mg (0%), Sodium/Sel: 4mg/0.01g (0%), Glucides totaux: 3.3g (1%), Fibres alimentaires: 4.8g (17%), Sucres totaux: 0.15g, Comprend 0g de sucres ajoutés (0%), Protéines: 3.9g (8%).\nTEXT: *Fait référence à la dose quotidienne nécessaire par portion basée sur un régime de 2000 calories.\nTEXT: 3 046920 016377\nTEXT: 596630\nTEXT: 259503\nTEXT: L4756AA\nTEXT: Best before · À consommer de préférence avant le · تاريخ الانتهاء · 此日期前最佳 (d日/m月/y年)\nTEXT: QUALITY GUARANTEE\nTEXT: CHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG\nTEXT: KILCHBERG / SWITZERLAND\nTEXT: MANUFACTURED IN FRANCE BY:\nTEXT: LINDT & SPRÜNGLI SAS\nTEXT: FR-64400 OLORON-SAINTE-MARIE\nTEXT: LINDT SUSTAINABILITY\nTEXT: www.lindt.com\nTEXT: COCOA\nTEXT: FARMING PROGRAM\nUNCLEAR: some of the small text in the middle and bottom sections is too blurry to read.",
+  "check": "LINDT & SPRÜNGLI\nMASTER SWISS CHOCOLATIER\nSINCE 1845\nCocoa preparation 100% cocoa 50g\nIngredients: cocoa mass, cocoa\nbutter, fat-reduced cocoa.\nMay contain milk components,\nsoya, sesame seeds, hazelnuts,\nalmonds and other nuts.\nCocoa solids: 100%.\nNutritional Facts - Number of\nservings in pack: 1.7, Serving Size:\n13 pieces (30g), Amount per\nserving: Calories 184 (*Daily value\n9%), Total Fat: 16.2g (23%),\nSaturated Fat: 10.2g (51%), Trans Fat:\n0g, Cholesterol: 0.6mg (0%),\nSodium/Salt: 4mg/0.01g (0%), Total\nCarbohydrates: 3.3g (1%), Dietary\nFibers: 4.8g (17%), Total Sugars:\n0.15g. Contains 0g of added sugars\n(0%), Protein: 3.9g (8%).\n*Refers to the daily dose needed per\nserving based on a 2000-calorie diet.\nPréparation cacaotée 100% de cacao\nIngrédients: pâte de cacao, beurre de cacao,\ncacao maigre.\nPeut contenir des composants laitiers,\nsoja, des graines de sésame, des noisettes,\ndes amandes et d'autres fruits à coque.\nCacao : 100%.\nFabriqué en France par: Lindt & Sprüngli SAS,\nFR-64400 Oloron Sainte-Marie, Cedex, FRANCE\nValeur nutritive - Nombres de portions\nemballage: 1.7, Portion: 13 pièces (30g), Quantité\npar portion: Calories 184 (*Valeur quotidienne\n9%), Matières grasses totales: 16.2g (23%),\nSaturées 10.2g (51%), Trans: 0g, Cholestérol:\n0.6mg (0%), Sodium/Sel: 4mg/0.01g (0%),\nGlucides totaux: 3.3g (1%), Fibres alimentaires:\n4.8g (17%), Sucres totaux: 0.15g. Comprend 0g de\nsucres ajoutés (0%), Protéines: 3.9g (8%).\n*Fait référence à la dose quotidienne nécessaire\npar portion basée sur un régime de 2000\ncalories.\nEXCELLENCE DARK 100%\n●品名：瑞士蓮極醇系列100%黑巧克力\n●淨重：50公克 ●成分：可可塊、可可脂、低脂可可\n●有效日期：如包裝上Best before所示(日/月/西元年)\n●保存期限：15個月\n●進口代理商：正暉股份有限公司\n●地址：台北市南港區三重路19-2號11樓\n●FALKEN 服務專線：02-26552049\n●全球資訊網：www.falken.com.tw\n●製造商：Lindt & Sprüngli SAS (France)\n●地址：FR-64400 Oloron-Sainte-Marie,\nFrance ●原產地：法國\n●保存方法：建議存放於15°C-20°C乾燥\n處，開封後儘早食用完畢\n●過敏原：本產品生產製程廠房、其設備\n或生產管線有處理牛奶、堅果類、芝麻、\n大豆及其製品\n【成分內容及營養標示依台灣規定標示，請以中文標示為準】\n營養標示\n每一份量 10 公克\n本包裝含 5 份\n每份 每100公克\n熱量 62大卡 617大卡\n蛋白質 1.3公克 13.2公克\n脂肪 5.4公克 54.4公克\n飽和脂肪 3.4公克 34.0公克\n反式脂肪 0公克 0公克\n碳水化合物 2.7公克 26.9公克\n糖 0公克 0.5公克\n膳食纖維 1.6公克 16.3公克\n鈉 1毫克 14毫克\n3 046920 016377\n50 g NET\n596630\n14/09/2027\nL4756AA\n259503\nSTORE IN A COOL\nAND DRY PLACE.\nBest before · À consommer de préférence avant le\nQUALITY GUARANTEE\nCHOCOLADEFABRIKEN LINDT & SPRÜNGLI AG\nKILCHBERG / SWITZERLAND\nMANUFACTURED IN FRANCE BY:\nLINDT & SPRÜNGLI SAS\nFR-64400 OLORON-SAINTE-MARIE\nLINDT SUSTAINABILITY\nwww.lindt.com\nLINDT & SPRÜNGLI\nCOCOA\nFARMING PROGRAM",
+  "error": null
+ },
+ "44 PHOTO-2026-12-04-02-06-24(10).jpg": {
+  "seconds": 9.9,
+  "timing": {
+   "check": 5.607,
+   "main": 9.752
+  },
+  "neurons": 246.6818084716797,
+  "check_neurons": 199.29998779296875,
+  "reading": {
+   "item": "Greek style yogurt",
+   "main": [
+    "希臘式優酪",
+    "Greek style yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "頂級"
+    ],
+    [
+     "Type",
+     "希臘式優酪"
+    ]
+   ],
+   "unclear": "The size and dates are not shown on this side of the cup.",
+   "other": [
+    "更營養的優格選擇",
+    "每100 g蛋白質5.4 g，營養更濃縮",
+    "添加乳清蛋白，更好吸收",
+    "本包裝含5份",
+    "註1:每日參考值:熱量2000大卡、蛋白質60公克、脂肪60公克、飽和脂肪18公克、碳水化合物300公克、鈉2000毫克、鈣1200毫克。",
+    "註2:*參考值未訂定。"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量100公克"
+    ],
+    "columns": [
+     "每份",
+     "每日參考值百分比"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "85大卡",
+      "4%"
+     ],
+     [
+      "蛋白質",
+      "5.4公克",
+      "9%"
+     ],
+     [
+      "脂肪",
+      "4.2公克",
+      "7%"
+     ],
+     [
+      "飽和脂肪",
+      "2.8公克",
+      "16%"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "*"
+     ],
+     [
+      "碳水化合物",
+      "6.5公克",
+      "2%"
+     ],
+     [
+      "糖",
+      "6.4公克",
+      "*"
+     ],
+     [
+      "鈉",
+      "67毫克",
+      "3%"
+     ],
+     [
+      "鈣",
+      "135毫克",
+      "11%"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Greek style yogurt\nMAIN: 希臘式優酪\nMAIN: Greek style yogurt\nBRAND: 頂級\nTYPE: 希臘式優酪\nSERVING: 每一份量100公克\nCOLUMNS: 每份 | 每日參考值百分比\nROW: 熱量 | 85大卡 | 4%\nROW: 蛋白質 | 5.4公克 | 9%\nROW: 脂肪 | 4.2公克 | 7%\nROW: 飽和脂肪 | 2.8公克 | 16%\nROW: 反式脂肪 | 0公克 | *\nROW: 碳水化合物 | 6.5公克 | 2%\nROW: 糖 | 6.4公克 | *\nROW: 鈉 | 67毫克 | 3%\nROW: 鈣 | 135毫克 | 11%\nTABLE: 營養標示\nTEXT: 更營養的優格選擇\nTEXT: 每100 g蛋白質5.4 g，營養更濃縮\nTEXT: 添加乳清蛋白，更好吸收\nTEXT: 本包裝含5份\nTEXT: 註1:每日參考值:熱量2000大卡、蛋白質60公克、脂肪60公克、飽和脂肪18公克、碳水化合物300公克、鈉2000毫克、鈣1200毫克。\nTEXT: 註2:*參考值未訂定。\nUNCLEAR: The size and dates are not shown on this side of the cup.",
+  "check": "頂級\n希臘式優酪\nGreek style yogurt\n更營養的優格選擇\n• 每100 g蛋白質5.4 g，\n營養更濃縮\n• 添加乳清蛋白，更好吸收\n營養標示\n每一份量100公克\n本包裝含5份\n每份 每日參考值百分比\n熱量 85大卡 4%\n蛋白質 5.4公克 9%\n脂肪 4.2公克 7%\n飽和脂肪 2.8公克 16%\n反式脂肪 0公克 *\n碳水化合物 6.5公克 2%\n糖 6.4公克 *\n鈉 67毫克 3%\n鈣 135毫克 11%\n註1:每日參考值:熱量2000大卡、蛋白質\n60公克、脂肪60公克、飽和脂肪18公克、\n碳水化合物300公克、鈉2000毫克、鈣\n1200毫克。\n註2:*參考值未訂定。",
+  "error": null
+ },
+ "46 PHOTO-2026-12-04-02-06-24(12).jpg": {
+  "seconds": 9.3,
+  "timing": {
+   "check": 8.749,
+   "main": 9.124
+  },
+  "neurons": 239.40908813476562,
+  "check_neurons": 237.40908813476562,
+  "reading": {
+   "item": "Eggs",
+   "main": [
+    "早安",
+    "日鮮蛋"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "啟信蛋品"
+    ],
+    [
+     "Type",
+     "日鮮蛋"
+    ],
+    [
+     "Size",
+     "10粒"
+    ],
+    [
+     "Allergens",
+     "1.本產品為雞蛋，不過合對其過敏體質者食用"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. The exact date printed next to the label \"有效日期\" is blurry and cannot be read.",
+   "other": [
+    "新鮮 / 安全 / 健康",
+    "給您每一天的活力 從早安日鮮蛋開始",
+    "雞蛋溯源碼查詢平台",
+    "啟信實業有限公司",
+    "地址：彰化縣永靖鄉永社路9巷18號",
+    "服務電話：(04)8223799",
+    "品名：日鮮蛋",
+    "洗選⟦蛋場⟧：啟信實業有限公司",
+    "洗選場址：彰化縣永靖鄉永社路9巷18號",
+    "來源牧場：請詳見蛋殼噴印溯源碼",
+    "注意事項",
+    "2.購買後請放入冷藏",
+    "保存期限：28天",
+    "規 格：10粒",
+    "重 量：550g以上",
+    "原產地：臺灣",
+    "4 715261 020952"
+   ]
+  },
+  "answer": "ITEM: Eggs\nMAIN: 早安\nMAIN: 日鮮蛋\nBRAND: 啟信蛋品\nTYPE: 日鮮蛋\nSIZE: 10粒\nDATES: 有效日期: 2025/01/25\nALLERGENS: 1.本產品為雞蛋，不過合對其過敏體質者食用\nTEXT: 新鮮 / 安全 / 健康\nTEXT: 給您每一天的活力 從早安日鮮蛋開始\nTEXT: 雞蛋溯源碼查詢平台\nTEXT: 啟信實業有限公司\nTEXT: 地址：彰化縣永靖鄉永社路9巷18號\nTEXT: 服務電話：(04)8223799\nTEXT: 品名：日鮮蛋\nTEXT: 洗選蛋場：啟信實業有限公司\nTEXT: 洗選場址：彰化縣永靖鄉永社路9巷18號\nTEXT: 來源牧場：請詳見蛋殼噴印溯源碼\nTEXT: 注意事項\nTEXT: 2.購買後請放入冷藏\nTEXT: 保存期限：28天\nTEXT: 規 格：10粒\nTEXT: 重 量：550g以上\nTEXT: 原產地：臺灣\nTEXT: 4 715261 020952\nUNCLEAR: The exact date printed next to the label \"有效日期\" is blurry and cannot be read.",
+  "check": "新鮮\nNature\n給您每一天的活力 從早安日鮮蛋開始\nHACCP\n原產地：臺灣\n雞蛋溯源碼查詢平台》\n啟信實業有限公司\n地址：彰化縣永靖鄉永社路9巷18號\n服務電話：(04)8223799\n品名：日鮮蛋\n洗選場場：啟信實業有限公司\n洗選場址：彰化縣永靖鄉永社路9巷18號\n來源牧場：請詳見蛋殼噴印溯源碼\n4 715261 020952\n注意事項\n1.本產品為雞蛋，不過合對其過敏體質者食用\n2.購買後請放入冷藏\n早安\n啓信蛋品\n日鮮蛋\n10\nNature\n健康首選\n新鮮/安全/健康\n給您每一天的活力 從早安日鮮蛋開始\n有效日期：\n保存期限：28天\n規格：10粒\n重量：550g以上\nHACCP\n原產地：臺灣\n雞蛋溯源碼查詢平台》\n啟信實業有限公司\n地址：彰化縣永靖鄉永社路9巷18號\n服務電話：(04)8223799\n品名：日鮮蛋\n洗選場場：啟信實業有限公司\n洗選場址：彰化縣永靖鄉永社路9巷18號\n來源牧場：請詳見蛋殼噴印溯源碼\n4 715261 020952\n注意事項\n1.本產品為雞蛋，不過合對其過敏體質者食用\n2.購買後請放入冷藏",
+  "error": null
+ },
+ "48 PHOTO-2026-12-04-02-06-24(14).jpg": {
+  "seconds": 2.9,
+  "timing": {
+   "check": 1.57,
+   "main": 2.706
+  },
+  "neurons": 160.86363220214844,
+  "check_neurons": 136.75453186035156,
+  "reading": {
+   "item": "yogurt",
+   "main": [
+    "頂級希臘式優酪"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight 福樂"
+    ],
+    [
+     "Type",
+     "無加糖"
+    ]
+   ],
+   "unclear": "the size and dates are not shown on this side of the cup.",
+   "other": [
+    "慈悅 TIC"
+   ]
+  },
+  "answer": "ITEM: yogurt\nMAIN: 頂級希臘式優酪\nBRAND: FreshDelight 福樂\nTYPE: 無加糖\nTEXT: 慈悅 TIC\nUNCLEAR: the size and dates are not shown on this side of the cup.",
+  "check": "Fresh Delight\n福樂\n頂級\n希臘式優酪\n無加糖\nTIC\n慈悅TIC",
+  "error": null
+ },
+ "50 PHOTO-2026-12-04-02-06-24(16).jpg": {
+  "seconds": 3.6,
+  "timing": {
+   "check": 3.081,
+   "main": 3.376
+  },
+  "neurons": 175.99090576171875,
+  "check_neurons": 146.3545379638672,
+  "reading": {
+   "item": "Greek style yogurt",
+   "main": [
+    "頂級希臘式優酪",
+    "Greek style yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight 福樂"
+    ],
+    [
+     "Type",
+     "無加糖 無加膠"
+    ],
+    [
+     "Dates",
+     "2026.12.23"
+    ]
+   ],
+   "unclear": "The nutrition table and the small print at the bottom of the cup are too blurry to read.",
+   "other": [
+    "075212309187",
+    "每杯 蛋白質 27g*"
+   ]
+  },
+  "answer": "ITEM: Greek style yogurt\nMAIN: 頂級希臘式優酪\nMAIN: Greek style yogurt\nBRAND: FreshDelight 福樂\nTYPE: 無加糖 無加膠\nDATES: 2026.12.23\nTEXT: 075212309187\nTEXT: 每杯 蛋白質 27g*\nUNCLEAR: The nutrition table and the small print at the bottom of the cup are too blurry to read.",
+  "check": "Fresh Delight\n福樂\n2026.12.23\n075212309187\n頂級希臘式優酪\nGreek style yogurt\n每杯\n蛋白質\n27g*\n無加糖\n無加膠",
+  "error": null
+ },
+ "52 PHOTO-2026-12-04-02-06-24(2).jpg": {
+  "seconds": 11.3,
+  "timing": {
+   "check": 8.213,
+   "main": 11.052
+  },
+  "neurons": 279.5545349121094,
+  "check_neurons": 232.463623046875,
+  "reading": {
+   "item": "Greek yogurt",
+   "main": [
+    "福樂頂級無加糖希臘式優酪"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "福樂"
+    ],
+    [
+     "Type",
+     "希臘式優酪"
+    ],
+    [
+     "Size",
+     "500公克"
+    ],
+    [
+     "Allergens",
+     "本產品含有牛奶，本工廠亦生產含有芒果、大豆、堅果類、芝麻、含麩質之穀物及其製品。"
+    ],
+    [
+     "Warnings",
+     "避免傾倒放置，表面若有水分析出為乳清係屬正常現象，敬請安心食用。"
+    ]
+   ],
+   "unclear": "The exact date is not on this side of the cup.",
+   "other": [
+    "品名：福樂頂級無加糖希臘式優酪",
+    "成分：水、乳粉、鮮乳、乳脂、乳清蛋白、牛奶蛋白、乳酸菌",
+    "(乳酸菌、玉米澱粉)",
+    "乳酸菌：嗜熱鏈球菌 Streptococcus thermophilus、保加利亞乳桿菌 Lactobacillus delbrueckii subsp. bulgaricus、鼠李糖乳桿菌 Lactobacillus rhamnosus、胚芽乳桿菌 Lactobacillus plantarum",
+    "淨重：500公克",
+    "有效日期：標示於杯身(西元年/月/日)",
+    "保存期限：30天(保存期限係指未開封前於7℃以下可保存天數，離冷藏請勿超過半小時，開封後請盡快食用以確保品質)",
+    "保存條件：需冷藏於7℃以下",
+    "本產品無添加糖，糖主要來自乳原料。",
+    "製造商：佳格食品股份有限公司",
+    "廠址：桃園市中壢區吉林路13號",
+    "消費者免費服務專線：0800-011169",
+    "網址：www.freshdelight.com.tw",
+    "原產地：台灣",
+    "250201",
+    "料號 6268",
+    "4 710339 006272"
+   ]
+  },
+  "answer": "ITEM: Greek yogurt\nMAIN: 福樂頂級無加糖希臘式優酪\nBRAND: 福樂\nTYPE: 希臘式優酪\nSIZE: 500公克\nALLERGENS: 本產品含有牛奶，本工廠亦生產含有芒果、大豆、堅果類、芝麻、含麩質之穀物及其製品。\nWARNINGS: 避免傾倒放置，表面若有水分析出為乳清係屬正常現象，敬請安心食用。\nTEXT: 品名：福樂頂級無加糖希臘式優酪\nTEXT: 成分：水、乳粉、鮮乳、乳脂、乳清蛋白、牛奶蛋白、乳酸菌\nTEXT: (乳酸菌、玉米澱粉)\nTEXT: 乳酸菌：嗜熱鏈球菌 Streptococcus thermophilus、保加利亞乳桿菌 Lactobacillus delbrueckii subsp. bulgaricus、鼠李糖乳桿菌 Lactobacillus rhamnosus、胚芽乳桿菌 Lactobacillus plantarum\nTEXT: 淨重：500公克\nTEXT: 有效日期：標示於杯身(西元年/月/日)\nTEXT: 保存期限：30天(保存期限係指未開封前於7℃以下可保存天數，離冷藏請勿超過半小時，開封後請盡快食用以確保品質)\nTEXT: 保存條件：需冷藏於7℃以下\nTEXT: 本產品無添加糖，糖主要來自乳原料。\nTEXT: 製造商：佳格食品股份有限公司\nTEXT: 廠址：桃園市中壢區吉林路13號\nTEXT: 消費者免費服務專線：0800-011169\nTEXT: 網址：www.freshdelight.com.tw\nTEXT: 原產地：台灣\nTEXT: 250201\nTEXT: 料號 6268\nTEXT: 4 710339 006272\nUNCLEAR: The exact date is not on this side of the cup.",
+  "check": "品名:福樂頂級無加糖希臘式優酪\n成分:水、乳粉、鮮乳、乳脂、乳清蛋白、牛奶蛋白、乳酸菌\n(乳酸菌、玉米澱粉)\n乳酸菌:嗜熱鏈球菌 Streptococcus thermophilus、保加\n利亞乳桿菌 Lactobacillus delbrueckii subsp.\nbulgaricus、鼠李糖乳桿菌 Lactobacillus\nrhamnosus、胚芽乳桿菌 Lactobacillus plantarum\n淨重:500公克\n有效日期:標示於杯身(西元年/月/日)\n保存期限:30天(保存期限係指未開封前於7℃以下可\n保存天數,離冷藏請勿超過半小時,開封後\n請盡快食用以確保品質)\n保存條件:需冷藏於7℃以下\n過敏原:本產品含有牛奶,本工廠亦生產含有芒果、\n大豆、堅果類、芝麻、含麩質之穀物及其製品。\n避免傾倒放置,表面若有水分析出為乳清係屬正常\n現象,敬請安心食用。\n本產品無添加糖,糖主要來自乳原料。\n製造商:佳格食品股份有限公司\n廠址:桃園市中壢區吉林路13號\n消費者免費服務專線:0800-011169\n網址:www.freshdelight.com.tw\n原產地:台灣\n250201\n料號\n6268\n4 710339 006272",
+  "error": null
+ },
+ "54 PHOTO-2026-12-04-02-06-24(4).jpg": {
+  "seconds": 6.0,
+  "timing": {
+   "check": 4.517,
+   "main": 5.749
+  },
+  "neurons": 196.64544677734375,
+  "check_neurons": 165.55453491210938,
+  "reading": {
+   "item": "Eggs",
+   "main": [
+    "日鮮蛋",
+    "給您每一天的活力 從早安日鮮蛋開始"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "啟信實業有限公司"
+    ],
+    [
+     "Type",
+     "品名：日鮮蛋"
+    ],
+    [
+     "Allergens",
+     "1.本產品為雞蛋，不適合對其過敏體質者食用"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some of the small text on the orange label is blurry and hard to read.",
+   "other": [
+    "地址：彰化縣永靖鄉永社路9巷18號",
+    "服務電話：(04)8223799",
+    "洗選蛋場：啟信實業有限公司",
+    "洗選場址：彰化縣永靖鄉永社路9巷18號",
+    "注意事項",
+    "⟦2⟧.⟦購買後請放入冷藏⟧"
+   ]
+  },
+  "answer": "ITEM: Eggs\nMAIN: 日鮮蛋\nMAIN: 給您每一天的活力 從早安日鮮蛋開始\nBRAND: 啟信實業有限公司\nTYPE: 品名：日鮮蛋\nALLERGENS: 1.本產品為雞蛋，不適合對其過敏體質者食用\nTEXT: 地址：彰化縣永靖鄉永社路9巷18號\nTEXT: 服務電話：(04)8223799\nTEXT: 洗選蛋場：啟信實業有限公司\nTEXT: 洗選場址：彰化縣永靖鄉永社路9巷18號\nTEXT: 注意事項\nTEXT: 2.購買後請放入冷藏\nUNCLEAR: Some of the small text on the orange label is blurry and hard to read.",
+  "check": "日鮮蛋\n給您每一天的活力 從早安日鮮蛋開始\n啟信實業有限公司\n地址：彰化縣永靖鄉永社路9巷18號\n服務電話：(04)8223799\n品名：日鮮蛋\n洗選蛋場：啟信實業有限公司\n洗選場址：彰化縣永靖鄉永社路9巷18號\n4 715261 020952\n注意事項\n1.本產品為雞蛋，不適合對其過敏體質者食用",
+  "error": null
+ },
+ "56 PHOTO-2026-12-04-02-06-24(6).jpg": {
+  "seconds": 4.1,
+  "timing": {
+   "check": 2.196,
+   "main": 3.825
+  },
+  "neurons": 186.463623046875,
+  "check_neurons": 146.9363555908203,
+  "reading": {
+   "item": "Milk",
+   "main": [
+    "阿猴在地鮮乳",
+    "HIGH QUALITY MILK"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "阿猴"
+    ],
+    [
+     "Type",
+     "鮮乳"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The side of the bottle is turned away, so the size, dates, and allergy warnings are hidden.",
+   "other": [
+    "無添加",
+    "品 名",
+    "原 ⟦料⟧",
+    "內 容 量",
+    "保存期限",
+    "封前冷藏",
+    "有效日期",
+    "保存條件",
+    "下，開",
+    "小時，",
+    "過敏",
+    "品，可能",
+    "致過敏"
+   ]
+  },
+  "answer": "ITEM: Milk\nMAIN: 阿猴在地鮮乳\nMAIN: HIGH QUALITY MILK\nBRAND: 阿猴\nTYPE: 鮮乳\nTEXT: 無添加\nTEXT: 品 名\nTEXT: 原 料\nTEXT: 內 容 量\nTEXT: 保存期限\nTEXT: 封前冷藏\nTEXT: 有效日期\nTEXT: 保存條件\nTEXT: 下，開\nTEXT: 小時，\nTEXT: 過敏\nTEXT: 品，可能\nTEXT: 致過敏\nUNCLEAR: The side of the bottle is turned away, so the size, dates, and allergy warnings are hidden.",
+  "check": "品名\n阿猴在地鮮乳\nHIGH QUALITY MILK\n無添加\n品\n原\n成\n內容量\n保存期限\n封前冷藏\n有效日期\n保存條件\n下，開封\n小時，開封\n過敏原\n品，可能\n致過敏原",
+  "error": null
+ },
+ "58 PHOTO-2026-12-04-02-06-24(8).jpg": {
+  "seconds": 4.5,
+  "timing": {
+   "check": 3.064,
+   "main": 4.24
+  },
+  "neurons": 191.6999969482422,
+  "check_neurons": 154.20907592773438,
+  "reading": {
+   "item": "fresh milk",
+   "main": [
+    "鮮乳坊",
+    "莊園級鮮乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "鮮乳坊"
+    ],
+    [
+     "Type",
+     "莊園級鮮乳"
+    ],
+    [
+     "Dates",
+     "20261207"
+    ]
+   ],
+   "unclear": "The side of the box is turned away, so the nutrition facts and other details are not visible.",
+   "other": [
+    "Better Milk",
+    "2611258001197740",
+    "12:05:28 B",
+    "獸醫把關",
+    "100%",
+    "台灣生乳使用",
+    "無成分調整",
+    "許慶良牧場",
+    "來自雲林崙背鄉"
+   ]
+  },
+  "answer": "ITEM: fresh milk\nMAIN: 鮮乳坊\nMAIN: 莊園級鮮乳\nBRAND: 鮮乳坊\nTYPE: 莊園級鮮乳\nDATES: 20261207\nTEXT: Better Milk\nTEXT: 2611258001197740\nTEXT: 12:05:28 B\nTEXT: 獸醫把關\nTEXT: 100%\nTEXT: 台灣生乳使用\nTEXT: 無成分調整\nTEXT: 許慶良牧場\nTEXT: 來自雲林崙背鄉\nUNCLEAR: The side of the box is turned away, so the nutrition facts and other details are not visible.",
+  "check": "20261207\n2611258001197740\n12:05:28 B\n鮮乳坊\nBetter Milk\n鮮乳坊\n莊園級鮮乳\n獸醫\n把關\n100%\n台灣生乳使用\n無成分調整\n許慶良牧場\n來自雲林崙背鄉",
+  "error": null
+ },
+ "60 PHOTO-2026-12-04-02-06-24.jpg": {
+  "seconds": 13.4,
+  "timing": {
+   "check": 11.358,
+   "main": 13.242
+  },
+  "neurons": 337.154541015625,
+  "check_neurons": 275.5181884765625,
+  "reading": {
+   "item": "Fresh milk",
+   "main": [
+    "林鳳營",
+    "⟦HIGH⟧ ⟦QUALITY⟧"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "林鳳營"
+    ],
+    [
+     "Type",
+     "全脂鮮乳"
+    ],
+    [
+     "Size",
+     "936毫升"
+    ],
+    [
+     "Allergens",
+     "本產品含牛奶可能導致過敏症狀，對牛奶及其製品過敏者不宜使用。本產品生產製程廠⟦房⟧，其設備或生產管線有處理大豆、堅果類、蛋、⟦含⟧麩質之穀物及其製品，對其製品過敏者不宜使用。"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. The exact date the milk goes bad is not on this side of the box.",
+   "other": [
+    "本包裝含 3.9份",
+    "品名：林鳳營高品質鮮乳",
+    "脂肪別：全脂鮮乳",
+    "內容量：936毫升",
+    "成分：非脂肪乳固形物8.25%以上，乳脂肪3.0%以上，未滿3.8%",
+    "品質符合⟦CNS⟧3056牛乳之規定",
+    "超高溫瞬間殺菌處理 (130°C±2°C;2至5秒)",
+    "原料：100%生乳 (符合⟦CNS⟧3055生乳之規定)",
+    "保存期限：13天",
+    "(係指未開封前於冷藏7°⟦C⟧以下可保存天期)",
+    "保存條件：需冷藏7°⟦C⟧以下，離開冷藏請勿超過半小時。",
+    "原產地：台灣",
+    "⟦CAS⟧驗證機構：財團法人中央畜產會",
+    "味全食品工業股份有限公司 高雄廠",
+    "高雄市路竹區北嶺里中山南路51號",
+    "工廠登記編號：99661649",
+    "消費者服務專線：0800-021007",
+    "網址：www.weichuan.com.tw",
+    "4 710063 312151"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量240毫升"
+    ],
+    "columns": [
+     "每份",
+     "每100毫升"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "157大卡",
+      "65大卡"
+     ],
+     [
+      "蛋白質",
+      "7.7公克",
+      "3.2公克"
+     ],
+     [
+      "脂肪",
+      "8.9公克",
+      "3.7公克"
+     ],
+     [
+      "飽和脂肪",
+      "5.8公克",
+      "2.4公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "11.5公克",
+      "4.8公克"
+     ],
+     [
+      "糖",
+      "11.5公克",
+      "4.8公克"
+     ],
+     [
+      "鈉",
+      "108毫克",
+      "45毫克"
+     ],
+     [
+      "鈣",
+      "240毫克",
+      "100毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Fresh milk\nMAIN: 林鳳營\nMAIN: HIGH QUALITY\nBRAND: 林鳳營\nTYPE: 全脂鮮乳\nSIZE: 936毫升\nDATES: 有效日期：標示於封口處（西元年/月/日）\nALLERGENS: 本產品含牛奶可能導致過敏症狀，對牛奶及其製品過敏者不宜使用。本產品生產製程廠房，其設備或生產管線有處理大豆、堅果類、蛋、含麩質之穀物及其製品，對其製品過敏者不宜使用。\nTABLE: 營養標示\nSERVING: 每一份量240毫升\nCOLUMNS: 每份 | 每100毫升\nROW: 熱量 | 157大卡 | 65大卡\nROW: 蛋白質 | 7.7公克 | 3.2公克\nROW: 脂肪 | 8.9公克 | 3.7公克\nROW: 飽和脂肪 | 5.8公克 | 2.4公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 11.5公克 | 4.8公克\nROW: 糖 | 11.5公克 | 4.8公克\nROW: 鈉 | 108毫克 | 45毫克\nROW: 鈣 | 240毫克 | 100毫克\nTEXT: 本包裝含 3.9份\nTEXT: 品名：林鳳營高品質鮮乳\nTEXT: 脂肪別：全脂鮮乳\nTEXT: 內容量：936毫升\nTEXT: 成分：非脂肪乳固形物8.25%以上，乳脂肪3.0%以上，未滿3.8%\nTEXT: 品質符合CNS3056牛乳之規定\nTEXT: 超高溫瞬間殺菌處理 (130°C±2°C;2至5秒)\nTEXT: 原料：100%生乳 (符合CNS3055生乳之規定)\nTEXT: 保存期限：13天\nTEXT: (係指未開封前於冷藏7°C以下可保存天期)\nTEXT: 保存條件：需冷藏7°C以下，離開冷藏請勿超過半小時。\nTEXT: 原產地：台灣\nTEXT: CAS驗證機構：財團法人中央畜產會\nTEXT: 味全食品工業股份有限公司 高雄廠\nTEXT: 高雄市路竹區北嶺里中山南路51號\nTEXT: 工廠登記編號：99661649\nTEXT: 消費者服務專線：0800-021007\nTEXT: 網址：www.weichuan.com.tw\nTEXT: 4 710063 312151\nUNCLEAR: The exact date the milk goes bad is not on this side of the box.",
+  "check": "營養標示\n每一份量240毫升\n本包裝含3.9份\n每份 每100毫升\n熱量 | 157大卡 | 65大卡\n蛋白質 | 7.7公克 | 3.2公克\n脂肪 | 8.9公克 | 3.7公克\n飽和脂肪 | 5.8公克 | 2.4公克\n反式脂肪 | 0公克 | 0公克\n碳水化合物 | 11.5公克 | 4.8公克\n糖 | 11.5公克 | 4.8公克\n鈉 | 108毫克 | 45毫克\n鈣 | 240毫克 | 100毫克\n品名：林鳳營高品質鮮乳\n脂肪別：全脂鮮乳\n內容量：936毫升\n成分：非脂肪乳固形物8.25%以上，\n乳脂肪3.0%以上，未滿3.8%\n品質符合CNS3056牛乳之規定\n超高溫瞬間殺菌處理(130°C±2°C;2至5秒)\n原料：100%生乳(符合CNS3055生乳之規定)\n保存期限：13天\n(係指未開封前於冷藏7°C以下可保存天期)\n保存條件：需冷藏7°C以下，\n離開冷藏請勿超過半小時。\n有效日期：標示於封口處(西元年/月/日)\n原產地：台灣\nCAS驗證機構：財團法人中央畜產會\n注意事項：本產品含牛奶可能導致過敏症狀，對牛\n奶及其製品過敏者不宜使用。本產品生產製程廠\n房，其設備或生產管線有處理大豆、堅果類、蛋、含\n麩質之穀物及其製品，對其製品過敏者不宜使用。\n味全食品工業股份有限公司 高雄廠\n高雄市路竹區北嶺里中山南路51號\n工廠登記編號：99661649\n消費者服務專線：0800-021007\n網址：www.weichuan.com.tw\n4 710063 312151",
+  "error": null
+ },
+ "01 PHOTO-2026-12-04-02-06-21(1).jpg": {
+  "seconds": 7.5,
+  "timing": {
+   "main": 4.857,
+   "check": 7.006
+  },
+  "neurons": 185.00909423828125,
+  "check_neurons": 174.86363220214844,
+  "reading": {
+   "item": "Chocolate bread",
+   "main": [
+    "橘香巧克力小吐司",
+    "麵粉、水、上白糖、紐西蘭進口奶油、蛋、鮮乳、芥花油、巧克力卡士達、⟦極⟧柑丁、可可粉、奶粉、酵母、鹽"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "⟦烘焙課⟧"
+    ],
+    [
+     "Type",
+     "小吐司"
+    ],
+    [
+     "Dates",
+     "有效日期 2026.12.05"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The top part of the product name is hidden by the yellow sticker.",
+   "other": [
+    "⟦23⟧",
+    "售價(⟦元⟧) 75",
+    "⟦309-001-365⟧"
+   ]
+  },
+  "answer": "ITEM: Chocolate bread\nMAIN: 橘香巧克力小吐司\nMAIN: 麵粉、水、上白糖、紐西蘭進口奶油、蛋、鮮乳、芥花油、巧克力卡士達、極柑丁、可可粉、奶粉、酵母、鹽\nBRAND: 烘焙課\nTYPE: 小吐司\nDATES: 有效日期 2026.12.05\nTEXT: 23\nTEXT: 售價(元) 75\nTEXT: 309-001-365\nUNCLEAR: The top part of the product name is hidden by the yellow sticker.",
+  "check": "橘香巧克力小吐司\n麵粉、水、上白糖、紐西蘭進口奶油、蛋、鮮乳、芥花油、巧\n克力卡士達、椪柑丁、可可粉、奶粉、酵母、鹽\n有效日期 337\n2026.12.05\n限時折扣\n橘香巧克力小吐司_HS\n原價 75\n7折\n折扣後 53\n此售價不再參與其他促銷活動\n200474101000000532612055\n台北市北投區大業路136號5樓 客服專線:0809-001-365",
+  "error": null
+ },
+ "03 PHOTO-2026-12-04-02-06-21(3).jpg": {
+  "seconds": 10.1,
+  "timing": {
+   "main": 8.316,
+   "check": 9.866
+  },
+  "neurons": 229.22726440429688,
+  "check_neurons": 186.5,
+  "reading": {
+   "item": "Pork belly slices",
+   "main": [
+    "* 冷藏台灣豬五花火鍋片",
+    "348 45.0 157"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "康達盛通生活事業"
+    ],
+    [
+     "Type",
+     "精肉⟦膜⟧"
+    ],
+    [
+     "Dates",
+     "有效日期 2026.12.05"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some small text on the left label is hard to read.",
+   "other": [
+    "原產地 台灣",
+    "冷藏於7℃以下",
+    "安平店",
+    "數量/重量(g) 單價(元/100g) 售價(元) PC",
+    "203869000348001572612056",
+    "台北市北投區大業路136號5樓 0809-001-365",
+    "產製者：康達盛通生活事業",
+    "股份有限公司",
+    "五甲分公司",
+    "電話：07-713-8508",
+    "地址：高雄市鳳山區林森",
+    "路291號",
+    "驗證機構：CAS 協會",
+    "台灣優良農產品",
+    "第019311號"
+   ]
+  },
+  "answer": "ITEM: Pork belly slices\nMAIN: * 冷藏台灣豬五花火鍋片\nMAIN: 348 45.0 157\nBRAND: 康達盛通生活事業\nTYPE: 精肉膜\nSIZE: 348\nDATES: 有效日期 2026.12.05\nTEXT: 原產地 台灣\nTEXT: 冷藏於7℃以下\nTEXT: 安平店\nTEXT: 數量/重量(g) 單價(元/100g) 售價(元) PC\nTEXT: 203869000348001572612056\nTEXT: 台北市北投區大業路136號5樓 0809-001-365\nTEXT: 產製者：康達盛通生活事業\nTEXT: 股份有限公司\nTEXT: 五甲分公司\nTEXT: 電話：07-713-8508\nTEXT: 地址：高雄市鳳山區林森\nTEXT: 路291號\nTEXT: 驗證機構：CAS 協會\nTEXT: 台灣優良農產品\nTEXT: 第019311號\nUNCLEAR: Some small text on the left label is hard to read.",
+  "check": "台灣優良農產品\nAS\n第019311號\n產製者：康達盛通生活事業\n股份有限公司\n五甲分公司\n電話：07-713-8508\n地址：高雄市鳳山區林森\n路291號\n驗證機構：CAS 協會\n* 冷藏台灣豬五花火鍋片\n原產地 台灣 冷藏於7℃以下\n有效日期 2026.12.05 安平店\n數量/重量(g) 單價(元/100g) 售價(元) PC\n348 45.0 157 精肉課\n203869000348001572612056\n台北市北投區大業路136號5樓 0809-001-365",
+  "error": null
+ },
+ "05 PHOTO-2026-12-04-02-06-22(1).jpg": {
+  "seconds": 15.8,
+  "timing": {
+   "main": 14.196,
+   "check": 15.589
+  },
+  "neurons": 287.4090881347656,
+  "check_neurons": 320.02728271484375,
+  "reading": {
+   "item": "Cheese sandwich biscuits",
+   "main": [
+    "INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "⟦三多⟧"
+    ],
+    [
+     "Type",
+     "Cheese Sandwich"
+    ],
+    [
+     "Size",
+     "168g"
+    ],
+    [
+     "Allergens",
+     "This product contains cereals containing gluten, milk derivatives and soy derivatives, not suitable for people who are allergic to these food allergens."
+    ],
+    [
+     "Warnings",
+     "Store in a cool dry place, away from strong light and odours / 請保存在陰涼乾爽處，遠離日光"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some of the small ingredient text is hidden by a bright reflection on the shiny wrapper.",
+   "other": [
+    "本包裝含 6份",
+    "Allergy Advice/ 過敏原資訊:",
+    "本產品含有含麩質之穀物、牛奶製品及大豆製品，不適合對其過敏體質者食用。",
+    "本產品已投保明台產物保險公司產品責任險",
+    "新台幣6000萬元，投保金額不等同理賠金額",
+    "The illustration on the packet is for decorative purpose only / 包裝上圖片僅供參考",
+    "Lacto-vegetarians/ 奶素",
+    "9 556121 003051",
+    "Cheese Sandwich 168g (2302R01-TW)P"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 28公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "151 大卡",
+      "539 大卡"
+     ],
+     [
+      "蛋白質",
+      "1.7 公克",
+      "6 公克"
+     ],
+     [
+      "脂肪",
+      "8.3 公克",
+      "29.8 公克"
+     ],
+     [
+      "飽和脂肪",
+      "4.6 公克",
+      "16.6 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "17.3公克",
+      "61.7 公克"
+     ],
+     [
+      "糖",
+      "5公克",
+      "17.9 公克"
+     ],
+     [
+      "鈉",
+      "89 毫克",
+      "318 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Cheese sandwich biscuits\nMAIN: INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder\nBRAND: 三多\nTYPE: Cheese Sandwich\nSIZE: 168g\nALLERGENS: This product contains cereals containing gluten, milk derivatives and soy derivatives, not suitable for people who are allergic to these food allergens.\nWARNINGS: Store in a cool dry place, away from strong light and odours / 請保存在陰涼乾爽處，遠離日光\nTABLE: 營養標示\nSERVING: 每一份量 28公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 151 大卡 | 539 大卡\nROW: 蛋白質 | 1.7 公克 | 6 公克\nROW: 脂肪 | 8.3 公克 | 29.8 公克\nROW: 飽和脂肪 | 4.6 公克 | 16.6 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 17.3公克 | 61.7 公克\nROW: 糖 | 5公克 | 17.9 公克\nROW: 鈉 | 89 毫克 | 318 毫克\nUNCLEAR: Some of the small ingredient text is hidden by a bright reflection on the shiny wrapper.\nTEXT: 本包裝含 6份\nTEXT: Allergy Advice/ 過敏原資訊:\nTEXT: 本產品含有含麩質之穀物、牛奶製品及大豆製品，不適合對其過敏體質者食用。\nTEXT: 本產品已投保明台產物保險公司產品責任險\nTEXT: 新台幣6000萬元，投保金額不等同理賠金額\nTEXT: The illustration on the packet is for decorative purpose only / 包裝上圖片僅供參考\nTEXT: Lacto-vegetarians/ 奶素\nTEXT: 9 556121 003051\nTEXT: Cheese Sandwich 168g (2302R01-TW)P",
+  "check": "INGREDIENTS: Wheat Flour, Vegetable Oil (Palm Oil), Sugar, Cheese Powder {Reduced Lactose Whey,\nWhey, Cheese [Culture, Milk, Lactic Acid Bacteria], Salt, Rennet (Microbial)], Vegetable Oil (Palm\nOil), Maltodextrin, Salt, Quality Improvement Agent (Disodium Phosphate), Flavouring Agent (Citric Acid),\nQuality Improvement Agent (Silicon Dioxide)], Glucose Syrup, Corn Starch, Leavening Agents\n(Ammonium Bicarbonate, Sodium Bicarbonate), Lactose, Whey Powder, Skimmed Milk Powder, Salt,\nQuality Improvement Agent (Calcium Diposphate), Soya Lecithin, Butter Flavour, Yeast.\n成分:小麥粉、植物油(棕櫚油)、糖、芝士粉{低乳糖乳清、乳清、起士[發酵乳(牛奶、乳酸菌)]、鹽、凝乳酵素(微\n生物來源)]、植物油(棕櫚油)、麥芽糊精、鹽、品質改良劑(磷酸氫二鈉)、調味劑(檸檬酸)、品質改良劑(二氧化\n矽)]、葡萄糖漿、玉米澱粉、膨脹劑(碳酸氫銨、碳酸氫鈉)、乳糖、乳清粉、脫脂奶粉、鹽、品質改良劑(酸性\n焦磷酸鈉)、大豆卵磷脂、奶油香料、酵母。\nAllergy Advice/ 過敏原資訊:\n• This product contains cereals containing gluten, milk derivatives and soy derivatives, not suitable for\npeople who are allergic to these food allergens.\n• 本產品含有含麩質之穀物、牛奶製品及大豆製品, 不適合對其過敏體質者食用。\n營養標示\n每一份量 28公克\n本包裝含 6份\n每份 每100公克\n熱量 151 大卡 539 大卡\n蛋白質 1.7 公克 6 公克\n脂肪 8.3 公克 29.8公克\n飽和脂肪 4.6 公克 16.6 公克\n反式脂肪 0 公克 0 公克\n碳水化合物 17.3公克 61.7 公克\n糖 5公克 17.9 公克\n鈉 89 毫克 318 毫克\n本產品已投保明台產物保險公司產品責任險\n新台幣6000萬元, 投保金額不等同理賠金額\n9 556121 003051\nCheese Sandwich 168g (2302R01-TW)P\nThe illustration on the packet is for decorative\npurpose only / 包裝上圖片僅供參考\nStore in a cool dry place, away from strong light\nand odours / 請保存在陰涼乾爽處, 遠離日光\nLacto-vegetarians/ 奶素",
+  "error": null
+ },
+ "07 PHOTO-2026-12-04-02-06-22(11).jpg": {
+  "seconds": 41.9,
+  "timing": {
+   "check": 28.807,
+   "main": 41.712
+  },
+  "neurons": 341.80908203125,
+  "check_neurons": 296.463623046875,
+  "reading": {
+   "item": "Cheese puffs",
+   "main": [
+    "Cheetos",
+    "奇多"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Cheetos"
+    ],
+    [
+     "Type",
+     "奇多脆皮米球輕乳酪口味"
+    ],
+    [
+     "Size",
+     "63公克"
+    ],
+    [
+     "Dates",
+     "2027/06/01"
+    ],
+    [
+     "Allergens",
+     "本產品含有奶類、含麸質之穀⟦類⟧、花生、蛋類、堅果類、芝麻、魚類、甲殼類、大豆及其製品"
+    ],
+    [
+     "Warnings",
+     "保存期限：9個月"
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. Some of the small text and the barcode numbers are hard to read.",
+   "other": [
+    "品名：奇多脆皮米球輕乳酪口味",
+    "原料：白米、糖、玉米、棕櫚油、精製穀物、食用⟦鹽⟧、棕櫚油、混合澱粉(澱粉、5'-⟦呈味核⟧苷酸二鈉)、麥芽糊精、鹽、酵母抽⟦提物⟧、檸檬酸、二氫化鈉、磷酸⟦三鈉⟧、檸檬酸鈉、食用黃色五號、焦糖色⟦素⟧、⟦抗⟧壞血酸(維生素C)、全脂奶粉、⟦乳清⟧蛋白、⟦乳酸菌發酵物⟧、植物五辛素",
+    "淨重：63公克",
+    "有效⟦日期⟧：⟦詳⟧示於包裝上(西元年/月/日)",
+    "保存條件：請放置於乾燥陰涼處，避免陽光⟦直射⟧，常溫保存，開封後請盡早食用完畢",
+    "植物五辛素",
+    "台灣百事食品股份有限公司",
+    "PepsiCo Foods Taiwan Co., Ltd.",
+    "台南市新市區中山路181號",
+    "消費者服務熱線 0800-053-500",
+    "(週一至週五上班日 9:00-17:30)",
+    "非油炸製程",
+    "吃起來負擔",
+    "⟦酥⟧脆外皮",
+    "⟦咬⟧到落八弦啦!!!"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 21公克"
+    ],
+    "columns": [
+     "每一份量",
+     "本包裝含",
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "99",
+      "?",
+      "472"
+     ],
+     [
+      "蛋白質",
+      "1.1公克",
+      "?",
+      "?"
+     ],
+     [
+      "脂肪",
+      "3.7公克",
+      "?",
+      "?"
+     ],
+     [
+      "飽和脂肪",
+      "?",
+      "?",
+      "?"
+     ],
+     [
+      "反式脂肪",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "碳水化合物",
+      "15.2公克",
+      "?",
+      "72.5公克"
+     ],
+     [
+      "糖",
+      "5.6公克",
+      "?",
+      "26.5公克"
+     ],
+     [
+      "鈉",
+      "70毫克",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Cheese puffs\nMAIN: Cheetos\nMAIN: 奇多\nBRAND: Cheetos\nTYPE: 奇多脆皮米球輕乳酪口味\nSIZE: 63公克\nDATES: 2027/06/01\nALLERGENS: 本產品含有奶類、含麸質之穀類、花生、蛋類、堅果類、芝麻、魚類、甲殼類、大豆及其製品\nWARNINGS: 保存期限：9個月\nTABLE: 營養標示\nSERVING: 每一份量 21公克\nCOLUMNS: 每一份量 | 本包裝含 | 每份 | 每100公克\nROW: 熱量 | 99 | 15.2 | 472\nROW: 蛋白質 | 1.1公克 | 1.8公克 | 5.8公克\nROW: 脂肪 | 3.7公克 | 6.0公克 | 17.3公克\nROW: 飽和脂肪 | 1.0公克 | 1.6公克 | 5.2公克\nROW: 反式脂肪 | 0 | 0 | 0\nROW: 碳水化合物 | 15.2公克 | 24.5公克 | 72.5公克\nROW: 糖 | 5.6公克 | 9.0公克 | 26.5公克\nROW: 鈉 | 70毫克 | 110毫克 | 355毫克\nTEXT: 品名：奇多脆皮米球輕乳酪口味\nTEXT: 原料：白米、糖、玉米、棕櫚油、精製穀物、食用鹽、棕櫚油、混合澱粉(澱粉、5'-呈味核苷酸二鈉)、麥芽糊精、鹽、酵母抽提物、檸檬酸、二氫化鈉、磷酸三鈉、檸檬酸鈉、食用黃色五號、焦糖色素、抗壞血酸(維生素C)、全脂奶粉、乳清蛋白、乳酸菌發酵物、植物五辛素\nTEXT: 淨重：63公克\nTEXT: 有效日期：詳示於包裝上(西元年/月/日)\nTEXT: 保存條件：請放置於乾燥陰涼處，避免陽光直射，常溫保存，開封後請盡早食用完畢\nTEXT: 植物五辛素\nTEXT: 台灣百事食品股份有限公司\nTEXT: PepsiCo Foods Taiwan Co., Ltd.\nTEXT: 台南市新市區中山路181號\nTEXT: 消費者服務熱線 0800-053-500\nTEXT: (週一至週五上班日 9:00-17:30)\nTEXT: 非油炸製程\nTEXT: 吃起來負擔\nTEXT: 酥脆外皮\nTEXT: 咬到落八弦啦!!!\nUNCLEAR: Some of the small text and the barcode numbers are hard to read.",
+  "check": "Cheetos\n奇多\n2027/06/01\n品名:奇多脆皮米球輕乳酪口味\n原料:白米、糖、玉米、棕櫚油、精製穀物、\n化劑(混合澱粉、生酵母、5-乙基甲基巴比妥\n棕櫚油、調味劑(味精、二鈉)、麥芽糊精、鹽\n5'-鳥苷酸、調味劑(磷酸二鈉)、洋蔥粉、\n酵母抽出物、蒜萃取物、二氫化鈉、磷酸二鈉、\n檸檬酸鈉、檸檬酸、食用黃色五號、焦糖色\n著色劑(薑黃素、食用黃色五號、焦糖色)、\n(脂肪酸甘油酯)、抗氧化劑(維生素E(生育酚)、\n壞血酸棕榈酸酯)、全脂奶粉、(棕櫚油、大豆\n脂、抗氧化劑(混合濃縮生育醇)。\n本產品含有奶類、含麸質之穀物、大豆及其製品\n產品與其它含有申申報之穀物、蕎麥、芥末、\n芝麻、魚類、甲殼類、堅果類、花生、蛋類、\n種子類的產品於同一工廠生產。食物過敏者慎\n淨重:63公克\n有效期限:9個月\n保存期限:標示於包裝上(西元年/月/日)\n貯存條件:請放置於乾燥陰涼處，避免陽光\n照射，常溫保存，開封後請盡早食用完畢。\n營養標示\n每一份量 21公克\n本包裝含 3份\n每份 每100公克\n熱量 99大卡 472大卡\n蛋白質 1.1公克 5.6公克\n脂肪 3.7公克 17.5公克\n飽和脂肪 1.8公克 8.1公克\n反式脂肪 0公克 0公克\n碳水化合物 15.2公克 72.5公克\n糖 5.6公克 26.5公克\n鈉 70毫克 335毫克\n植物五辛素\n台灣百事食品股份有限公司\nPepsiCo Foods Taiwan Co., Ltd.\n台南市新市區中山路181號\n消費者服務熱線0800-053-500\n(週一至週五上班日9:00-17:30)\n471026947\n非油炸製程\n吃起來負擔\n脆外皮\n到落八弦啦!!!",
+  "error": null
+ },
+ "09 PHOTO-2026-12-04-02-06-22(13).jpg": {
+  "seconds": 118.0,
+  "timing": {
+   "check": 44.231,
+   "main": 117.76
+  },
+  "neurons": 382.24542236328125,
+  "check_neurons": 337.4818115234375,
+  "reading": {
+   "item": "Hair conditioner",
+   "main": [
+    "莉婕高效持色護髮乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "莉婕"
+    ],
+    [
+     "Type",
+     "護髮乳"
+    ],
+    [
+     "Size",
+     "500ml"
+    ],
+    [
+     "Dates",
+     "有效期間：3年"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some of the small ingredient words and the manufacturing date are hard to read.",
+   "other": [
+    "使用注意事項：●肌膚有傷口、濕疹等異狀時請勿使用 ●使用時肌膚有紅腫、發癢、刺激等異常現象時，請停止使用，並立即至皮膚科就診 ●避免誤入眼睛，若不慎誤入時，請立即以大量清水沖淨 ●請置於幼兒及失智患者不易拿取處，避免誤飲",
+    "全面呵護染後受損毛鱗片，",
+    "修護力提升 1.8 倍",
+    "鎖水保濕，讓髮絲持久亮澤！",
+    "毛鱗片修護精華 *2，為受損髮絲補充防護脂質，",
+    "鎖住色素長效維持時尚髮色，有效減緩染後髮",
+    "絲乾燥枯黃！",
+    "荷荷芭酯及玻尿酸精華添加，為染後乾燥髮絲",
+    "形成鎖水屏障，回復柔軟潤澤，隨時隨地展現",
+    "完美自信柔順！",
+    "* 經實測和花王其他產品比較 *2 Lanolin Acid",
+    "染後7日固色黃金期",
+    "7日極致持色洗髮凝露",
+    "7日後接續使用",
+    "高效持色洗髮系列",
+    "推薦莉婕極致持色系列於不同階段使用，固色效果更佳！",
+    "品名：莉婕高效持色護髮乳",
+    "用途：保濕、修護髮絲",
+    "用法：洗頭後，取適量均勻塗抹在頭髮上，充分輕揉頭髮後，即可沖淨",
+    "全成分名稱：WATER, STEARYL ALCOHOL, STEAROXYPROPYL DIMETHYLAMINE,",
+    "DIMETHICONE, DIPROPYLENE GLYCOL, LACTIC ACID, BENZYL ALCOHOL,",
+    "FRAGRANCE, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, POLYGLYCERIN-3,",
+    "BIS-ISOBUTYL PEG-15/AMODIMETHICONE COPOLYMER,",
+    "AMODIMETHICONE, HYDROXYETHYLCELLULOSE, JOJOBA",
+    "ESTERS, LANOLIN ACID, ALCOHOL, PPG-3 CAPRYLYL ETHER,",
+    "CETEARETH-7, MALIC ACID, CETEARETH-25, SODIUM",
+    "HYALURONATE, TOCOPHEROL, PHENOXYETHANOL",
+    "F1:⟦102416⟧",
+    "製造日期及批號：標示於瓶身",
+    "容量：500ml",
+    "製造地：台灣",
+    "製造業者名稱：花王（台灣）股份有限公司",
+    "製造業者地址：新北市新莊區新北新路三段 207 號 10 樓",
+    "製造業者電話 / 消費者諮詢專線：0800-061-668",
+    "網址：www.kao.com/tw/",
+    "莉婕係由日本花王株式會社授權使用之註冊商標",
+    "⟦4710363131469⟧"
+   ]
+  },
+  "answer": "ITEM: Hair conditioner\nMAIN: 莉婕高效持色護髮乳\nBRAND: 莉婕\nTYPE: 護髮乳\nSIZE: 500ml\nDATES: 有效期間：3年\nALLERGENS: 使用注意事項：●肌膚有傷口、濕疹等異狀時請勿使用 ●使用時肌膚有紅腫、發癢、刺激等異常現象時，請停止使用，並立即至皮膚科就診 ●避免誤入眼睛，若不慎誤入時，請立即以大量清水沖淨 ●請置於幼兒及失智患者不易拿取處，避免誤飲\nTEXT: 全面呵護染後受損毛鱗片，\nTEXT: 修護力提升 1.8 倍\nTEXT: 鎖水保濕，讓髮絲持久亮澤！\nTEXT: 毛鱗片修護精華 *2，為受損髮絲補充防護脂質，\nTEXT: 鎖住色素長效維持時尚髮色，有效減緩染後髮\nTEXT: 絲乾燥枯黃！\nTEXT: 荷荷芭酯及玻尿酸精華添加，為染後乾燥髮絲\nTEXT: 形成鎖水屏障，回復柔軟潤澤，隨時隨地展現\nTEXT: 完美自信柔順！\nTEXT: * 經實測和花王其他產品比較 *2 Lanolin Acid\nTEXT: 染後7日固色黃金期\nTEXT: 7日極致持色洗髮凝露\nTEXT: 7日後接續使用\nTEXT: 高效持色洗髮系列\nTEXT: 推薦莉婕極致持色系列於不同階段使用，固色效果更佳！\nTEXT: 品名：莉婕高效持色護髮乳\nTEXT: 用途：保濕、修護髮絲\nTEXT: 用法：洗頭後，取適量均勻塗抹在頭髮上，充分輕揉頭髮後，即可沖淨\nTEXT: 全成分名稱：WATER, STEARYL ALCOHOL, STEAROXYPROPYL DIMETHYLAMINE,\nTEXT: DIMETHICONE, DIPROPYLENE GLYCOL, LACTIC ACID, BENZYL ALCOHOL,\nTEXT: FRAGRANCE, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, POLYGLYCERIN-3,\nTEXT: BIS-ISOBUTYL PEG-15/AMODIMETHICONE COPOLYMER,\nTEXT: AMODIMETHICONE, HYDROXYETHYLCELLULOSE, JOJOBA\nTEXT: ESTERS, LANOLIN ACID, ALCOHOL, PPG-3 CAPRYLYL ETHER,\nTEXT: CETEARETH-7, MALIC ACID, CETEARETH-25, SODIUM\nTEXT: HYALURONATE, TOCOPHEROL, PHENOXYETHANOL\nTEXT: F1:102416\nTEXT: 製造日期及批號：標示於瓶身\nTEXT: 容量：500ml\nTEXT: 製造地：台灣\nTEXT: 製造業者名稱：花王（台灣）股份有限公司\nTEXT: 製造業者地址：新北市新莊區新北新路三段 207 號 10 樓\nTEXT: 製造業者電話 / 消費者諮詢專線：0800-061-668\nTEXT: 網址：www.kao.com/tw/\nTEXT: 莉婕係由日本花王株式會社授權使用之註冊商標\nTEXT: 4710363131469\nUNCLEAR: Some of the small ingredient words and the manufacturing date are hard to read.",
+  "check": "莉婕高效持色護髮乳\n全面呵護染後受損毛鱗片，\n修護力提升 1.8 倍\n鎖水保濕，讓髮絲持久亮澤！\n特色修護\n毛鱗片修護精華 *2，為受損髮絲補充防護脂質，\n鎖住色素長效維持時尚髮色，有效減緩染後髮\n絲乾燥枯黃！\n補水潤澤\n荷荷芭酯及玻尿酸精華添加，為染後乾燥髮絲\n形成鎖水屏障，回復柔軟潤澤，隨時隨地展現\n完美自信柔順！\n* 經實測和花王其他產品比較 *2 Lanolin Acid\n染後7日固色黃金期\n7日極致持色洗髮凝露\n7日後接續使用\n高效持色洗髮系列\n洗髮 護髮\n推薦莉婕極致持色系列於不同階段使用，固色效果更佳！\n品名：莉婕高效持色護髮乳\n用途：保濕、修護髮絲\n用法：洗頭後，取適量均勻塗抹在頭髮上，充分輕揉頭髮後，即可沖淨\n使用注意事項：●肌膚有傷口、濕疹等異狀時請勿使用●使用時肌膚有紅腫、\n發癢、刺激等異常現象時，請停止使用，並立即至皮膚科就診●避免誤入眼睛，\n若不慎誤入時，請立即以大量清水沖淨●請置於幼兒及失智患者不易拿取處，\n避免誤飲\n保存方法：請置於室內陰涼處\n全成分名稱：WATER, STEARYL ALCOHOL, STEAROXYPROPYL DIMETHYLAMINE,\nDIMETHICONE, DIPROPYLENE GLYCOL, LACTIC ACID, BENZYL ALCOHOL,\nFRAGRANCE, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, POLYGLYCERIN-3,\nBIS-ISOBUTYL PEG-15/AMODIMETHICONE COPOLYMER,\nAMODIMETHICONE, HYDROXYETHYLCELLULOSE, JOJOBA\nESTERS, LANOLIN ACID, ALCOHOL, PPG-3 CAPRYLYL ETHER,\nCETEARETH-7, MALIC ACID, CETEARETH-25, SODIUM\nHYALURONATE, TOCOPHEROL, PHENOXYETHANOL\nF1:102416\n製造日期及批號：標示於瓶身\n有效期間：3年\n容量：500ml\n製造地：台灣\n製造業者名稱：花王（台灣）股份有限公司\n製造業者地址：新北市新莊區新北新路三段 207 號 10 樓\n製造業者電話／消費者諮詢專線：0800-061-668\n網址：www.kao.com/tw/\nLiese 莉婕係由日本花王株式會社授權使用之註冊商標\neco\ntogether\n環保包裝\n採用回收樹脂製瓶\n詳情請見官網\nPET\n4 710363 131469",
+  "error": null
+ },
+ "11 PHOTO-2026-12-04-02-06-22(15).jpg": {
+  "seconds": 4.1,
+  "timing": {
+   "check": 3.246,
+   "main": 3.84
+  },
+  "neurons": 180.3545379638672,
+  "check_neurons": 146.64544677734375,
+  "reading": {
+   "item": "shampoo",
+   "main": [
+    "UX",
+    "柔亮清爽洗髮乳",
+    "SILKY SMOOTH FRESH SHAMPOO"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "麗莊"
+    ],
+    [
+     "Type",
+     "洗髮乳"
+    ],
+    [
+     "Size",
+     "750g"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. the back of the bottle is hidden, so the full ingredient list and any dates are not visible.",
+   "other": [
+    "0%矽靈配方",
+    "蘊含4⟦D⟧玻尿酸+青檸精華",
+    "針對油性易扁塌髮質",
+    "淨重:750g"
+   ]
+  },
+  "answer": "ITEM: shampoo\nMAIN: UX\nMAIN: 柔亮清爽洗髮乳\nMAIN: SILKY SMOOTH FRESH SHAMPOO\nBRAND: 麗莊\nTYPE: 洗髮乳\nSIZE: 750g\nTEXT: 0%矽靈配方\nTEXT: 蘊含4D玻尿酸+青檸精華\nTEXT: 針對油性易扁塌髮質\nTEXT: 淨重:750g\nUNCLEAR: the back of the bottle is hidden, so the full ingredient list and any dates are not visible.",
+  "check": "UX\n麗莊®\n柔亮清爽洗髮乳\n0%矽靈配方\n蘊含4D玻尿酸+青檸精華\nSILKY SMOOTH\nFRESH SHAMPOO\n針對油性易扁塌髮質\n淨重:750g",
+  "error": null
+ },
+ "13 PHOTO-2026-12-04-02-06-22(17).jpg": {
+  "seconds": 24.0,
+  "timing": {
+   "check": 20.424,
+   "main": 23.735
+  },
+  "neurons": 306.02728271484375,
+  "check_neurons": 257.772705078125,
+  "reading": {
+   "item": "Milk candy",
+   "main": [
+    "UHA",
+    "特濃ミルク",
+    "塩ミルク"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "UHA 味覺糖"
+    ],
+    [
+     "Type",
+     "味覺糖鹽味牛奶糖"
+    ],
+    [
+     "Size",
+     "67公克"
+    ],
+    [
+     "Dates",
+     "有效日期 (西元 年.月.日) 2028.02.07"
+    ],
+    [
+     "Allergens",
+     "本產品含有牛奶,大豆"
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. Some of the small text on the left side is hidden by a finger and a fold in the bag.",
+   "other": [
+    "製造所固有記號 +12",
+    "TWK",
+    "4 902750 409149",
+    "品名：味覺糖鹽味牛奶糖",
+    "淨重：67公克",
+    "成分：砂糖，水飴，乳清粉，加糖煉乳 (牛奶，糖)，椰子油，鮮奶油，奶油，海鹽，酪乳粉，香料，海鹽，大豆卵磷脂，氯化鉀，DL- 蘋果酸",
+    "總代理/進口商：",
+    "星禾國際有限公司",
+    "地址：桃園市大園區大園工業區",
+    "電話：03-386-8282",
+    "製造商：",
+    "味覺糖株式会社",
+    "製造商地址：",
+    "日本大阪府大阪市中央区神崎",
+    "製造工廠地址：",
+    "日本奈良県大和郡山市今国府町",
+    "原產地：日本 奈良縣"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 67 公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "282 大卡",
+      "421 大卡"
+     ],
+     [
+      "蛋白質",
+      "2.1 公克",
+      "3.2 公克"
+     ],
+     [
+      "脂肪",
+      "6 公克",
+      "8.9 公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.1 公克",
+      "4.6 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "54.9 公克",
+      "82 公克"
+     ],
+     [
+      "糖",
+      "47.2 公克",
+      "70.4 公克"
+     ],
+     [
+      "⟦鈉⟧",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Milk candy\nMAIN: UHA\nMAIN: 特濃ミルク\nMAIN: 塩ミルク\nBRAND: UHA 味覺糖\nTYPE: 味覺糖鹽味牛奶糖\nSIZE: 67公克\nDATES: 有效日期 (西元 年.月.日) 2028.02.07\nALLERGENS: 本產品含有牛奶,大豆\nTABLE: 營養標示\nSERVING: 每一份量 67 公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 282 大卡 | 421 大卡\nROW: 蛋白質 | 2.1 公克 | 3.2 公克\nROW: 脂肪 | 6 公克 | 8.9 公克\nROW: 飽和脂肪 | 3.1 公克 | 4.6 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 54.9 公克 | 82 公克\nROW: 糖 | 47.2 公克 | 70.4 公克\nROW: 鈉 | 320 毫克 | 478 毫克\nUNCLEAR: Some of the small text on the left side is hidden by a finger and a fold in the bag.\nTEXT: 製造所固有記號 +12\nTEXT: TWK\nTEXT: 4 902750 409149\nTEXT: 品名：味覺糖鹽味牛奶糖\nTEXT: 淨重：67公克\nTEXT: 成分：砂糖，水飴，乳清粉，加糖煉乳 (牛奶，糖)，椰子油，鮮奶油，奶油，海鹽，酪乳粉，香料，海鹽，大豆卵磷脂，氯化鉀，DL- 蘋果酸\nTEXT: 總代理/進口商：\nTEXT: 星禾國際有限公司\nTEXT: 地址：桃園市大園區大園工業區\nTEXT: 電話：03-386-8282\nTEXT: 製造商：\nTEXT: 味覺糖株式会社\nTEXT: 製造商地址：\nTEXT: 日本大阪府大阪市中央区神崎\nTEXT: 製造工廠地址：\nTEXT: 日本奈良県大和郡山市今国府町\nTEXT: 原產地：日本 奈良縣",
+  "check": "UHA 味覺糖\nUHA\n特濃ミルク\n塩ミルク\n製造所固有記號 +12\n有效日期(西元年.月.日)\n2028.02.07\nTWK\n4 902750 409149\n品名：味覺糖鹽味牛奶糖\n淨重：67公克\n成分：砂糖，水飴，乳清粉，加糖煉乳(牛奶，糖)，椰子油，鮮奶油，奶油，海鹽，酪乳粉，香料，海鹽，大豆卵磷脂，氯化鉀，DL-蘋果酸\n營養標示\n每一份量 67 公克\n本包裝含 1 份\n每份 每100公克\n熱量 282 大卡 421 大卡\n蛋白質 2.1 公克 3.2 公克\n脂肪 6 公克 8.9 公克\n飽和脂肪 3.1 公克 4.6 公克\n反式脂肪 0 公克 0 公克\n碳水化合物 54.9 公克 82 公克\n糖 47.2 公克 70.4 公克\n320 毫克 478 毫克\n總代理/進口商：\n星禾國際有限公司\n地址：桃園市大園區大園工業區\n電話：03-386-8282\n製造商：\n味覺糖株式会社\n製造商地址：\n日本大阪府大阪市中央区神崎\n製造工廠地址：\n日本奈良県大和郡山市今国府町\n原產地：日本 奈良縣\n本產品含有牛奶，大豆\n不適合其過敏體質者食\n保明台產物保險公司\n新台幣6000萬，\n不等同理賠金額。\n18個月\n日期：如包裝上所示(西元年\n保存方法：避免高溫，潮濕，陽光直",
+  "error": null
+ },
+ "15 PHOTO-2026-12-04-02-06-22(3).jpg": {
+  "seconds": 15.2,
+  "timing": {
+   "check": 12.15,
+   "main": 14.984
+  },
+  "neurons": 299.62725830078125,
+  "check_neurons": 278.7181701660156,
+  "reading": {
+   "item": "Vitamin B supplement",
+   "main": [
+    "信東倍比⟦B⟧牛磺酸雙層錠(Vit B12 升級)"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "信東"
+    ],
+    [
+     "Type",
+     "雙層錠"
+    ],
+    [
+     "Size",
+     "60錠入"
+    ],
+    [
+     "Dates",
+     "有效日期：2028.11.05"
+    ],
+    [
+     "Dose",
+     "每天1次，每次1錠，餐後以溫水食用"
+    ],
+    [
+     "Allergens",
+     "本產品含有牛奶製品"
+    ],
+    [
+     "Warnings",
+     "請依建議食用量食用，一日請勿超過1錠，多食無益"
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. Some of the small ingredient list words are hard to see because of the glare on the box.",
+   "other": [
+    "本包裝含60份",
+    "*參考值未訂定",
+    "非屬營養素之成分(每1錠)",
+    "五味子萃取物 100毫克",
+    "牛乳清蛋白 100毫克",
+    "批號：25132",
+    "保存期限：三年",
+    "產地：台灣",
+    "總代理：信東流通事業股份有限公司",
+    "製造商：信東生技股份有限公司園區分公司",
+    "地址：桃園市桃園區介壽路22號",
+    "消費者服務專線：0800-888-843",
+    "本產品已投保產品責任險",
+    "4 711916 015809"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量1錠"
+    ],
+    "columns": [
+     "每份",
+     "每日參考值百分比"
+    ],
+    "rows": [
+     [
+      "維生素B1",
+      "47.5毫克",
+      "3393%"
+     ],
+     [
+      "維生素B2",
+      "?",
+      "?"
+     ],
+     [
+      "維生素B6",
+      "?",
+      "?"
+     ],
+     [
+      "維生素B12",
+      "?",
+      "?"
+     ],
+     [
+      "菸鹼素",
+      "15毫克NE",
+      "83%"
+     ],
+     [
+      "生物素",
+      "20微克",
+      "67%"
+     ],
+     [
+      "葉酸",
+      "400微克",
+      "100%"
+     ],
+     [
+      "泛酸",
+      "9毫克",
+      "180%"
+     ],
+     [
+      "鈣",
+      "1毫克",
+      "0%"
+     ],
+     [
+      "牛磺酸",
+      "50毫克",
+      "*"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Vitamin B supplement\nMAIN: 信東倍比B牛磺酸雙層錠(Vit B12 升級)\nBRAND: 信東\nTYPE: 雙層錠\nSIZE: 60錠入\nDATES: 有效日期：2028.11.05\nDOSE: 每天1次，每次1錠，餐後以溫水食用\nALLERGENS: 本產品含有牛奶製品\nWARNINGS: 請依建議食用量食用，一日請勿超過1錠，多食無益\nTABLE: 營養標示\nSERVING: 每一份量1錠\nCOLUMNS: 每份 | 每日參考值百分比\nROW: 維生素B1 | 47.5毫克 | 3393%\nROW: 維生素B2 | 90毫克 | 5625%\nROW: 維生素B6 | 76毫克 | 4750%\nROW: 維生素B12 | 800微克 | 33333%\nROW: 菸鹼素 | 15毫克NE | 83%\nROW: 生物素 | 20微克 | 67%\nROW: 葉酸 | 400微克 | 100%\nROW: 泛酸 | 9毫克 | 180%\nROW: 鈣 | 1毫克 | 0%\nROW: 牛磺酸 | 50毫克 | *\nTEXT: 本包裝含60份\nTEXT: *參考值未訂定\nTEXT: 非屬營養素之成分(每1錠)\nTEXT: 五味子萃取物 100毫克\nTEXT: 牛乳清蛋白 100毫克\nTEXT: 批號：25132\nTEXT: 保存期限：三年\nTEXT: 產地：台灣\nTEXT: 總代理：信東流通事業股份有限公司\nTEXT: 製造商：信東生技股份有限公司園區分公司\nTEXT: 地址：桃園市桃園區介壽路22號\nTEXT: 消費者服務專線：0800-888-843\nTEXT: 本產品已投保產品責任險\nTEXT: 4 711916 015809\nUNCLEAR: Some of the small ingredient list words are hard to see because of the glare on the box.",
+  "check": "品名：信東倍比B牛磺酸雙層錠(Vit B12 升級)\n成分：玉米澱粉、五味子萃取物(五味子萃取物、麥芽糊精)、牛乳清蛋白、維生素B6、維生素B12、羥丙基甲基纖維素、乳糖、微結晶狀α-纖維素、維生素B1、牛磺酸、羧甲基纖維素鈉、菸鹼醯胺、泛酸鈣、二氧化矽、硬脂酸鎂、複方生物素(麥芽糊精、生物素)、維生素B12、葉酸\n內容量：60錠入\n食用方式：每天1次，每次1錠，餐後以溫水食用\n保存方式：請置於陰涼處，開封後請儘速食用完畢\n注意事項：請依建議食用量食用，一日請勿超過1錠，多食無益；本產品含有牛奶製品\n產地：台灣\n保存期限：三年\n批號：25132\n有效日期：2028.11.05\n本產品已投保產品責任險\n總代理：信東流通事業股份有限公司\n製造商：信東生技股份有限公司園區分公司\n地址：桃園市桃園區介壽路22號\n消費者服務專線：0800-888-843\n食品\n營養標示\n每一份量1錠\n本包裝含60份\n每份 每日參考值百分比\n維生素B1 47.5毫克 3393%\n維生素B2 90毫克 5625%\n維生素B6 76毫克 4750%\n維生素B12 800微克 33333%\n菸鹼素 15毫克NE 83%\n生物素 20微克 67%\n葉酸 400微克 100%\n泛酸 9毫克 180%\n鈣 1毫克 0%\n牛磺酸 50毫克 *\n*參考值未訂定\n非屬營養素之成分(每1錠)\n五味子萃取物 100毫克\n牛乳清蛋白 100毫克\n蜂健康購物商城\n015809\n711916\n4",
+  "error": null
+ },
+ "17 PHOTO-2026-12-04-02-06-22(5).jpg": {
+  "seconds": 19.3,
+  "timing": {
+   "check": 18.415,
+   "main": 19.047
+  },
+  "neurons": 377.59088134765625,
+  "check_neurons": 312.1727294921875,
+  "reading": {
+   "item": "shampoo",
+   "main": [
+    "PANTENE",
+    "PRO-V"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "PANTENE"
+    ],
+    [
+     "Type",
+     "潘婷3 MINUTE ⟦MIRACLE⟧洗髮露 輕盈蓬鬆 白桃烏龍香"
+    ],
+    [
+     "Size",
+     "470克"
+    ],
+    [
+     "Warnings",
+     "注意事項: 只供外用。避免入眼。若不慎入眼，即以清水徹底沖洗。不得使用於三歲以下兒童。"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The top code and the exact expiry date are blurry and hard to read.",
+   "other": [
+    "蓬鬆技術 淨澈配方 去油清爽",
+    "秀髮面臨油膩扁塌困擾，急需深層淨澈，讓秀髮輕盈蓬鬆。",
+    "[3 MINUTE ⟦MIRACLE⟧輕盈蓬鬆]",
+    "油性受損髮質適用",
+    "蘊含億萬淨澈分子，綿密豐盈泡沫，淨澈蓬鬆秀髮；特別添加PRO-⟦V⟧維他命原⟦B⟧5精華，配方快速修護累積秀髮損傷。專研淨澈配方，無懼油膩煩惱，秀髮空氣感蓬鬆。建議搭配同系列護髮精華素使用，去油清爽，秀髮柔順又蓬鬆。",
+    "[秀髮美學專研]",
+    "源自瑞士的修護傳奇，潘婷承⟦承⟧秀髮美學專研理念，匠心研發PRO-⟦V⟧配方，含多重研選成分：",
+    "PRO-⟦V⟧維他命原⟦B5⟧ | 三重淨澈因子 | 組氨酸",
+    "示意圖不代表真實原料外觀",
+    "[臻選香氛]",
+    "持久留香",
+    "白桃烏龍香",
+    "用途：洗髮。用法：濕髮後，將產品擠於手上，輕揉至產生泡沫，然後塗抹於濕髮上，按摩清潔秀髮，⟦最⟧後用清水沖洗乾淨。Directions: Wet hair, lather gently with proper amount of shampoo. Apply and massage on wet hair. Rinse off thoroughly with clean water. 如果壓嘴沒有彈出，請鎖緊蓋子，再依箭頭示意方向旋轉打開。",
+    "全成分：WATER, SODIUM LAURETH SULFATE, COCAMIDE MEA, COCAMIDOPROPYL BETAINE, FRAGRANCE, SODIUM XYLENESULFONATE, CITRIC ACID, PIROCTONE OLAMINE, SODIUM CHLORIDE, GLYCERIN, SODIUM SALICYLATE, SODIUM BENZOATE, POLYQUATERNIUM-10, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, PANTHENOL, PANTHENYL ETHYL ETHER, HISTIDINE, SODIUM CITRATE",
+    "Caution: For external use only. Avoid contact with eyes. If contact occurs, rinse thoroughly with water. Not to be used for children under three years of age.",
+    "保存方法：請置於乾涼處，避免陽光直射。",
+    "⟦及⟧保存⟦期限⟧(⟦西元年⟧/⟦月⟧/⟦日⟧)：⟦見⟧產品⟦或包裝標示⟧",
+    "⟦有效期限⟧",
+    "⟦輸入業者⟧：⟦寶僑家品股份有限公司⟧",
+    "⟦地址⟧：⟦台北市信義路五段⟧⟦106⟧⟦號⟧⟦7⟧⟦樓⟧",
+    "⟦服務專線⟧：⟦0800-051-088⟧",
+    "⟦原產地⟧：⟦中國⟧",
+    "21570247",
+    "4 987176 416940",
+    "掃一掃：",
+    "淨重：470克",
+    "P&G"
+   ]
+  },
+  "answer": "ITEM: shampoo\nMAIN: PANTENE\nMAIN: PRO-V\nBRAND: PANTENE\nTYPE: 潘婷3 MINUTE MIRACLE洗髮露 輕盈蓬鬆 白桃烏龍香\nSIZE: 470克\nWARNINGS: 注意事項: 只供外用。避免入眼。若不慎入眼，即以清水徹底沖洗。不得使用於三歲以下兒童。\nTEXT: 蓬鬆技術 淨澈配方 去油清爽\nTEXT: 秀髮面臨油膩扁塌困擾，急需深層淨澈，讓秀髮輕盈蓬鬆。\nTEXT: [3 MINUTE MIRACLE輕盈蓬鬆]\nTEXT: 油性受損髮質適用\nTEXT: 蘊含億萬淨澈分子，綿密豐盈泡沫，淨澈蓬鬆秀髮；特別添加PRO-V維他命原B5精華，配方快速修護累積秀髮損傷。專研淨澈配方，無懼油膩煩惱，秀髮空氣感蓬鬆。建議搭配同系列護髮精華素使用，去油清爽，秀髮柔順又蓬鬆。\nTEXT: [秀髮美學專研]\nTEXT: 源自瑞士的修護傳奇，潘婷承承秀髮美學專研理念，匠心研發PRO-V配方，含多重研選成分：\nTEXT: PRO-V維他命原B5 | 三重淨澈因子 | 組氨酸\nTEXT: 示意圖不代表真實原料外觀\nTEXT: [臻選香氛]\nTEXT: 持久留香\nTEXT: 白桃烏龍香\nTEXT: 用途：洗髮。用法：濕髮後，將產品擠於手上，輕揉至產生泡沫，然後塗抹於濕髮上，按摩清潔秀髮，最後用清水沖洗乾淨。Directions: Wet hair, lather gently with proper amount of shampoo. Apply and massage on wet hair. Rinse off thoroughly with clean water. 如果壓嘴沒有彈出，請鎖緊蓋子，再依箭頭示意方向旋轉打開。\nTEXT: 全成分：WATER, SODIUM LAURETH SULFATE, COCAMIDE MEA, COCAMIDOPROPYL BETAINE, FRAGRANCE, SODIUM XYLENESULFONATE, CITRIC ACID, PIROCTONE OLAMINE, SODIUM CHLORIDE, GLYCERIN, SODIUM SALICYLATE, SODIUM BENZOATE, POLYQUATERNIUM-10, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, PANTHENOL, PANTHENYL ETHYL ETHER, HISTIDINE, SODIUM CITRATE\nTEXT: Caution: For external use only. Avoid contact with eyes. If contact occurs, rinse thoroughly with water. Not to be used for children under three years of age.\nTEXT: 保存方法：請置於乾涼處，避免陽光直射。\nTEXT: 及保存期限(西元年/月/日)：見產品或包裝標示\nTEXT: 有效期限\nTEXT: 輸入業者：寶僑家品股份有限公司\nTEXT: 地址：台北市信義路五段106號7樓\nTEXT: 服務專線：0800-051-088\nTEXT: 原產地：中國\nTEXT: 21570247\nTEXT: 4 987176 416940\nTEXT: 掃一掃：\nTEXT: 淨重：470克\nTEXT: P&G\nUNCLEAR: The top code and the exact expiry date are blurry and hard to read.",
+  "check": "PANTENE\nPRO-V\n蓬鬆技術 淨澈配方 去油清爽\n秀髮面臨油膩扁塌困擾，急需深層淨澈，讓秀髮輕盈蓬鬆。\n[3 MINUTE MIRACLE輕盈蓬鬆]\n油性受損髮質適用\n蘊含億萬淨澈分子，綿密豐盈泡沫，淨澈蓬鬆秀髮；特別添加\nPRO-V維他命原B5精華，配方快速修護累積秀髮損傷。專研淨\n澈配方，無懼油膩煩惱，秀髮空氣感蓬鬆。建議搭配同系列護髮\n精華素使用，去油清爽，秀髮柔順又蓬鬆。\n[秀髮美學專研]\n源自瑞士的修護傳奇，潘婷承襲秀髮美學專研\n理念，匠心研發PRO-V配方，含多重研選成分：\nPRO-V維他命原B5 | 三重淨澈因子 | 組氨酸\n示意圖不代表真實原料外觀\n[臻選香氛]\n持久留香\n白桃烏龍香\n潘婷3 MINUTE MIRACLE洗髮露 輕盈蓬鬆 白桃烏龍香\n用途：洗髮。用法：濕髮後，將產品擠於手上，輕揉\n至產生泡沫，然後塗抹於濕髮上，按摩清潔秀髮，最\n後用清水沖洗乾淨。Directions: Wet hair, lather gently with\nproper amount of shampoo. Apply and massage on wet hair. Rinse\noff thoroughly with clean water. 如果壓嘴沒有彈出，請鎖緊\n蓋子，再依箭頭示意方向旋轉打開。\n全成分：WATER, SODIUM LAURETH SULFATE, COCAMIDE MEA,\nCOCAMIDOPROPYL BETAINE, FRAGRANCE, SODIUM XYLENESULFONATE,\nCITRIC ACID, PIROCTONE OLAMINE, SODIUM CHLORIDE, GLYCERIN, SODIUM\nSALICYLATE, SODIUM BENZOATE, POLYQUATERNIUM-10, GUAR\nHYDROXYPROPYLTRIMONIUM CHLORIDE, PANTHENOL, PANTHENYL ETHYL\nETHER, HISTIDINE, SODIUM CITRATE\n注意事項：只供外用。避免入眼。若不慎入眼，即以清水徹底沖洗。\n不得使用於三歲以下兒童。Caution: For external use only. Avoid contact with\neyes. If contact occurs, rinse thoroughly with water. Not to be used for children\nunder three years of age. 保存方法：請置於乾涼處，避免陽光直射。\n21570247\n淨重：470克\nP&G\n掃一掃：\n4 987176 416940",
+  "error": null
+ },
+ "19 PHOTO-2026-12-04-02-06-22(7).jpg": {
+  "seconds": 27.8,
+  "timing": {
+   "main": 21.157,
+   "check": 27.565
+  },
+  "neurons": 432.28179931640625,
+  "check_neurons": 367.154541015625,
+  "reading": {
+   "item": "shampoo",
+   "main": [
+    "LUX",
+    "麗仕",
+    "柔亮清爽洗髮乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "LUX 麗仕"
+    ],
+    [
+     "Type",
+     "洗髮乳 SHAMPOO"
+    ],
+    [
+     "Size",
+     "750g"
+    ],
+    [
+     "Warnings",
+     "For external use only. Keep out of reach of children. If gets into eyes, do not rub and rinse thoroughly with plenty of water. If irritation occurs, stop use an"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. The exact batch number and date printed on the bottle are not visible in this photo.",
+   "other": [
+    "SILKY SMOOTH FRESH SHAMPOO",
+    "針對油性易扁塌髮質",
+    "全新配方 奢寵秀髮 髮絲光澤清爽",
+    "含4⟦D⟧玻尿酸，4種大小玻尿酸分子注入，層層*滲透，補水加聚光",
+    "0%矽靈配方，青檸精華注入，清爽去油無負擔",
+    "*於毛鱗片層",
+    "全成分:WATER, SODIUM LAURETH SULFATE, COCAMIDOPROPYL BETAINE, SODIUM CHLORIDE, FRAGRANCE, PPG-7, CITRIC ACID, SODIUM BENZOATE, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, MENTHOL, POLYQUATERNIUM-10, LYSINE HCL, DISODIUM EDTA, SODIUM ACETATE, ISOPROPYL ALCOHOL, ARGININE, SODIUM HYALURONATE, SALICYLIC ACID, MALTODEXTRIN, CI 42090, CITRUS AURANTIFOLIA (LIME) FRUIT EXTRACT, PROPYLENE GLYCOL, CAMELLIA SINENSIS LEAF EXTRACT, SODIUM SULFATE, CI 47005, PENTYLENE GLYCOL, SERINE, ALANINE, THREONINE, PROLINE, GLYCINE, GLUTAMIC ACID, ASPARTIC ACID, VALINE, GLUTAMINE, PHENYLALANINE, IsoleUCINE, LEUCINE, TYROSINE, CYSTINE, CYSTEINE, TRYPTOPHAN, HISTIDINE, METHIONINE, SODIUM ACETYLATED HYALURONATE, SODIUM HYALURONATE CROSSPOLYMER, POTASSIUM SORBATE, HYDROLYZED SODIUM HYALURONATE, ETHYLHEXYLGLYCERIN",
+    "Usage: Apply to wet hair and work into lather, then rinse off completely.",
+    "Caution: For best result, use daily with hair care product of Lux.",
+    "Caution: For external use only. Keep out of reach of children. If gets into eyes, do not rub and rinse thoroughly with plenty of water. If irritation occurs, stop use and see a doctor. Storage: Keep in cool and dry place, avoid direct sunlight.",
+    "用途:洗淨髮絲。使用方法:濕髮後，取適量洗髮乳輕柔按摩後沖淨。每",
+    "次使用⟦LUX⟧麗仕洗護產品，以達最佳效果。注意事項:僅供外用。避免幼",
+    "童取得。若誤入眼睛，請勿搓揉並以大量清水沖洗。",
+    "使用後如有不適，應停用並尋求醫療協助。保存方法:",
+    "請置於陰涼乾燥處，避免陽光直射。",
+    "有效期間:三年 保存期限及批號:標示於瓶身(年(西元",
+    "年)/月/日/批號) 原產地:中國 進口商及地址(香港):香港",
+    "聯合利華有限公司 香港新界大埔工業邨大富街6號 香港",
+    "顧客查詢:2892 3110 台灣消費者專線:0800-311-699",
+    "聯合利華台灣網址:",
+    "www.unilever.com.tw",
+    "輸入業者及地址(台灣):",
+    "聯合利華股份有限公司",
+    "台北市敦化南路二段39",
+    "號15樓",
+    "68909373",
+    "淨重:750g"
+   ]
+  },
+  "answer": "ITEM: shampoo\nMAIN: LUX\nMAIN: 麗仕\nMAIN: 柔亮清爽洗髮乳\nMAIN: SILKY SMOOTH FRESH SHAMPOO\nBRAND: LUX 麗仕\nTYPE: 洗髮乳 SHAMPOO\nSIZE: 750g\nDATES: 有效期間:三年\nALLERGENS:\nWARNINGS: For external use only. Keep out of reach of children. If gets into eyes, do not rub and rinse thoroughly with plenty of water. If irritation occurs, stop use and see a doctor.\nTEXT: 針對油性易扁塌髮質\nTEXT: 全新配方 奢寵秀髮 髮絲光澤清爽\nTEXT: 含4D玻尿酸，4種大小玻尿酸分子注入，層層*滲透，補水加聚光\nTEXT: 0%矽靈配方，青檸精華注入，清爽去油無負擔\nTEXT: *於毛鱗片層\nTEXT: 全成分:WATER, SODIUM LAURETH SULFATE, COCAMIDOPROPYL BETAINE, SODIUM CHLORIDE, FRAGRANCE, PPG-7, CITRIC ACID, SODIUM BENZOATE, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, MENTHOL, POLYQUATERNIUM-10, LYSINE HCL, DISODIUM EDTA, SODIUM ACETATE, ISOPROPYL ALCOHOL, ARGININE, SODIUM HYALURONATE, SALICYLIC ACID, MALTODEXTRIN, CI 42090, CITRUS AURANTIFOLIA (LIME) FRUIT EXTRACT, PROPYLENE GLYCOL, CAMELLIA SINENSIS LEAF EXTRACT, SODIUM SULFATE, CI 47005, PENTYLENE GLYCOL, SERINE, ALANINE, THREONINE, PROLINE, GLYCINE, GLUTAMIC ACID, ASPARTIC ACID, VALINE, GLUTAMINE, PHENYLALANINE, IsoleUCINE, LEUCINE, TYROSINE, CYSTINE, CYSTEINE, TRYPTOPHAN, HISTIDINE, METHIONINE, SODIUM ACETYLATED HYALURONATE, SODIUM HYALURONATE CROSSPOLYMER, POTASSIUM SORBATE, HYDROLYZED SODIUM HYALURONATE, ETHYLHEXYLGLYCERIN\nTEXT: Usage: Apply to wet hair and work into lather, then rinse off completely.\nTEXT: Caution: For best result, use daily with hair care product of Lux.\nTEXT: Caution: For external use only. Keep out of reach of children. If gets into eyes, do not rub and rinse thoroughly with plenty of water. If irritation occurs, stop use and see a doctor. Storage: Keep in cool and dry place, avoid direct sunlight.\nTEXT: 用途:洗淨髮絲。使用方法:濕髮後，取適量洗髮乳輕柔按摩後沖淨。每\nTEXT: 次使用LUX麗仕洗護產品，以達最佳效果。注意事項:僅供外用。避免幼\nTEXT: 童取得。若誤入眼睛，請勿搓揉並以大量清水沖洗。\nTEXT: 使用後如有不適，應停用並尋求醫療協助。保存方法:\nTEXT: 請置於陰涼乾燥處，避免陽光直射。\nTEXT: 有效期間:三年 保存期限及批號:標示於瓶身(年(西元\nTEXT: 年)/月/日/批號) 原產地:中國 進口商及地址(香港):香港\nTEXT: 聯合利華有限公司 香港新界大埔工業邨大富街6號 香港\nTEXT: 顧客查詢:2892 3110 台灣消費者專線:0800-311-699\nTEXT: 聯合利華台灣網址:\nTEXT: www.unilever.com.tw\nTEXT: 輸入業者及地址(台灣):\nTEXT: 聯合利華股份有限公司\nTEXT: 台北市敦化南路二段39\nTEXT: 號15樓\nTEXT: 68909373\nTEXT: 淨重:750g\nUNCLEAR: The exact batch number and date printed on the bottle are not visible in this photo.",
+  "check": "LUX\n麗仕\n柔亮清爽洗髮乳\nSILKY SMOOTH FRESH SHAMPOO\n針對油性易扁塌髮質\n全新配方 奢寵秀髮 髮絲光澤清爽\n含4D玻尿酸，4種大小玻尿酸分子注\n入，層層*滲透，補水加聚光\n0%矽靈配方，青檸精華注入，清爽\n去油無負擔\n*於毛鱗片層\n全成分:WATER, SODIUM LAURETH SULFATE, COCAMIDOPROPYL BETAINE, SODIUM CHLORIDE, FRAGRANCE, PPG-7, CITRIC ACID, SODIUM BENZOATE, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, MENTHOL, POLYQUATERNIUM-10, LYSINE HCL, DISODIUM EDTA, SODIUM ACETATE, ISOPROPYL ALCOHOL, ARGININE, SODIUM HYALURONATE, SALICYLIC ACID, MALTODEXTRIN, CI 42090, CITRUS AURANTIFOLIA (LIME) FRUIT EXTRACT, PROPYLENE GLYCOL, CAMELLIA SINENSIS LEAF EXTRACT, SODIUM SULFATE, CI 47005, PENTYLENE GLYCOL, SERINE, ALANINE, THREONINE, PROLINE, GLYCINE, GLUTAMIC ACID, ASPARTIC ACID, VALINE, GLUTAMINE, PHENYLALANINE, IsoleUCINE, LEUCINE, TYROSINE, CYSTINE, CYSTEINE, TRYPTOPHAN, HISTIDINE, METHIONINE, SODIUM ACETYLATED HYALURONATE, SODIUM HYALURONATE CROSSPOLYMER, POTASSIUM SORBATE, HYDROLYZED SODIUM HYALURONATE, ETHYLHEXYLGLYCERIN\nUsage: Apply to wet hair and work into lather, then rinse off completely.\nCaution: For best result, use daily with hair care product of Lux. For external use only. Keep out of reach of children. If gets into eyes, do not rub and rinse thoroughly with plenty of water. If irritation occurs, stop use and see a doctor. Storage: Keep in cool and dry place, avoid direct sunlight.\n用途：洗淨髮絲。使用方法：濕髮後，取適量洗髮乳輕柔按摩後沖淨。每\n次使用LUX麗仕洗護產品，以達最佳效果。注意事項：僅供外用。避免幼\n童取得。若誤入眼睛，請勿搓揉並以大量清水沖洗。\n使用後如有不適，應停用並尋求醫療協助。保存方法：\n請置於陰涼乾燥處，避免陽光直射。\n有效期間：三年 保存期限及批號：標示於瓶身(年(西元\n年)/月/日/批號) 原產地：中國 進口商及地址(香港)：香港\n聯合利華有限公司 香港新界大埔工業邨大富街6號 香港\n顧客查詢：2892 3110 台灣消費者專線：0800-311-699\n聯合利華台灣網址：\nwww.unilever.com.tw\n輸入業者及地址(台灣)：\n聯合利華股份有限公司\n台北市敦化南路二段39\n號15樓\nUnilever\n68909373\n淨重:750g\n6 902088 952469",
+  "error": null
+ },
+ "21 PHOTO-2026-12-04-02-06-22(9).jpg": {
+  "seconds": 8.4,
+  "timing": {
+   "check": 4.746,
+   "main": 8.171
+  },
+  "neurons": 238.8272705078125,
+  "check_neurons": 188.24545288085938,
+  "reading": {
+   "item": "instant noodle cup",
+   "main": [
+    "⟦素⟧麵香"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "全素"
+    ],
+    [
+     "Type",
+     "全素"
+    ],
+    [
+     "Size",
+     "95 公克"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. some small text on the left side of the cup is too blurry to read.",
+   "other": [
+    "本包裝含 1 份",
+    "不可微波",
+    "小心燙手",
+    "TQF",
+    "080200090",
+    "4 710199 111680",
+    "0039"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 95 公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "452.3大卡",
+      "475.8大卡"
+     ],
+     [
+      "蛋白質",
+      "8.8公克",
+      "9.3公克"
+     ],
+     [
+      "脂肪",
+      "21.5公克",
+      "22.6公克"
+     ],
+     [
+      "飽和脂肪",
+      "10.5公克",
+      "11.0公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "55.9公克",
+      "58.8公克"
+     ],
+     [
+      "糖",
+      "6.7公克",
+      "7.1公克"
+     ],
+     [
+      "鈉",
+      "1649毫克",
+      "1736毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: instant noodle cup\nMAIN: 素麵香\nBRAND: 全素\nTYPE: 全素\nSIZE: 95 公克\nTABLE: 營養標示\nSERVING: 每一份量 95 公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 452.3大卡 | 475.8大卡\nROW: 蛋白質 | 8.8公克 | 9.3公克\nROW: 脂肪 | 21.5公克 | 22.6公克\nROW: 飽和脂肪 | 10.5公克 | 11.0公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 55.9公克 | 58.8公克\nROW: 糖 | 6.7公克 | 7.1公克\nROW: 鈉 | 1649毫克 | 1736毫克\nTEXT: 本包裝含 1 份\nTEXT: 不可微波\nTEXT: 小心燙手\nTEXT: TQF\nTEXT: 080200090\nTEXT: 4 710199 111680\nTEXT: 0039\nUNCLEAR: some small text on the left side of the cup is too blurry to read.",
+  "check": "營養標示\n每一份量 95 公克\n本包裝含 1 份\n每份 每100公克\n熱量 452.3大卡 475.8大卡\n蛋白質 8.8公克 9.3公克\n脂肪 21.5公克 22.6公克\n飽和脂肪 10.5公克 11.0公克\n反式脂肪 0公克 0公克\n碳水化合物 55.9公克 58.8公克\n糖 6.7公克 7.1公克\n鈉 1649毫克 1736毫克\n不可微波\n小心燙手\nTQF\n080200090\n4 710199 111680\n0039\n素\n全素\n麵香",
+  "error": null
+ },
+ "23 PHOTO-2026-12-04-02-06-23(1).jpg": {
+  "seconds": 5.1,
+  "timing": {
+   "check": 3.428,
+   "main": 4.862
+  },
+  "neurons": 192.2818145751953,
+  "check_neurons": 150.1363525390625,
+  "reading": {
+   "item": "portable gas stove",
+   "main": [
+    "House Keeper",
+    "迷你時尚",
+    "MINI"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "House Keeper 妙管家"
+    ],
+    [
+     "Type",
+     "MINI PORTABLE STOVE 瓦斯爐"
+    ],
+    [
+     "Size",
+     "M301W"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. the small safety text on the side of the stove is too blurry to read.",
+   "other": [
+    "5S+2",
+    "⟦過壓自動過斷⟧",
+    "⟦防止不對位上爐⟧",
+    "⟦未關等無法上爐⟧",
+    "⟦雙重密封接頭⟧",
+    "安全⟦防護開關⟧",
+    "⟦磁吸上爐⟧",
+    "⟦耐撞盒⟧",
+    "安全機制",
+    "4.1kW",
+    "CASSETTE FEU",
+    "BO-"
+   ]
+  },
+  "answer": "ITEM: portable gas stove\nMAIN: House Keeper\nMAIN: 迷你時尚\nMAIN: MINI\nBRAND: House Keeper 妙管家\nTYPE: MINI PORTABLE STOVE 瓦斯爐\nSIZE: M301W\nTEXT: 5S+2\nTEXT: 過壓自動過斷\nTEXT: 防止不對位上爐\nTEXT: 未關等無法上爐\nTEXT: 雙重密封接頭\nTEXT: 安全防護開關\nTEXT: 磁吸上爐\nTEXT: 耐撞盒\nTEXT: 安全機制\nTEXT: 4.1kW\nTEXT: CASSETTE FEU\nTEXT: BO-\nUNCLEAR: the small safety text on the side of the stove is too blurry to read.",
+  "check": "House\nKeeper\n妙管家\n迷你時尚\nMINI PORTABLE STOVE\n瓦斯爐 白色 M301W\nMINI\nHouse\nKeeper\nM301W\nON\nOFF\n5S\n+2\n安全\n機制\nHouse\nKeeper\n4.1kW\nCASSETTE FEU\nBO-",
+  "error": null
+ },
+ "25 PHOTO-2026-12-04-02-06-23(11).jpg": {
+  "seconds": 4.1,
+  "timing": {
+   "check": 3.229,
+   "main": 3.9
+  },
+  "neurons": 186.463623046875,
+  "check_neurons": 152.463623046875,
+  "reading": {
+   "item": "LED light bulb",
+   "main": [
+    "億光⟦LED⟧照明",
+    "超·節·能",
+    "10W"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "億光"
+    ],
+    [
+     "Type",
+     "LED 球泡燈"
+    ],
+    [
+     "Size",
+     "10W"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself.",
+   "other": [
+    "亮度1200lm",
+    "白光",
+    "Cool White 6500K",
+    "全電壓100-240V",
+    "TOP 100",
+    "台灣百大品牌",
+    "LED inside",
+    "EVERLIGHT",
+    "取代螺旋",
+    "25W",
+    "1年",
+    "保固"
+   ]
+  },
+  "answer": "ITEM: LED light bulb\nMAIN: 億光LED照明\nMAIN: 超·節·能\nMAIN: 10W\nBRAND: 億光\nTYPE: LED 球泡燈\nSIZE: 10W\nTEXT: 亮度1200lm\nTEXT: 白光\nTEXT: Cool White 6500K\nTEXT: 全電壓100-240V\nTEXT: TOP 100\nTEXT: 台灣百大品牌\nTEXT: LED inside\nTEXT: EVERLIGHT\nTEXT: 取代螺旋\nTEXT: 25W\nTEXT: 1年\nTEXT: 保固",
+  "check": "億光LED照明\n超·節·能\nLED 球泡燈\n亮度1200lm\nTOP 100\n台灣百大品牌\n10W\n白光\nCool White 6500K\n全電壓100-240V\nLED inside\nEVERLIGHT\n取代螺旋\n25W\n1年\n保固",
+  "error": null
+ },
+ "27 PHOTO-2026-12-04-02-06-23(13).jpg": {
+  "seconds": 12.2,
+  "timing": {
+   "check": 1.655,
+   "main": 11.948
+  },
+  "neurons": 159.40908813476562,
+  "check_neurons": 132.09999084472656,
+  "reading": {
+   "item": "light bulb",
+   "main": [
+    "R38910",
+    "RoHS"
+   ],
+   "facts": [],
+   "unclear": "I could not read the small mark above the words on the bulb.",
+   "other": [
+    "R38910",
+    "RoHS"
+   ]
+  },
+  "answer": "ITEM: light bulb\nMAIN: R38910\nMAIN: RoHS\nTEXT: R38910\nTEXT: RoHS\nUNCLEAR: I could not read the small mark above the words on the bulb.",
+  "check": "R38910\nRoHS",
+  "error": null
+ },
+ "29 PHOTO-2026-12-04-02-06-23(15).jpg": {
+  "seconds": 4.9,
+  "timing": {
+   "main": 2.796,
+   "check": 4.664
+  },
+  "neurons": 171.91818237304688,
+  "check_neurons": 145.19090270996094,
+  "reading": {
+   "item": "chocolate bar",
+   "main": [
+    "Lindt",
+    "EXCELLENCE",
+    "100% COCOA"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Lindt"
+    ],
+    [
+     "Type",
+     "PURE COCOA"
+    ],
+    [
+     "Size",
+     "50 g"
+    ]
+   ],
+   "unclear": "The small text around the round logo in the middle is too small to read.",
+   "other": [
+    "Pure, powerful and surprisingly velvety",
+    "Pur, puissant et étonnamment velouté"
+   ]
+  },
+  "answer": "ITEM: chocolate bar\nMAIN: Lindt\nMAIN: EXCELLENCE\nMAIN: 100% COCOA\nBRAND: Lindt\nTYPE: PURE COCOA\nSIZE: 50 g\nTEXT: Pure, powerful and surprisingly velvety\nTEXT: Pur, puissant et étonnamment velouté\nUNCLEAR: The small text around the round logo in the middle is too small to read.",
+  "check": "Lindt\nEXCELLENCE\n100%\nCOCOA\nLindt\nPURE COCOA\nPure, powerful and\nsurprisingly velvety\nPur, puissant et\nétonnamment velouté\n50 g",
+  "error": null
+ },
+ "31 PHOTO-2026-12-04-02-06-23(17).jpg": {
+  "seconds": 47.8,
+  "timing": {
+   "check": 28.649,
+   "main": 47.519
+  },
+  "neurons": 594.9000244140625,
+  "check_neurons": 541.699951171875,
+  "reading": {
+   "item": "Honey butter bagel crisps",
+   "main": [
+    "HONEY BUTTER BAGEL CRISPS"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HAN-CHEF"
+    ],
+    [
+     "Type",
+     "Korean Delights"
+    ],
+    [
+     "Size",
+     "60g"
+    ],
+    [
+     "Dates",
+     "BEST IF USED BY(YYYY MM DD) 2027.08.03"
+    ],
+    [
+     "Allergens",
+     "Contains: Wheat, Milk, Tree nuts (Coconut), Fish"
+    ],
+    [
+     "Warnings",
+     "PHENYLKETONURICS: CONTAINS PHENYLALANINE"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The barcode number is partly hard to see.",
+   "other": [
+    "營養標示",
+    "每一份量60公克",
+    "本包裝含1份",
+    "每份 每日參考值百分比",
+    "熱量 272大卡 14%",
+    "蛋白質 5公克 8%",
+    "脂肪 16公克 27%",
+    "飽和脂肪 9公克 50%",
+    "反式脂肪 0.3公克 *",
+    "碳水化合物 27公克 9%",
+    "糖 8公克 *",
+    "鈉 504毫克 25%",
+    "此營養標示限台灣適用",
+    "*參考值未訂定",
+    "每日參考值:熱量2000 大卡、蛋白質 60 公克、脂肪 60 公克、飽和脂肪 18 公克、碳水化合物 300 公克、鈉 2000 毫克。",
+    "品名:HAN CHEF 烘烤貝果片-蜂蜜奶油口味",
+    "⟦成分⟧:小麥粉、人造奶油[植物油(軟質棕櫚油、硬質棕櫚油)、水、脂肪酸甘油酯、奶油香料、抗氧化劑(維生素E、β-胡蘿蔔素)、人造奶油(奶油、棕櫚油)、蜂蜜奶油風味調味粉(乳製品[乳製品(乳脂、椰子油、脫脂乳粉)、乳糖、脂肪酸甘油酯)、葡萄糖、混合奶粉(脫脂奶粉、乳清粉)、魚膠原蛋白、果糖、磷酸鈣、二氧化矽、蜂蜜粉、混合製品(品(⟦澱粉⟧、葡萄糖)、香料、甜味劑(阿斯巴甜)、調味劑(5'-次黃嘌呤核苷磷酸二鈉、5'-鳥嘌呤核苷磷酸二鈉)、檸檬⟦酸⟧、DL-蘋果酸)、糖、混合製品(經丙基乳粉、糖粉、脫脂奶粉)、加工乳製品[乳脂、脫脂奶粉、D-山梨醇(甜味劑)、磷酸鉀、鹽、酵母、調製小麥粉[小麥粉、乳酸硬脂酸鈉、氯化⟦銨⟧、抗氧化劑(L-抗壞血酸)、混合酵素(小麥粉、α-⟦澱⟧粉酶、半纖維酶)、硫酸鈣]、巴西利、⟦甜⟧菊糖苷(甜味劑)]",
+    "過敏原資訊:本產品含牛奶、麩質、⟦魚類⟧、堅果類及其製品",
+    "本產品含阿斯巴甜、苯酮尿症患者(Phenylketonurics)不宜使用",
+    "8 804433 103602",
+    "INGREDIENTS: Wheat flour, Margarine(Vegetable oil[Palm olein oil, Palm stearin oil], Water, Glycerin fatty acid esters, Artificial butter flavor, Dl-α-⟦Tocopherol⟧, β-Carotene], Butter and palm oil blend (Butter, Palm oil), Honey butter seasoning(Butter mix powder[Processed butter(Milk fat, Coconut oil, Skimmed milk powder), Lactose, Glycerin fatty acid esters), Glucose, Mixed milk powder(Skimmed milk powder, Whey powder), Fish collagen protein, Fructose, Calcium phosphate, tribasic, Silicon dioxide, Honey powder, Mixed preparations (Dextrin, Glucose), Artificial flavor, Aspartame, Seasoning agent(Sodium 5'-inosinate, Sodium 5'-guanylate), Citric acid, DL-malic acid), Sugar, Mixed formulation(Hydroxypropyl starch, Sugar powder, Skimmed milk powder), Processed dairy products[Milk cream, Skimmed milk powder, D-sorbitol, Potassium phosphate, tribasic], Salt, Yeast, Bread improver(Wheat flour, Sodium stearoyl lactylate, Ammonium chloride, L-ascorbic acid, Mixed enzyme(Wheat flour, Alpha-amylase, Hemicellulase), Calcium sulfate), Parsley, Steviol glycosides.",
+    "*The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.",
+    "* 5% or less is a little, 15% or more is a lot.",
+    "Storage Conditions: Store in a cool, dry place.",
+    "Manufactured for : Quali Korea Corp.",
+    "52 Achasan-ro 15gil, Seoul, Korea(04799)",
+    "www.HAN-CHEF.com",
+    "PRODUCT OF KOREA",
+    "Snack Tips",
+    "1. Enjoy with your favorite soup for a delightful crunch.",
+    "2. Try spreading jam or cream cheese for a delicious treat.",
+    "3. Add various toppings to create your own savory canapés."
+   ],
+   "nutrition": {
+    "title": "Nutrition Facts",
+    "serving": [
+     "Serving size Per 1 package (60g)"
+    ],
+    "columns": [
+     "Amount Per Serving",
+     "% Daily Value*"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "271.4",
+      ""
+     ],
+     [
+      "Total Fat 16g",
+      "20%",
+      ""
+     ],
+     [
+      "Saturated Fat 9g",
+      "43%",
+      ""
+     ],
+     [
+      "Cholesterol 16mg",
+      "5%",
+      ""
+     ],
+     [
+      "Sodium 504mg",
+      "22%",
+      ""
+     ],
+     [
+      "Total Carbohydrate 27g",
+      "10%",
+      ""
+     ],
+     [
+      "Dietary Fiber 2g",
+      "8%",
+      ""
+     ],
+     [
+      "Includes 7g Added Sugars",
+      "14%",
+      ""
+     ],
+     [
+      "Protein 5g",
+      "11%",
+      ""
+     ],
+     [
+      "Vitamin D 0mcg",
+      "0%",
+      ""
+     ],
+     [
+      "Calcium 41mg",
+      "3%",
+      ""
+     ],
+     [
+      "Iron 0.6mg",
+      "3%",
+      ""
+     ],
+     [
+      "Potassium 89mg",
+      "2%",
+      ""
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Honey butter bagel crisps\nMAIN: HONEY BUTTER BAGEL CRISPS\nBRAND: HAN-CHEF\nTYPE: Korean Delights\nSIZE: 60g\nDATES: BEST IF USED BY(YYYY MM DD) 2027.08.03\nALLERGENS: Contains: Wheat, Milk, Tree nuts (Coconut), Fish\nMay Contain: Eggs, Peanuts, Mackerel, Crab, Shrimp, Walnut, Pine Nuts, and Sesame.\nWARNINGS: PHENYLKETONURICS: CONTAINS PHENYLALANINE\nTABLE: Nutrition Facts\nSERVING: Serving size Per 1 package (60g)\nCOLUMNS: Amount Per Serving | % Daily Value*\nROW: Calories | 271.4 |\nROW: Total Fat 16g | 20% |\nROW: Saturated Fat 9g | 43% |\nROW: Trans Fat 0.3g | |\nROW: Cholesterol 16mg | 5% |\nROW: Sodium 504mg | 22% |\nROW: Total Carbohydrate 27g | 10% |\nROW: Dietary Fiber 2g | 8% |\nROW: Total Sugars 8g | |\nROW: Includes 7g Added Sugars | 14% |\nROW: Protein 5g | 11% |\nROW: Vitamin D 0mcg | 0% |\nROW: Calcium 41mg | 3% |\nROW: Iron 0.6mg | 3% |\nROW: Potassium 89mg | 2% |\nTEXT: 營養標示\nTEXT: 每一份量60公克\nTEXT: 本包裝含1份\nTEXT: 每份 每日參考值百分比\nTEXT: 熱量 272大卡 14%\nTEXT: 蛋白質 5公克 8%\nTEXT: 脂肪 16公克 27%\nTEXT: 飽和脂肪 9公克 50%\nTEXT: 反式脂肪 0.3公克 *\nTEXT: 碳水化合物 27公克 9%\nTEXT: 糖 8公克 *\nTEXT: 鈉 504毫克 25%\nTEXT: 此營養標示限台灣適用\nTEXT: *參考值未訂定\nTEXT: 每日參考值:熱量2000 大卡、蛋白質 60 公克、脂肪 60 公克、飽和脂肪 18 公克、碳水化合物 300 公克、鈉 2000 毫克。\nTEXT: 品名:HAN CHEF 烘烤貝果片-蜂蜜奶油口味\nTEXT: 成分:小麥粉、人造奶油[植物油(軟質棕櫚油、硬質棕櫚油)、水、脂肪酸甘油酯、奶油香料、抗氧化劑(維生素E、β-胡蘿蔔素)、人造奶油(奶油、棕櫚油)、蜂蜜奶油風味調味粉(乳製品[乳製品(乳脂、椰子油、脫脂乳粉)、乳糖、脂肪酸甘油酯)、葡萄糖、混合奶粉(脫脂奶粉、乳清粉)、魚膠原蛋白、果糖、磷酸鈣、二氧化矽、蜂蜜粉、混合製品(品(澱粉、葡萄糖)、香料、甜味劑(阿斯巴甜)、調味劑(5'-次黃嘌呤核苷磷酸二鈉、5'-鳥嘌呤核苷磷酸二鈉)、檸檬酸、DL-蘋果酸)、糖、混合製品(經丙基乳粉、糖粉、脫脂奶粉)、加工乳製品[乳脂、脫脂奶粉、D-山梨醇(甜味劑)、磷酸鉀、鹽、酵母、調製小麥粉[小麥粉、乳酸硬脂酸鈉、氯化銨、抗氧化劑(L-抗壞血酸)、混合酵素(小麥粉、α-澱粉酶、半纖維酶)、硫酸鈣]、巴西利、甜菊糖苷(甜味劑)]\nTEXT: 過敏原資訊:本產品含牛奶、麩質、魚類、堅果類及其製品\nTEXT: 本產品含阿斯巴甜、苯酮尿症患者(Phenylketonurics)不宜使用\nTEXT: 淨重:60公克 進口商:韓躍國際有限公司 地址:新北市新店區北新路三段205之1號9樓 電話:02-8913-1189 原產地:韓國 保存期限:12個月 有效日期:標示在包裝上 西元(年.月.日)\nTEXT: 8 804433 103602\nTEXT: INGREDIENTS: Wheat flour, Margarine(Vegetable oil[Palm olein oil, Palm stearin oil], Water, Glycerin fatty acid esters, Artificial butter flavor, Dl-α-Tocopherol, β-Carotene], Butter and palm oil blend (Butter, Palm oil), Honey butter seasoning(Butter mix powder[Processed butter(Milk fat, Coconut oil, Skimmed milk powder), Lactose, Glycerin fatty acid esters), Glucose, Mixed milk powder(Skimmed milk powder, Whey powder), Fish collagen protein, Fructose, Calcium phosphate, tribasic, Silicon dioxide, Honey powder, Mixed preparations (Dextrin, Glucose), Artificial flavor, Aspartame, Seasoning agent(Sodium 5'-inosinate, Sodium 5'-guanylate), Citric acid, DL-malic acid), Sugar, Mixed formulation(Hydroxypropyl starch, Sugar powder, Skimmed milk powder), Processed dairy products[Milk cream, Skimmed milk powder, D-sorbitol, Potassium phosphate, tribasic], Salt, Yeast, Bread improver(Wheat flour, Sodium stearoyl lactylate, Ammonium chloride, L-ascorbic acid, Mixed enzyme(Wheat flour, Alpha-amylase, Hemicellulase), Calcium sulfate), Parsley, Steviol glycosides.\nTEXT: *The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.\nTEXT: * 5% or less is a little, 15% or more is a lot.\nTEXT: Storage Conditions: Store in a cool, dry place.\nTEXT: Manufactured for : Quali Korea Corp.\nTEXT: 52 Achasan-ro 15gil, Seoul, Korea(04799)\nTEXT: www.HAN-CHEF.com\nTEXT: PRODUCT OF KOREA\nTEXT: Snack Tips\nTEXT: 1. Enjoy with your favorite soup for a delightful crunch.\nTEXT: 2. Try spreading jam or cream cheese for a delicious treat.\nTEXT: 3. Add various toppings to create your own savory canapés.\nUNCLEAR: The barcode number is partly hard to see.",
+  "check": "營養標示\n每一份量60公克\n本包裝含1份\n每份 每日參考值百分比\n熱量 272大卡 14%\n蛋白質 5公克 8%\n脂肪 16公克 27%\n飽和脂肪 9公克 50%\n反式脂肪 0.3公克 *\n碳水化合物 27公克 9%\n糖 8公克 *\n鈉 504毫克 25%\n此營養標示限台灣適用\n*參考值未訂定\n每日參考值:熱量2000 大卡、蛋白質\n60 公克、脂肪 60 公克、飽和脂肪 18\n公克、碳水化合物 300 公克、鈉 2000\n毫克。\n品名:HAN CHEF 烘烤貝果片-蜂蜜奶油口味\n成份:小麥粉、人造奶油[植物油(軟質\n棕櫚油、硬質棕櫚油)、水、脂肪酸甘油\n酯、奶油香料、抗氧化劑(維生素E、β-\n胡蘿蔔素)、人造奶油(奶油、棕櫚油)、\n蜂蜜奶油風味調味粉(乳製品[乳製品\n乳脂、椰子油、脫脂乳粉]、乳糖、脂\n肪酸甘油酯)、葡萄糖、混合奶粉(脫\n脂奶粉、乳清粉)、魚膠原蛋白、果糖、\n磷酸鉀、二氧化矽、蜂蜜粉、混合製\n品(糖漿、葡萄糖)、香料、甜味劑(阿斯\n巴甜)、調味劑(5'-次黃嘌呤核苷磷酸\n二鈉、5'-鳥嘌呤核苷磷酸二鈉)、檸檬\n酸、DL-蘋果酸、糖、混合製品(經丙基\n乳粉、糖粉、脫脂奶粉)、加工乳製品[\n乳脂、脫脂奶粉、D-山梨醇(甜味劑)、\n磷酸鉀]、鹽、酵母、調製小麥粉[小麥\n粉、乳酸硬脂酸鈉、氯化鎂、抗氧化劑\n(L-抗壞血酸)、混合酵素(小麥粉、α-澱\n粉酶、半纖維酶)、硫酸鈣]、巴西利、甜\n菊糖苷(甜味劑)\n過敏原資訊:本產品含牛奶、麩質、魚\n類、堅果類及其製品\n本產品含阿斯巴甜、苯酮尿症患者\n(Phenylketonurics)不宜使用\n淨重:60公克 進口商:韓躍國際有限公\n司 地址:新北市新店區北新路三段205\n之1號9樓 電話:02-8913-1189 原產地:\n韓國 保存期限:12個月 有效日期:標\n示在包裝上 西元(年.月.日)\nNutrition Facts\nServing size Per 1 package (60g)\nAmount Per Serving\nCalories 271.4\n% Daily Value*\nTotal Fat 16g 20%\nSaturated Fat 9g 43%\nTrans Fat 0.3g\nCholesterol 16mg 5%\nSodium 504mg 22%\nTotal Carbohydrate 27g 10%\nDietary Fiber 2g 8%\nTotal Sugars 8g\nIncludes 7g Added Sugars 14%\nProtein 5g 11%\nVitamin D 0mcg 0%\nCalcium 41mg 3%\nIron 0.6mg 3%\nPotassium 89mg 2%\n*The % Daily Value (DV) tells you how much a nutrient in a\nserving of food contributes to a daily diet. 2,000 calories a\nday is used for general nutrition advice.\n* 5% or less is a little, 15% or more is a lot.\nHONEY\nBUTTER\nBAGEL\nCRISPS\nHAN-CHEF\nKOREAN DELIGHTS\n8 804433 103602\nINGREDIENTS: Wheat flour, Margarine(Vegetable\noil[Palm olein oil, Palm stearin oil], Water, Glycerin\nfatty acid esters, Artificial butter flavor, Dl-α-To-\ncopherol, β-Carotene], Butter and palm oil blend\n(Butter, Palm oil), Honey butter seasoning(Butter\nmix powder[Processed butter[Milk fat, Coconut oil,\nSkimmed milk powder], Lactose, Glycerin fatty acid\nesters], Glucose, Mixed milk powder[Skimmed milk\npowder, Whey powder], Fish collagen protein,\nFructose, Calcium phosphate, tribasic, Silicon\ndioxide, Honey powder, Mixed preparations\n(Dextrin, Glucose), Artificial flavor, Aspartame,\nSeasoning agent(Sodium 5'-inosinate, Sodium\n5'-guanylate), Citric acid, DL-malic acid), Sugar, Mixed formulation(Hydroxypropyl starch, Sugar powder, Skimmed\nmilk powder), Processed dairy products[Milk cream, Skimmed milk powder, D-sorbitol, Potassium phosphate,\ntribasic], Salt, Yeast, Bread improver[Wheat flour, Sodium stearoyl lactylate, Ammonium chloride, L-ascorbic acid,\nMixed enzyme[Wheat flour, Alpha-amylase, Hemicellulase], Calcium sulfate], Parsley, Steviol glycosides.\nPHENYLKETONURICS: CONTAINS PHENYLALANINE\nContains: Wheat, Milk, Tree nuts (Coconut), Fish\nMay Contain: Eggs, Peanuts, Mackerel, Crab, Shrimp, Walnut, Pine Nuts, and Sesame.\nStorage Conditions: Store in a cool, dry place.\nBEST IF USED BY(YYYY MM DD)\n2027.08.03\nManufactured for : Quali Korea Corp.\n52 Achasan-ro 15gil, Seoul, Korea(04799)\nwww.HAN-CHEF.com\nPRODUCT OF KOREA\nQKC Family\nSnack Tips\n1. Enjoy with your favorite soup for a delightful crunch.\n2. Try spreading jam or cream cheese for a delicious\ntreat.\n3. Add various toppings to create your own savory\ncanapés.",
+  "error": null
+ },
+ "33 PHOTO-2026-12-04-02-06-23(19).jpg": {
+  "seconds": 12.7,
+  "timing": {
+   "main": 3.902,
+   "check": 12.486
+  },
+  "neurons": 181.80908203125,
+  "check_neurons": 144.89999389648438,
+  "reading": {
+   "item": "ketchup",
+   "main": [
+    "HEINZ",
+    "TOMATO KETCHUP",
+    "ZERO SUGAR ADDED"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HEINZ"
+    ],
+    [
+     "Type",
+     "ZERO SUGAR ADDED"
+    ],
+    [
+     "Size",
+     "13OZ (369g)"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The small text under the tomato picture is too tiny to read.",
+   "other": [
+    "⟦ESTP⟧ 1869",
+    "10",
+    "CALORIES",
+    "PER 1 ⟦TSP⟧",
+    "⟦SERVING⟧",
+    "⟦04050036846700⟧"
+   ]
+  },
+  "answer": "ITEM: ketchup\nMAIN: HEINZ\nMAIN: TOMATO KETCHUP\nMAIN: ZERO SUGAR ADDED\nBRAND: HEINZ\nTYPE: ZERO SUGAR ADDED\nSIZE: 13OZ (369g)\nTEXT: ESTP 1869\nTEXT: 10\nTEXT: CALORIES\nTEXT: PER 1 TSP\nTEXT: SERVING\nTEXT: 04050036846700\nUNCLEAR: The small text under the tomato picture is too tiny to read.",
+  "check": "HEINZ\nESTD 1869\nTOMATO\nKETCHUP\nZERO\nSUGAR ADDED\n10\nCALORIES\nPER 1 Tbsp\nNET WT\n13 OZ (369g)",
+  "error": null
+ },
+ "35 PHOTO-2026-12-04-02-06-23(3).jpg": {
+  "seconds": 6.2,
+  "timing": {
+   "check": 3.833,
+   "main": 5.999
+  },
+  "neurons": 193.154541015625,
+  "check_neurons": 161.4818115234375,
+  "reading": {
+   "item": "portable gas stove",
+   "main": [
+    "House Keeper",
+    "迷你時尚",
+    "MINI"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "House Keeper 妙管家"
+    ],
+    [
+     "Type",
+     "MINI PORTABLE STOVE 瓦斯爐 白色"
+    ]
+   ],
+   "unclear": "some small text on the product picture is too small to read.",
+   "other": [
+    "M301W",
+    "過壓自動退罐",
+    "防止不對位上罐",
+    "未歸零無法上罐",
+    "雙重密封接頭",
+    "安全防護開關",
+    "磁吸上罐",
+    "附硬盒",
+    "5S+2",
+    "安全機制",
+    "M301W",
+    "MINI PORTABLE STOVE",
+    "PUSH TURN",
+    "OFF"
+   ]
+  },
+  "answer": "ITEM: portable gas stove\nMAIN: House Keeper\nMAIN: 迷你時尚\nMAIN: MINI\nBRAND: House Keeper 妙管家\nTYPE: MINI PORTABLE STOVE 瓦斯爐 白色\nTEXT: M301W\nTEXT: 過壓自動退罐\nTEXT: 防止不對位上罐\nTEXT: 未歸零無法上罐\nTEXT: 雙重密封接頭\nTEXT: 安全防護開關\nTEXT: 磁吸上罐\nTEXT: 附硬盒\nTEXT: 5S+2\nTEXT: 安全機制\nTEXT: M301W\nTEXT: MINI PORTABLE STOVE\nTEXT: PUSH TURN\nTEXT: OFF\nUNCLEAR: some small text on the product picture is too small to read.",
+  "check": "House\nKeeper\n妙管家\nMINI\n迷你時尚\nMINI PORTABLE STOVE\n瓦斯爐 白色\nM301W\nHouse\nKeeper\nM301W\n1.9 kW\nMINI PORTABLE STOVE\nPUSH TURN\nOFF\n過壓自動退罐\n防止不對位上罐\n未歸零無法上罐\n雙重密封接頭\n安全防護開關\n磁吸上罐\n附硬盒\n5S\n+2\n安全\n機制\nMINI",
+  "error": null
+ },
+ "37 PHOTO-2026-12-04-02-06-23(5).jpg": {
+  "seconds": 16.9,
+  "timing": {
+   "check": 11.109,
+   "main": 16.629
+  },
+  "neurons": 323.4818115234375,
+  "check_neurons": 263.29998779296875,
+  "reading": {
+   "item": "Ketchup",
+   "main": [
+    "AMERICA'S FAVORITE KETCHUP",
+    "NO ARTIFICIAL SWEETENERS"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "亨氏"
+    ],
+    [
+     "Type",
+     "無加糖番茄醬"
+    ],
+    [
+     "Size",
+     "369公克"
+    ],
+    [
+     "Dates",
+     "保存期限：15個月"
+    ],
+    [
+     "Warnings",
+     "保存條件：請置於陰涼處，開瓶後冷藏並儘速食用"
+    ]
+   ],
+   "unclear": "The date printed on the white cap is blurry and hard to read.",
+   "other": [
+    "成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料、甜味劑(甜菊糖苷)、洋蔥粉",
+    "• AMERICA'S FAVORITE KETCHUP® •",
+    "• NO ARTIFICIAL SWEETENERS •",
+    "Nutrition Facts",
+    "Amount/serving % DV Amount/serving % DV",
+    "Total Fat 0g 0% Total Carb. 1g 0%",
+    "About 23 servings",
+    "per container",
+    "Sat. Fat 0g 0% Fiber 0g 0%",
+    "Trans Fat 0n",
+    "Total Sugars less than 1n",
+    "品名：亨氏無加糖番茄醬",
+    "製造商：",
+    "Kraft Heinz Foods Company",
+    "地址：",
+    "Pittsburgh, PA 15222, USA",
+    "進口商：欣臨企業股份",
+    "有限公司",
+    "地址：台北市南京東路",
+    "三段70號4樓",
+    "消費者服務電話：",
+    "0800-095-555",
+    "有效日期：如包裝所示",
+    "(月/日/西元年)",
+    "4718262000497",
+    "PET",
+    "此營養標示限台灣適用",
+    "YHZT79900"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 17公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "6.7大卡",
+      "42大卡"
+     ],
+     [
+      "蛋白質",
+      "0.3公克",
+      "1.7公克"
+     ],
+     [
+      "脂肪",
+      "0.03公克",
+      "0.2公克"
+     ],
+     [
+      "飽和脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.3公克",
+      "8.4公克"
+     ],
+     [
+      "糖",
+      "0.7公克",
+      "4.4公克"
+     ],
+     [
+      "鈉",
+      "194毫克",
+      "1213毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Ketchup\nMAIN: AMERICA'S FAVORITE KETCHUP\nMAIN: NO ARTIFICIAL SWEETENERS\nBRAND: 亨氏\nTYPE: 無加糖番茄醬\nSIZE: 369公克\nDATES: 保存期限：15個月\nALLERGENS: 成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料、甜味劑(甜菊糖苷)、洋蔥粉\nWARNINGS: 保存條件：請置於陰涼處，開瓶後冷藏並儘速食用\nTABLE: 營養標示\nSERVING: 每一份量 17公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 6.7大卡 | 42大卡\nROW: 蛋白質 | 0.3公克 | 1.7公克\nROW: 脂肪 | 0.03公克 | 0.2公克\nROW: 飽和脂肪 | 0公克 | 0公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 1.3公克 | 8.4公克\nROW: 糖 | 0.7公克 | 4.4公克\nROW: 鈉 | 194毫克 | 1213毫克\nUNCLEAR: The date printed on the white cap is blurry and hard to read.\nTEXT: • AMERICA'S FAVORITE KETCHUP® •\nTEXT: • NO ARTIFICIAL SWEETENERS •\nTEXT: Nutrition Facts\nTEXT: Amount/serving % DV Amount/serving % DV\nTEXT: Total Fat 0g 0% Total Carb. 1g 0%\nTEXT: About 23 servings\nTEXT: per container\nTEXT: Sat. Fat 0g 0% Fiber 0g 0%\nTEXT: Trans Fat 0n\nTEXT: Total Sugars less than 1n\nTEXT: 品名：亨氏無加糖番茄醬\nTEXT: 製造商：\nTEXT: Kraft Heinz Foods Company\nTEXT: 地址：\nTEXT: Pittsburgh, PA 15222, USA\nTEXT: 進口商：欣臨企業股份\nTEXT: 有限公司\nTEXT: 地址：台北市南京東路\nTEXT: 三段70號4樓\nTEXT: 消費者服務電話：\nTEXT: 0800-095-555\nTEXT: 有效日期：如包裝所示\nTEXT: (月/日/西元年)\nTEXT: 4718262000497\nTEXT: PET\nTEXT: 此營養標示限台灣適用\nTEXT: YHZT79900",
+  "check": "• AMERICA'S FAVORITE KETCHUP® •\n• NO ARTIFICIAL SWEETENERS •\nNutrition Facts\nAmount/serving % DV Amount/serving % DV\nTotal Fat 0g 0% Total Carb. 1g 0%\nAbout 23 servings\nper container\nSat. Fat 0g 0% Fiber 0g 0%\nTrans Fat 0n\nTotal Sugars less than 1n\n品名：亨氏無加糖番茄醬\n成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料\n、甜味劑(甜菊糖苷)、洋蔥粉\n淨重：369公克 保存期限：15個月 產地：美國\n製造商：\nKraft Heinz Foods Company\n地址：\nPittsburgh, PA 15222, USA\n進口商：欣臨企業股份\n有限公司\n地址：台北市南京東路\n三段70號4樓\n消費者服務電話：\n0800-095-555\n有效日期：如包裝所示\n(月/日/西元年)\n保存條件：請置於陰涼處\n，開瓶後冷藏並儘速食用\n4718262000497\n營養標示\n每一份量 17公克\n本包裝含 21.7份\n每份 100公克\n熱量 6.7大卡 42大卡\n蛋白質 0.3公克 1.7公克\n脂肪 0.03公克 0.2公克\n飽和脂肪 0公克 0公克\n反式脂肪 0公克 0公克\n碳水化合物 1.3公克 8.4公克\n糖 0.7公克 4.4公克\n鈉 194毫克 1213毫克\nPET 此營養標示限台灣適用\nYHZT79900\n2025/05/12\n2024/11/20",
+  "error": null
+ },
+ "39 PHOTO-2026-12-04-02-06-23(7).jpg": {
+  "seconds": 14.2,
+  "timing": {
+   "check": 10.645,
+   "main": 13.998
+  },
+  "neurons": 324.93634033203125,
+  "check_neurons": 261.26361083984375,
+  "reading": {
+   "item": "Ketchup",
+   "main": [
+    "AMERICA'S FAVORITE KETCHUP",
+    "NO ARTIFICIAL SWEETENERS"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "亨氏"
+    ],
+    [
+     "Type",
+     "無加糖番茄醬"
+    ],
+    [
+     "Size",
+     "369公克"
+    ],
+    [
+     "Dates",
+     "有效日期：如包裝所示"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The date stamped on the white bottle cap is hard to read.",
+   "other": [
+    "成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料、甜味劑(甜菊糖苷)、洋蔥粉",
+    "• AMERICA'S FAVORITE KETCHUP® •",
+    "• NO ARTIFICIAL SWEETENERS •",
+    "Nutrition Facts",
+    "Amount/serving % DV Amount/serving % DV",
+    "Total Fat 0g 0% Total Carb. 1g 0%",
+    "About 23 servings Sat. Fat 0g 0% Fiber 0g 0%",
+    "per container Trans Fat 0n Total Sugars less than 1n",
+    "品名：亨氏無加糖番茄醬",
+    "淨重：369公克 保存期限：15個月 產地：美國",
+    "製造商：",
+    "Kraft Heinz Foods Company",
+    "地址：",
+    "Pittsburgh, PA 15222, USA",
+    "進口商：⟦欣臨⟧企業股份",
+    "有限公司",
+    "地址：台北市南京東路",
+    "⟦三段⟧70號4樓",
+    "消費者服務電話：",
+    "0800-095-555",
+    "(月/日/西元年)",
+    "保存條件：請置於陰涼處",
+    "，開瓶後冷藏並儘速食用",
+    "4718262000497",
+    "PET",
+    "此營養標示限台灣適用",
+    "YHZT79900"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 17公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "6.7大卡",
+      "42大卡"
+     ],
+     [
+      "蛋白質",
+      "0.3公克",
+      "1.7公克"
+     ],
+     [
+      "脂肪",
+      "0.03公克",
+      "0.2公克"
+     ],
+     [
+      "飽和脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.3公克",
+      "8.4公克"
+     ],
+     [
+      "糖",
+      "0.7公克",
+      "4.4公克"
+     ],
+     [
+      "鈉",
+      "194毫克",
+      "1213毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Ketchup\nMAIN: AMERICA'S FAVORITE KETCHUP\nMAIN: NO ARTIFICIAL SWEETENERS\nBRAND: 亨氏\nTYPE: 無加糖番茄醬\nSIZE: 369公克\nDATES: 有效日期：如包裝所示\nALLERGENS: 成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料、甜味劑(甜菊糖苷)、洋蔥粉\nTABLE: 營養標示\nSERVING: 每一份量 17公克\nCOLUMNS: 每份 | 每100公克\nROW: 熱量 | 6.7大卡 | 42大卡\nROW: 蛋白質 | 0.3公克 | 1.7公克\nROW: 脂肪 | 0.03公克 | 0.2公克\nROW: 飽和脂肪 | 0公克 | 0公克\nROW: 反式脂肪 | 0公克 | 0公克\nROW: 碳水化合物 | 1.3公克 | 8.4公克\nROW: 糖 | 0.7公克 | 4.4公克\nROW: 鈉 | 194毫克 | 1213毫克\nTEXT: • AMERICA'S FAVORITE KETCHUP® •\nTEXT: • NO ARTIFICIAL SWEETENERS •\nTEXT: Nutrition Facts\nTEXT: Amount/serving % DV Amount/serving % DV\nTEXT: Total Fat 0g 0% Total Carb. 1g 0%\nTEXT: About 23 servings Sat. Fat 0g 0% Fiber 0g 0%\nTEXT: per container Trans Fat 0n Total Sugars less than 1n\nTEXT: 品名：亨氏無加糖番茄醬\nTEXT: 淨重：369公克 保存期限：15個月 產地：美國\nTEXT: 製造商：\nTEXT: Kraft Heinz Foods Company\nTEXT: 地址：\nTEXT: Pittsburgh, PA 15222, USA\nTEXT: 進口商：欣臨企業股份\nTEXT: 有限公司\nTEXT: 地址：台北市南京東路\nTEXT: 三段70號4樓\nTEXT: 消費者服務電話：\nTEXT: 0800-095-555\nTEXT: (月/日/西元年)\nTEXT: 保存條件：請置於陰涼處\nTEXT: ，開瓶後冷藏並儘速食用\nTEXT: 4718262000497\nTEXT: PET\nTEXT: 此營養標示限台灣適用\nTEXT: YHZT79900\nUNCLEAR: The date stamped on the white bottle cap is hard to read.",
+  "check": "• AMERICA'S FAVORITE KETCHUP® •\n• NO ARTIFICIAL SWEETENERS •\nNutrition Facts\nAmount/serving % DV Amount/serving % DV\nTotal Fat 0g 0% Total Carb. 1g 0%\nAbout 23 servings\nper container\nSat. Fat 0g 0% Fiber 0g 0%\nTrans Fat 0n\nTotal Sugars less than 1n\n品名：亨氏無加糖番茄醬\n成分：熟成番茄製成之濃縮番茄、白醋、食鹽、天然香料\n、甜味劑(甜菊糖苷)、洋蔥粉\n淨重：369公克 保存期限：15個月 產地：美國\n製造商：\nKraft Heinz Foods Company\n地址：\nPittsburgh, PA 15222, USA\n進口商：欣隆企業股份\n有限公司\n地址：台北市南京東路\n二段70號4樓\n消費者服務電話：\n0800-095-555\n有效日期：如包裝所示\n(月/日/西元年)\n保存條件：請置於陰涼處\n，開瓶後冷藏並儘速食用\n營養標示\n每一份量 17公克\n本包裝含 21.7份\n每份 每100公克\n熱量 6.7大卡 42大卡\n蛋白質 0.3公克 1.7公克\n脂肪 0.03公克 0.2公克\n飽和脂肪 0公克 0公克\n反式脂肪 0公克 0公克\n碳水化合物 1.3公克 8.4公克\n糖 0.7公克 4.4公克\n鈉 194毫克 1213毫克\n4718262000497\nPET\n此營養標示限台灣適用\nYHZT79900\n250928\n251210",
+  "error": null
+ },
+ "41 PHOTO-2026-12-04-02-06-23(9).jpg": {
+  "seconds": 4.7,
+  "timing": {
+   "check": 3.644,
+   "main": 4.508
+  },
+  "neurons": 183.55453491210938,
+  "check_neurons": 155.9545440673828,
+  "reading": {
+   "item": "cheese sauce",
+   "main": [
+    "HEINZ",
+    "LASAGNE BAKE",
+    "四種起司白醬"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HEINZ"
+    ],
+    [
+     "Type",
+     "PASTA SAUCE"
+    ]
+   ],
+   "unclear": "I could not read the size for sure. Check it yourself. the small print near the bottom of the label is too blurry to read.",
+   "other": [
+    "ESTD 1869 ESTD",
+    "[SERIOUSLY]GOOD™",
+    "FOUR CHEESES CREAMY",
+    "WITH REAL CREAM",
+    "SERVING SUGGESTION",
+    "香醇起司 豐富層次",
+    "3"
+   ]
+  },
+  "answer": "ITEM: cheese sauce\nMAIN: HEINZ\nMAIN: LASAGNE BAKE\nMAIN: 四種起司白醬\nBRAND: HEINZ\nTYPE: PASTA SAUCE\nSIZE: e 405g\nTEXT: ESTD 1869 ESTD\nTEXT: [SERIOUSLY]GOOD™\nTEXT: FOUR CHEESES CREAMY\nTEXT: WITH REAL CREAM\nTEXT: SERVING SUGGESTION\nTEXT: 香醇起司 豐富層次\nTEXT: 3\nUNCLEAR: the small print near the bottom of the label is too blurry to read.",
+  "check": "HEINZ\nESTD 1869 ESTD\n四種起司白醬\n香醇起司 豐富層次\nHEINZ\nESTD 1869 ESTD\n[SERIOUSLY]GOOD™\nFOUR CHEESES CREAMY\nLASAGNE BAKE\nPASTA SAUCE\nWITH REAL CREAM\nSERVING SUGGESTION\n3\nE 4051",
+  "error": null
+ },
+ "43 PHOTO-2026-12-04-02-06-24(1).jpg": {
+  "seconds": 24.5,
+  "timing": {
+   "check": 8.392,
+   "main": 24.361
+  },
+  "neurons": 274.02728271484375,
+  "check_neurons": 228.09999084472656,
+  "reading": {
+   "item": "Milk",
+   "main": [
+    "阿猴在地鮮乳1858ml"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "阿猴在地"
+    ],
+    [
+     "Type",
+     "100%生乳"
+    ],
+    [
+     "Size",
+     "1858ml"
+    ],
+    [
+     "Warnings",
+     "開封後請儘速飲用"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. Words with a dotted line could not be double-checked: check them yourself. Some of the small text on the left side of the label is cut off or hard to read.",
+   "other": [
+    "本產品屬乳製⟦品⟧",
+    "超高溫瞬間殺菌（溫度128±3℃，時間20秒）",
+    "乳脂肪3.0%以上",
+    "非脂肪乳固形物",
+    "8.25%以上",
+    "13天（係指未開封冷藏⟦保存天數⟧）",
+    "⟦保存條件⟧：須冷藏於7℃⟦以下⟧",
+    "開封冷藏時間勿超過半⟦天⟧",
+    "⟦可⟧能對特殊過敏體質者⟦造成不適症狀⟧"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量185.8毫升"
+    ],
+    "columns": [
+     "每份",
+     "每100毫升"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "122.3 大卡",
+      "65.8 大卡"
+     ],
+     [
+      "蛋白質",
+      "5.8 公克",
+      "3.1 公克"
+     ],
+     [
+      "脂肪",
+      "6.9 公克",
+      "3.7 公克"
+     ],
+     [
+      "飽和脂肪",
+      "4.3 公克",
+      "2.3 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "9.3 公克",
+      "5.0 公克"
+     ],
+     [
+      "糖",
+      "8.5 公克",
+      "4.6 公克"
+     ],
+     [
+      "鈉",
+      "77.7 毫克",
+      "41.8 毫克"
+     ],
+     [
+      "鈣",
+      "206.98 毫克",
+      "111.4 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Milk\nMAIN: 阿猴在地鮮乳1858ml\nBRAND: 阿猴在地\nTYPE: 100%生乳\nSIZE: 1858ml\nDATES: 有效日期：標示於瓶身\nALLERGENS: 本產品屬乳製品\nWARNINGS: 開封後請儘速飲用\nTABLE: 營養標示\nSERVING: 每一份量185.8毫升\nCOLUMNS: 每份 | 每100毫升\nROW: 熱量 | 122.3 大卡 | 65.8 大卡\nROW: 蛋白質 | 5.8 公克 | 3.1 公克\nROW: 脂肪 | 6.9 公克 | 3.7 公克\nROW: 飽和脂肪 | 4.3 公克 | 2.3 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 9.3 公克 | 5.0 公克\nROW: 糖 | 8.5 公克 | 4.6 公克\nROW: 鈉 | 77.7 毫克 | 41.8 毫克\nROW: 鈣 | 206.98 毫克 | 111.4 毫克\nTEXT: 超高溫瞬間殺菌（溫度128±3℃，時間20秒）\nTEXT: 乳脂肪3.0%以上\nTEXT: 非脂肪乳固形物\nTEXT: 8.25%以上\nTEXT: 13天（係指未開封冷藏保存天數）\nTEXT: 保存條件：須冷藏於7℃以下\nTEXT: 開封冷藏時間勿超過半天\nTEXT: 可能對特殊過敏體質者造成不適症狀\nUNCLEAR: Some of the small text on the left side of the label is cut off or hard to read.",
+  "check": "名：阿猴在地鮮乳1858ml（符合CNS3056之規定）\n超高溫瞬間殺菌（溫度128±3℃，時間20秒）\n料：100%生乳（符合CNS3055規定）\n分：乳脂肪3.0%以上\n（脂肪無調整）\n非脂肪乳固形物\n8.25%以上\n量：1858毫升\n期限：13天（係指未開\n日期：標示於瓶身\n件：須冷藏於7℃以\n開冷藏時間勿超過半\n開封後請儘速飲用\n原：本產品屬乳製\n能對特殊過敏體質者\n營養標示\n每一份量185.8毫升\n本包裝含 10份\n每份 每100毫升\n熱量 122.3 大卡 65.8 大卡\n蛋白質 5.8 公克 3.1 公克\n脂肪 6.9 公克 3.7 公克\n飽和脂肪 4.3 公克 2.3 公克\n反式脂肪 0 公克 0 公克\n碳水化合物 9.3 公克 5.0 公克\n糖 8.5 公克 4.6 公克\n鈉 77.7 毫克 41.8 毫克\n鈣 206.98 毫克 111.4 毫克",
+  "error": null
+ },
+ "45 PHOTO-2026-12-04-02-06-24(11).jpg": {
+  "seconds": 4.3,
+  "timing": {
+   "check": 2.452,
+   "main": 4.108
+  },
+  "neurons": 188.5,
+  "check_neurons": 145.77272033691406,
+  "reading": {
+   "item": "Milk",
+   "main": [
+    "阿猴在地鮮乳",
+    "HIGH QUALITY MILK"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "阿猴"
+    ],
+    [
+     "Type",
+     "鮮乳"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The side of the bottle is curved, so the numbers for the size and the dates are cut off and cannot be read.",
+   "other": [
+    "無添加",
+    "品名",
+    "⟦原料⟧",
+    "原成分",
+    "內容量",
+    "保存期限",
+    "封前冷藏",
+    "有效日期",
+    "保存條件",
+    "下，離開",
+    "小時，開",
+    "過敏原",
+    "品，可能",
+    "致過敏症"
+   ]
+  },
+  "answer": "ITEM: Milk\nMAIN: 阿猴在地鮮乳\nMAIN: HIGH QUALITY MILK\nBRAND: 阿猴\nTYPE: 鮮乳\nTEXT: 無添加\nTEXT: 品名\nTEXT: 原料\nTEXT: 原成分\nTEXT: 內容量\nTEXT: 保存期限\nTEXT: 封前冷藏\nTEXT: 有效日期\nTEXT: 保存條件\nTEXT: 下，離開\nTEXT: 小時，開\nTEXT: 過敏原\nTEXT: 品，可能\nTEXT: 致過敏症\nUNCLEAR: The side of the bottle is curved, so the numbers for the size and the dates are cut off and cannot be read.",
+  "check": "品名\n原成分\n阿猴在地\n鮮乳\nHIGH QUALITY MILK\n無添加\n內容量\n保存期限\n封前冷藏\n有效日期\n保存條件\n下,離開\n小時,開\n過敏原\n品,可能\n致過敏症",
+  "error": null
+ },
+ "47 PHOTO-2026-12-04-02-06-24(13).jpg": {
+  "seconds": 9.2,
+  "timing": {
+   "check": 5.612,
+   "main": 8.949
+  },
+  "neurons": 239.69998168945312,
+  "check_neurons": 198.71817016601562,
+  "reading": {
+   "item": "LED light bulb",
+   "main": [
+    "億光⟦LED⟧照明",
+    "超·節·能",
+    "10⟦W⟧白光"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "億光"
+    ],
+    [
+     "Type",
+     "LED 球泡燈"
+    ],
+    [
+     "Size",
+     "10W"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some small text near the bottom right corner is too blurry to read.",
+   "other": [
+    "Universal 100-240Vac Cool White 6500K",
+    "委製/進口商:",
+    "億光智能科技股份有限公司",
+    "EVERLIGHT INTELLIGENCE TECHNOLOGY CO., LTD.",
+    "新北市樹林區中華路6之8號5樓",
+    "5F, No.6-8, Zhonghua Rd., Shulin Dist., New Taipei City, Taiwan 23860",
+    "免費服務電話:0800-888-311",
+    "TOLL FREE NUMBER:+886-800-888-311",
+    "⟦RoHS⟧限用物質含有情況標示請參照",
+    "http://www.everlightlighting.com/RoHS",
+    "台灣設計 Design in Taiwan",
+    "中國製造 Made in China",
+    "台灣地區保固方式請參照",
+    "www.everlightlighting.com",
+    "4 711228 574582",
+    "LBA/A/60Q/10W/865/UNI/E27"
+   ]
+  },
+  "answer": "ITEM: LED light bulb\nMAIN: 億光LED照明\nMAIN: 超·節·能\nMAIN: 10W白光\nBRAND: 億光\nTYPE: LED 球泡燈\nSIZE: 10W\nTEXT: Universal 100-240Vac Cool White 6500K\nTEXT: 委製/進口商:\nTEXT: 億光智能科技股份有限公司\nTEXT: EVERLIGHT INTELLIGENCE TECHNOLOGY CO., LTD.\nTEXT: 新北市樹林區中華路6之8號5樓\nTEXT: 5F, No.6-8, Zhonghua Rd., Shulin Dist., New Taipei City, Taiwan 23860\nTEXT: 免費服務電話:0800-888-311\nTEXT: TOLL FREE NUMBER:+886-800-888-311\nTEXT: RoHS限用物質含有情況標示請參照\nTEXT: http://www.everlightlighting.com/RoHS\nTEXT: 台灣設計 Design in Taiwan\nTEXT: 中國製造 Made in China\nTEXT: 台灣地區保固方式請參照\nTEXT: www.everlightlighting.com\nTEXT: 4 711228 574582\nTEXT: LBA/A/60Q/10W/865/UNI/E27\nUNCLEAR: Some small text near the bottom right corner is too blurry to read.",
+  "check": "億光LED照明\n超·節·能\nLED 球泡燈\nLED\n10W白光\nUniversal 100-240Vac Cool White 6500K\n委製/進口商:\n億光智能科技股份有限公司\nEVERLIGHT INTELLIGENCE TECHNOLOGY CO., LTD.\n新北市樹林區中華路6之8號5樓\n5F, No.6-8, Zhonghua Rd., Shulin Dist., New Taipei City, Taiwan 23860\n免費服務電話:0800-888-311\nTOLL FREE NUMBER:+886-800-888-311\nRoHS限用物質含有情況標示請參照\nhttp://www.everlightlighting.com/RoHS\n台灣設計 Design in Taiwan\n中國製造 Made in China\n台灣地區保固方式請參照\nwww.everlightlighting.com\n4 711228 574582\nLBA/A/60Q/10W/865/UNI/E27",
+  "error": null
+ },
+ "49 PHOTO-2026-12-04-02-06-24(15).jpg": {
+  "seconds": 3.7,
+  "timing": {
+   "check": 1.632,
+   "main": 3.426
+  },
+  "neurons": 166.39089965820312,
+  "check_neurons": 140.24545288085938,
+  "reading": {
+   "item": "Milk",
+   "main": [
+    "林鳳營",
+    "HIGH 高品質",
+    "QUALITY"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "林鳳營"
+    ],
+    [
+     "Type",
+     "全脂"
+    ],
+    [
+     "Dates",
+     "20261214"
+    ]
+   ],
+   "unclear": "The size of the milk carton is not shown in the picture.",
+   "other": [
+    "濃·純·香"
+   ]
+  },
+  "answer": "ITEM: Milk\nMAIN: 林鳳營\nMAIN: HIGH 高品質\nMAIN: QUALITY\nBRAND: 林鳳營\nTYPE: 全脂\nDATES: 20261214\nTEXT: 濃·純·香\nUNCLEAR: The size of the milk carton is not shown in the picture.",
+  "check": "20261214t M08 D89M\n林鳳營\nHIGH 高品質\nQUALITY\n濃·純·香\n全脂",
+  "error": null
+ },
+ "51 PHOTO-2026-12-04-02-06-24(17).jpg": {
+  "seconds": 14.4,
+  "timing": {
+   "check": 7.121,
+   "main": 14.22
+  },
+  "neurons": 338.60906982421875,
+  "check_neurons": 224.89999389648438,
+  "reading": {
+   "item": "Fresh milk",
+   "main": [
+    "阿猴在地鮮乳1858ml",
+    "超高溫瞬間殺菌（溫度128±3℃，時間20秒）"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "阿猴在地"
+    ],
+    [
+     "Type",
+     "100%生乳（符合⟦CNS⟧3055規定）"
+    ],
+    [
+     "Size",
+     "1858ml"
+    ],
+    [
+     "Warnings",
+     "須冷藏於7℃⟦以下⟧; ⟦開封⟧冷藏時間勿超過半; ⟦開⟧封後請儘速飲用"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some of the small text on the left side of the label is cut off or blurry, so I could not read the full product name, the manufacturer's contact details, or the exact dates.",
+   "other": [
+    "本產品屬乳製⟦品⟧",
+    "名：阿猴在地鮮乳1858ml（符合⟦CNS⟧3056之規定）",
+    "料：100%生乳（符合⟦CNS⟧3055規定）",
+    "分：乳脂肪3.0%以上",
+    "（脂肪無調整）",
+    "非脂肪乳固形物",
+    "8.25%以上",
+    "量：1858毫升",
+    "限：13天（係指未開",
+    "藏可保存天數）",
+    "期：標示於瓶身",
+    "件：須冷藏於7℃以",
+    "開冷藏時間勿超過半",
+    "封後請儘速飲用",
+    "原：本產品屬乳製",
+    "對特殊過敏體質者",
+    "症狀",
+    "⟦負責廠商⟧：",
+    "⟦負責廠商電話⟧：",
+    "⟦負責廠商地址⟧：",
+    "⟦製造廠商⟧：",
+    "⟦工廠地址⟧：",
+    "⟦工廠登記證號⟧：",
+    "⟦生產日期⟧：",
+    "本產品⟦投保⟧"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量185.8毫升",
+     "本包裝含 10份"
+    ],
+    "columns": [
+     "每份",
+     "每100毫升"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "122.3 大卡",
+      "65.8 大卡"
+     ],
+     [
+      "蛋白質",
+      "5.8 公克",
+      "3.1 公克"
+     ],
+     [
+      "脂肪",
+      "6.9 公克",
+      "3.7 公克"
+     ],
+     [
+      "飽和脂肪",
+      "4.3 公克",
+      "2.3 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "9.3 公克",
+      "5.0 公克"
+     ],
+     [
+      "糖",
+      "8.5 公克",
+      "4.6 公克"
+     ],
+     [
+      "鈉",
+      "77.7 毫克",
+      "41.8 毫克"
+     ],
+     [
+      "鈣",
+      "206.98 毫克",
+      "111.4 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Fresh milk\nMAIN: 阿猴在地鮮乳1858ml\nMAIN: 超高溫瞬間殺菌（溫度128±3℃，時間20秒）\nBRAND: 阿猴在地\nTYPE: 100%生乳（符合CNS3055規定）\nSIZE: 1858ml\nALLERGENS: 本產品屬乳製品\nWARNINGS: 須冷藏於7℃以下\nWARNINGS: 開封冷藏時間勿超過半\nWARNINGS: 開封後請儘速飲用\nTABLE: 營養標示\nSERVING: 每一份量185.8毫升\nSERVING: 本包裝含 10份\nCOLUMNS: 每份 | 每100毫升\nROW: 熱量 | 122.3 大卡 | 65.8 大卡\nROW: 蛋白質 | 5.8 公克 | 3.1 公克\nROW: 脂肪 | 6.9 公克 | 3.7 公克\nROW: 飽和脂肪 | 4.3 公克 | 2.3 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 9.3 公克 | 5.0 公克\nROW: 糖 | 8.5 公克 | 4.6 公克\nROW: 鈉 | 77.7 毫克 | 41.8 毫克\nROW: 鈣 | 206.98 毫克 | 111.4 毫克\nUNCLEAR: Some of the small text on the left side of the label is cut off or blurry, so I could not read the full product name, the manufacturer's contact details, or the exact dates.\nTEXT: 名：阿猴在地鮮乳1858ml（符合CNS3056之規定）\nTEXT: 料：100%生乳（符合CNS3055規定）\nTEXT: 分：乳脂肪3.0%以上\nTEXT: （脂肪無調整）\nTEXT: 非脂肪乳固形物\nTEXT: 8.25%以上\nTEXT: 量：1858毫升\nTEXT: 限：13天（係指未開\nTEXT: 藏可保存天數）\nTEXT: 期：標示於瓶身\nTEXT: 件：須冷藏於7℃以\nTEXT: 開冷藏時間勿超過半\nTEXT: 封後請儘速飲用\nTEXT: 原：本產品屬乳製\nTEXT: 對特殊過敏體質者\nTEXT: 症狀\nTEXT: 負責廠商：\nTEXT: 負責廠商電話：\nTEXT: 負責廠商地址：\nTEXT: 製造廠商：\nTEXT: 工廠地址：\nTEXT: 工廠登記證號：\nTEXT: 生產日期：\nTEXT: 本產品投保",
+  "check": "名：阿猴在地鮮乳1858ml（符合CNS3056之規定）\n超高溫瞬間殺菌（溫度128±3℃，時間20秒）\n料：100%生乳（符合CNS3055規定）\n分：乳脂肪3.0%以上\n（脂肪無調整）\n非脂肪乳固形物\n8.25%以上\n量：1858毫升\n限：13天（係指未開\n藏可保存天數）\n期：標示於瓶身\n件：須冷藏於7℃以\n開冷藏時間勿超過半\n封後請儘速飲用\n原：本產品屬乳製\n對特殊過敏體質者\n症狀\n營養標示\n每一份量185.8毫升\n本包裝含 10份\n每份 每100毫升\n熱量 122.3大卡 65.8大卡\n蛋白質 5.8公克 3.1公克\n脂肪 6.9公克 3.7公克\n飽和脂肪 4.3公克 2.3公克\n反式脂肪 0公克 0公克\n碳水化合物 9.3公克 5.0公克\n糖 8.5公克 4.6公克\n鈉 77.7毫克 41.8毫克\n鈣 206.98毫克 111.4毫克",
+  "error": null
+ },
+ "53 PHOTO-2026-12-04-02-06-24(3).jpg": {
+  "seconds": 3.7,
+  "timing": {
+   "check": 2.908,
+   "main": 3.459
+  },
+  "neurons": 180.06362915039062,
+  "check_neurons": 149.2636260986328,
+  "reading": {
+   "item": "Yogurt",
+   "main": [
+    "頂級 鮮奶優酪",
+    "Fresh milk yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight 福樂"
+    ],
+    [
+     "Type",
+     "無加糖 無加膠"
+    ],
+    [
+     "Size",
+     "900 g 增量版"
+    ],
+    [
+     "Dates",
+     "2026.12.26"
+    ]
+   ],
+   "unclear": "The back of the container is turned away, so the nutrition facts and other small details are not visible.",
+   "other": [
+    "075252605391",
+    "100% 純鮮奶 發酵"
+   ]
+  },
+  "answer": "ITEM: Yogurt\nMAIN: 頂級 鮮奶優酪\nMAIN: Fresh milk yogurt\nBRAND: FreshDelight 福樂\nTYPE: 無加糖 無加膠\nSIZE: 900 g 增量版\nDATES: 2026.12.26\nTEXT: 075252605391\nTEXT: 100% 純鮮奶 發酵\nUNCLEAR: The back of the container is turned away, so the nutrition facts and other small details are not visible.",
+  "check": "FreshDelight\n2026.12.26\n075252605391\n福樂\n頂級\n鮮奶優酪\nFresh milk yogurt\n900g\n增量版\n無加糖\n無加膠\n100%\n純鮮奶\n發酵",
+  "error": null
+ },
+ "55 PHOTO-2026-12-04-02-06-24(5).jpg": {
+  "seconds": 22.6,
+  "timing": {
+   "main": 14.846,
+   "check": 22.378
+  },
+  "neurons": 350.24542236328125,
+  "check_neurons": 282.5,
+  "reading": {
+   "item": "Yogurt",
+   "main": [
+    "福樂頂級鮮奶優酪"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "福樂"
+    ],
+    [
+     "Type",
+     "鮮奶優酪"
+    ],
+    [
+     "Size",
+     "900公克"
+    ],
+    [
+     "Allergens",
+     "本產品含有牛奶，本工廠亦生產含有芒果、大豆、堅果類、芝麻、⟦含⟧麩質之穀物及其製品。"
+    ],
+    [
+     "Warnings",
+     "避免傾倒放置，表面若有水分析出為乳清係屬正常現象，敬請安心食用。"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The exact expiration date is not visible because it is printed on the cup body.",
+   "other": [
+    "成分：100%鮮乳、嗜熱鏈球菌 Streptococcus thermophilus、",
+    "保加利亞乳桿菌 Lactobacillus delbrueckii subsp. bulgaricus、",
+    "鼠李糖乳桿菌 Lactobacillus rhamnosus、胚芽乳桿菌",
+    "Lactobacillus plantarum",
+    "有效日期：標示於杯身(西元年/月/日)",
+    "保存期限：30天(保存期限係指未開封前於7℃以下可保存天數，離冷藏請",
+    "勿超過半小時，開封後請儘快食用以確保品質)",
+    "保存條件：需冷藏於7℃以下",
+    "本產品無添加糖，糖主要來自乳原料。",
+    "製造商：佳格食品股份有限公司",
+    "廠址：桃園市中壢區吉林路13號",
+    "消費者免費服務專線：0800-011169",
+    "網址：www.freshdelight.com.tw",
+    "原產地：台灣",
+    "251101",
+    "料號",
+    "8093",
+    "TQF",
+    "台灣優良食品",
+    "4 710339 007194",
+    "本包裝含9份",
+    "註1：每日參考值：熱量2000大卡、蛋",
+    "白質60公克、脂肪60公克、飽和脂",
+    "肪18公克、碳水化合物300公克、鈉",
+    "2000毫克、鈣1200毫克。",
+    "註2：*參考值未訂定。"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量100公克"
+    ],
+    "columns": [
+     "每份",
+     "每日參考值百分比"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "61大卡",
+      "3%"
+     ],
+     [
+      "蛋白質",
+      "3公克",
+      "5%"
+     ],
+     [
+      "脂肪",
+      "3.6公克",
+      "6%"
+     ],
+     [
+      "飽和脂肪",
+      "2.4公克",
+      "13%"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "*"
+     ],
+     [
+      "碳水化合物",
+      "4.1公克",
+      "1%"
+     ],
+     [
+      "糖",
+      "3.9公克",
+      "*"
+     ],
+     [
+      "鈉",
+      "37毫克",
+      "2%"
+     ],
+     [
+      "鈣",
+      "90毫克",
+      "8%"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Yogurt\nMAIN: 福樂頂級鮮奶優酪\nBRAND: 福樂\nTYPE: 鮮奶優酪\nSIZE: 900公克\nALLERGENS: 本產品含有牛奶，本工廠亦生產含有芒果、大豆、堅果類、芝麻、含麩質之穀物及其製品。\nWARNINGS: 避免傾倒放置，表面若有水分析出為乳清係屬正常現象，敬請安心食用。\nTABLE: 營養標示\nSERVING: 每一份量100公克\nCOLUMNS: 每份 | 每日參考值百分比\nROW: 熱量 | 61大卡 | 3%\nROW: 蛋白質 | 3公克 | 5%\nROW: 脂肪 | 3.6公克 | 6%\nROW: 飽和脂肪 | 2.4公克 | 13%\nROW: 反式脂肪 | 0公克 | *\nROW: 碳水化合物 | 4.1公克 | 1%\nROW: 糖 | 3.9公克 | *\nROW: 鈉 | 37毫克 | 2%\nROW: 鈣 | 90毫克 | 8%\nTEXT: 成分：100%鮮乳、嗜熱鏈球菌 Streptococcus thermophilus、\nTEXT: 保加利亞乳桿菌 Lactobacillus delbrueckii subsp. bulgaricus、\nTEXT: 鼠李糖乳桿菌 Lactobacillus rhamnosus、胚芽乳桿菌\nTEXT: Lactobacillus plantarum\nTEXT: 有效日期：標示於杯身(西元年/月/日)\nTEXT: 保存期限：30天(保存期限係指未開封前於7℃以下可保存天數，離冷藏請\nTEXT: 勿超過半小時，開封後請儘快食用以確保品質)\nTEXT: 保存條件：需冷藏於7℃以下\nTEXT: 本產品無添加糖，糖主要來自乳原料。\nTEXT: 製造商：佳格食品股份有限公司\nTEXT: 廠址：桃園市中壢區吉林路13號\nTEXT: 消費者免費服務專線：0800-011169\nTEXT: 網址：www.freshdelight.com.tw\nTEXT: 原產地：台灣\nTEXT: 251101\nTEXT: 料號\nTEXT: 8093\nTEXT: TQF\nTEXT: 台灣優良食品\nTEXT: 4 710339 007194\nTEXT: 本包裝含9份\nTEXT: 註1：每日參考值：熱量2000大卡、蛋\nTEXT: 白質60公克、脂肪60公克、飽和脂\nTEXT: 肪18公克、碳水化合物300公克、鈉\nTEXT: 2000毫克、鈣1200毫克。\nTEXT: 註2：*參考值未訂定。\nUNCLEAR: The exact expiration date is not visible because it is printed on the cup body.",
+  "check": "品名:福樂頂級鮮奶優酪\n成分:100%鮮乳、嗜熱鏈球菌 Streptococcus thermophilus、\n保加利亞乳桿菌 Lactobacillus delbrueckii subsp. bulgaricus、\n鼠李糖乳桿菌 Lactobacillus rhamnosus、胚芽乳桿菌\nLactobacillus plantarum\n淨重:900公克\n有效日期:標示於杯身(西元年/月/日)\n保存期限:30天(保存期限係指未開封前於7℃以下可保存天數,離冷藏請\n勿超過半小時,開封後請儘快食用以確保品質)\n保存條件:需冷藏於7℃以下\n過敏原:本產品含有牛奶,本工廠亦生產含有芒果、大豆、堅果類、芝麻、含\n麩質之穀物及其製品。\n避免傾倒放置,表面若有水分析出為乳清係屬正常現象,敬請安心食用。\n本產品無添加糖,糖主要來自乳原料。\n製造商:佳格食品股份有限公司\n廠址:桃園市中壢區吉林路13號\n消費者免費服務專線:0800-011169\n網址:www.freshdelight.com.tw\n原產地:台灣\n251101\n料號\n8093\nTQF\n台灣優良食品\n4 710339 007194\n營養標示\n每一份量100公克\n本包裝含9份\n每份 每日參考值\n百分比\n熱量 61大卡 3%\n蛋白質 3公克 5%\n脂肪 3.6公克 6%\n飽和脂肪 2.4公克 13%\n反式脂肪 0公克 *\n碳水化合物 4.1公克 1%\n糖 3.9公克 *\n鈉 37毫克 2%\n鈣 90毫克 8%\n註1:每日參考值:熱量2000大卡、蛋\n白質60公克、脂肪60公克、飽和脂\n肪18公克、碳水化合物300公克、鈉\n2000毫克、鈣1200毫克。\n註2:*參考值未訂定。",
+  "error": null
+ },
+ "57 PHOTO-2026-12-04-02-06-24(7).jpg": {
+  "seconds": 16.8,
+  "timing": {
+   "check": 13.309,
+   "main": 16.489
+  },
+  "neurons": 361.29998779296875,
+  "check_neurons": 308.0999755859375,
+  "reading": {
+   "item": "Fresh milk",
+   "main": [
+    "鮮乳坊",
+    "許慶良鮮乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "鮮乳坊"
+    ],
+    [
+     "Type",
+     "鮮乳"
+    ],
+    [
+     "Size",
+     "936 毫升"
+    ],
+    [
+     "Allergens",
+     "本產品含牛乳成分對其過敏者不宜飲用"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The exact date the milk was made is not shown on this side of the box.",
+   "other": [
+    "品名：鮮乳坊許慶良鮮乳 (符合 CNS3056 )。",
+    "原料：100% 生乳 (符合 CNS3055 )。成分：",
+    "乳脂肪 3.0% 以上 (脂肪無調整 ) 非脂肪乳固",
+    "形物 8.25% 以上。內容量：936 毫升。保存期限：",
+    "13天 (係指未開封前冷藏於 7℃ 以下可保存天",
+    "數 )。有效日期：標示於瓶身。保存條件：需冷",
+    "藏 7℃ 以下，離開冰箱勿超過半小時，開封後",
+    "應盡速飲用完畢。殺菌條件：超高溫瞬間殺菌",
+    "(溫度 138±2℃，時間 1.5~2.0 秒 )。過敏原：",
+    "本產品含牛乳成分對其過敏者不宜飲用。負責",
+    "廠商：⟦慕渦⟧股份有限公司。地址：新北市新莊",
+    "區新北大道二段 312 號 10 樓。服務專線：",
+    "鮮乳廠。廠址：台中市西屯區工業區 13 路 1 號。",
+    "99-669081。",
+    "本產品之糖來自牛乳中的天然乳糖",
+    "財團法人農業科技研究院驗證 07勺050936",
+    "追溯號碼請見正面 (16碼)",
+    "https://taft.moa.gov.tw",
+    "4 712947 620109"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量234毫升"
+    ],
+    "columns": [
+     "每份",
+     "每100毫升"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "159.1 大卡",
+      "68.0 大卡"
+     ],
+     [
+      "蛋白質",
+      "7.5 公克",
+      "3.2 公克"
+     ],
+     [
+      "脂肪",
+      "9.4 公克",
+      "4.0 公克"
+     ],
+     [
+      "飽和脂肪",
+      "6.1 公克",
+      "2.6 公克"
+     ],
+     [
+      "反式脂肪",
+      "0 公克",
+      "0 公克"
+     ],
+     [
+      "碳水化合物",
+      "11.2 公克",
+      "4.8 公克"
+     ],
+     [
+      "糖",
+      "10.8 公克",
+      "4.6 公克"
+     ],
+     [
+      "鈉",
+      "94 毫克",
+      "40 毫克"
+     ],
+     [
+      "鈣",
+      "234 毫克",
+      "100 毫克"
+     ]
+    ]
+   }
+  },
+  "answer": "ITEM: Fresh milk\nMAIN: 鮮乳坊\nMAIN: 許慶良鮮乳\nBRAND: 鮮乳坊\nTYPE: 鮮乳\nSIZE: 936 毫升\nALLERGENS: 本產品含牛乳成分對其過敏者不宜飲用\nTABLE: 營養標示\nSERVING: 每一份量234毫升\nCOLUMNS: 每份 | 每100毫升\nROW: 熱量 | 159.1 大卡 | 68.0 大卡\nROW: 蛋白質 | 7.5 公克 | 3.2 公克\nROW: 脂肪 | 9.4 公克 | 4.0 公克\nROW: 飽和脂肪 | 6.1 公克 | 2.6 公克\nROW: 反式脂肪 | 0 公克 | 0 公克\nROW: 碳水化合物 | 11.2 公克 | 4.8 公克\nROW: 糖 | 10.8 公克 | 4.6 公克\nROW: 鈉 | 94 毫克 | 40 毫克\nROW: 鈣 | 234 毫克 | 100 毫克\nTEXT: 品名：鮮乳坊許慶良鮮乳 (符合 CNS3056 )。\nTEXT: 原料：100% 生乳 (符合 CNS3055 )。成分：\nTEXT: 乳脂肪 3.0% 以上 (脂肪無調整 ) 非脂肪乳固\nTEXT: 形物 8.25% 以上。內容量：936 毫升。保存期限：\nTEXT: 13天 (係指未開封前冷藏於 7℃ 以下可保存天\nTEXT: 數 )。有效日期：標示於瓶身。保存條件：需冷\nTEXT: 藏 7℃ 以下，離開冰箱勿超過半小時，開封後\nTEXT: 應盡速飲用完畢。殺菌條件：超高溫瞬間殺菌\nTEXT: (溫度 138±2℃，時間 1.5~2.0 秒 )。過敏原：\nTEXT: 本產品含牛乳成分對其過敏者不宜飲用。負責\nTEXT: 廠商：慕渦股份有限公司。地址：新北市新莊\nTEXT: 區新北大道二段 312 號 10 樓。服務專線：\nTEXT: 02-2908-2961。製造商：中華民國農會台農\nTEXT: 鮮乳廠。廠址：台中市西屯區工業區 13 路 1 號。\nTEXT: 工廠電話：04-2359-2035。工廠登記證：\nTEXT: 99-669081。\nTEXT: 本產品之糖來自牛乳中的天然乳糖\nTEXT: 財團法人農業科技研究院驗證 07勺050936\nTEXT: 追溯號碼請見正面 (16碼)\nTEXT: https://taft.moa.gov.tw\nTEXT: 4 712947 620109\nUNCLEAR: The exact date the milk was made is not shown on this side of the box.",
+  "check": "Packaging by\nSIG\n14:340\n14:340\n14:340\n14:340\n14:340\nTAP\n產銷履歷農產品\n動物福利標章\n台灣動物社會研究會 認證\nEAST CERTIFIED\n品名：鮮乳坊許慶良鮮乳（符合CNS3056）。\n原料：100% 生乳（符合CNS3055）。成分：\n乳脂肪 3.0% 以上（脂肪無調整）非脂肪乳固\n形物8.25%以上。內容量：936 毫升。保存期限：\n13天（係指未開封前冷藏於 7℃ 以下可保存天\n數）。有效日期：標示於瓶身。保存條件：需冷\n藏 7℃ 以下，離開冰箱勿超過半小時，開封後\n應盡速飲用完畢。殺菌條件：超高溫瞬間殺菌\n（溫度 138±2℃，時間 1.5~2.0 秒）。過敏原：\n本產品含牛乳成分對其過敏者不宜飲用。負責\n廠商：慕湯股份有限公司。地址：新北市新莊\n區新北大道二段 312 號 10 樓。服務專線：\n02-2908-2961。製造商：中華民國農會台農\n鮮乳廠。廠址：台中市西屯區工業區 13 路 1 號。\n工廠電話：04-2359-2035。工廠登記證：\n99-669081。\n營養標示\n每一份量234毫升\n本包裝含4份\n每份 每100毫升\n熱量 159.1 大卡 68.0 大卡\n蛋白質 7.5 公克 3.2 公克\n脂肪 9.4 公克 4.0 公克\n飽和脂肪 6.1 公克 2.6 公克\n反式脂肪 0 公克 0 公克\n碳水化合物 11.2 公克 4.8 公克\n糖 10.8 公克 4.6 公克\n鈉 94 毫克 40 毫克\n鈣 234 毫克 100 毫克\n本產品之糖來自牛乳中的天然乳糖\n財團法人農業科技研究院驗證 07勺050936\n追溯號碼請見正面（16碼）\nhttps://taft.moa.gov.tw\n台灣鮮乳\n4 712947 620109",
+  "error": null
+ },
+ "59 PHOTO-2026-12-04-02-06-24(9).jpg": {
+  "seconds": 6.5,
+  "timing": {
+   "check": 5.389,
+   "main": 6.246
+  },
+  "neurons": 213.80908203125,
+  "check_neurons": 177.19090270996094,
+  "reading": {
+   "item": "Chicken eggs",
+   "main": [
+    "鄉野土雞蛋"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "啟信蛋品"
+    ],
+    [
+     "Type",
+     "雞蛋"
+    ],
+    [
+     "Size",
+     "320公克±10% 6粒裝"
+    ],
+    [
+     "Dates",
+     "有效日期： 2026 -12- 25"
+    ],
+    [
+     "Allergens",
+     "本產品為雞蛋，不適合其過敏體質者食用。"
+    ]
+   ],
+   "unclear": "Some small text near the barcode and the QR code is too small to read.",
+   "other": [
+    "保存期限：28天",
+    "4 710937 235043",
+    "洗選蛋場：啟信實業有限公司",
+    "洗選場址：彰化縣永靖鄉永社路9巷18號",
+    "來源牧場：詳見蛋身噴印溯源碼",
+    "溯源碼查詢平台》",
+    "啟信實業有限公司",
+    "地址：彰化縣永靖鄉永社路9巷18號",
+    "電話：(04)8223799"
+   ]
+  },
+  "answer": "ITEM: Chicken eggs\nMAIN: 鄉野土雞蛋\nBRAND: 啟信蛋品\nTYPE: 雞蛋\nSIZE: 320公克±10% 6粒裝\nDATES: 有效日期： 2026 -12- 25\nALLERGENS: 本產品為雞蛋，不適合其過敏體質者食用。\nTEXT: 保存期限：28天\nTEXT: 4 710937 235043\nTEXT: 洗選蛋場：啟信實業有限公司\nTEXT: 洗選場址：彰化縣永靖鄉永社路9巷18號\nTEXT: 來源牧場：詳見蛋身噴印溯源碼\nTEXT: 溯源碼查詢平台》\nTEXT: 啟信實業有限公司\nTEXT: 地址：彰化縣永靖鄉永社路9巷18號\nTEXT: 電話：(04)8223799\nUNCLEAR: Some small text near the barcode and the QR code is too small to read.",
+  "check": "啟信蛋品\n鄉野土雞蛋\n保存期限：28天\n重量：320公克±10% 6粒裝\n有效日期：\n2026 -12- 25\n4 710937 235043\n●本產品為雞蛋，不適合其過敏體質者食用。\n洗選蛋場：啟信實業有限公司\n洗選場址：彰化縣永靖鄉永社路9巷18號\n來源牧場：詳見蛋身噴印溯源碼\n溯源碼查詢平台》\n啟信實業有限公司\n地址：彰化縣永靖鄉永社路9巷18號\n電話：(04)8223799",
+  "error": null
+ }
+}

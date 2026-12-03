@@ -1,0 +1,752 @@
+{
+ "cookies-easy.jpg": {
+  "total": 18.8,
+  "main": 12.678,
+  "check": "```json\n{\n  \"text\": [\n    \"品名：奶油夾心餅乾\",\n    \"成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑\",\n    \"（碳酸氫鈉）、香料\",\n    \"過敏原資訊：本產品含有小麥、牛奶、大豆製品\",\n    \"營養標示\",\n    \"每一份量 30公克\",\n    \"本包裝含 10份\",\n    \"每份\",\n    \"每100公克\",\n    \"熱量\",\n    \"152大卡\",\n    \"507大卡\",\n    \"蛋白質\",\n    \"2.1公克\",\n    \"7.0公克\",\n    \"脂肪\",\n    \"7.5公克\",\n    \"25.0公克\",\n    \"飽和脂肪\",\n    \"3.2公克\",\n    \"10.7公克\",\n    \"反式脂肪\",\n    \"0公克\",\n    \"0公克\",\n    \"碳水化合物\",\n    \"19.0公克\",\n    \"63.3公克\",\n    \"糖\",\n    \"8.4公克\",\n    \"28.0公克\",\n    \"鈉\",\n    \"95毫克\",\n    \"317毫克\",\n    \"淨重：300公克\",\n    \"有效日期：2027.03.18\",\n    \"保存方式：請置於陰涼乾燥處，避免陽光直射\",\n    \"製造商：大福食品股份有限公司\",\n    \"地址：台中市西屯區工業一路88號\"\n  ],\n  \"dates\": [\n    \"2027.03.18\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"30公克\",\n    \"10份\",\n    \"100公克\",\n    \"152大卡\",\n    \"507大卡\",\n    \"2.1公克\",\n    \"7.0公克\",\n    \"7.5公克\",\n    \"25.0公克\",\n    \"3.2公克\",\n    \"10.7公克\",\n    \"0公克\",\n    \"0公克\",\n    \"19.0公克\",\n    \"63.3公克\",\n    \"8.4公克\",\n    \"28.0公克\",\n    \"95毫克\",\n    \"317毫克\",\n    \"300公克\",\n    \"88號\"\n  ],\n  \"nutrition\": [\n    [\n      \"熱量\",\n      \"152大卡\",\n      \"507大卡\"\n    ],\n    [\n      \"蛋白質\",\n      \"2.1公克\",\n      \"7.0公克\"\n    ],\n    [\n      \"脂肪\",\n      \"7.5公克\",\n      \"25.0公克\"\n    ],\n    [\n      \"飽和脂肪\",\n      \"3.2公克\",\n      \"10.7公克\"\n    ],\n    [\n      \"反式脂肪\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"碳水化合物\",\n      \"19.0公克\",\n      \"63.3公克\"\n    ],\n    [\n      \"糖\",\n      \"8.4公克\",\n      \"28.0公克\"\n    ],\n    [\n      \"鈉\",\n      \"95毫克\",\n      \"317毫克\"\n    ]\n  ]\n}\n```",
+  "main_tokens": 467,
+  "check_tokens": 863,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"cream sandwich cookies\",\n  \"main\": [\n    \"品名：奶油夾心餅乾\"\n  ],\n  \"brand\": \"大福食品股份有限公司\",\n  \"type\": \"奶油夾心餅乾\",\n  \"size\": \"300公克\",\n  \"dates\": \"有效日期：2027.03.18\",\n  \"allergens\": \"過敏原資訊：本產品含有小麥、牛奶、大豆製品\",\n  \"warnings\": \"保存方式：請置於陰涼乾燥處，避免陽光直射\",\n  \"nutrition\": {\n    \"title\": \"營養標示\",\n    \"serving\": [\n      \"每一份量 30公克\",\n      \"本包裝含 10份\"\n    ],\n    \"columns\": [\n      \"每份\",\n      \"每100公克\"\n    ],\n    \"rows\": [\n      [\"熱量\", \"152大卡\", \"507大卡\"],\n      [\"蛋白質\", \"2.1公克\", \"7.0公克\"],\n      [\"脂肪\", \"7.5公克\", \"25.0公克\"],\n      [\"飽和脂肪\", \"3.2公克\", \"10.7公克\"],\n      [\"反式脂肪\", \"0公克\", \"0公克\"],\n      [\"碳水化合物\", \"19.0公克\", \"63.3公克\"],\n      [\"糖\", \"8.4公克\", \"28.0公克\"],\n      [\"鈉\", \"95毫克\", \"317毫克\"]\n    ]\n  },\n  \"other\": [\n    \"成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑（碳酸氫鈉）、香料\",\n    \"淨重：300公克\",\n    \"製造商：大福食品股份有限公司\",\n    \"地址：台中市西屯區工業一路88號\"\n  ]\n}\n```",
+  "reading": {
+   "item": "cream sandwich cookies",
+   "main": [
+    "品名：奶油夾心餅乾"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "大福食品股份有限公司"
+    ],
+    [
+     "Type",
+     "奶油夾心餅乾"
+    ],
+    [
+     "Size",
+     "300公克"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.03.18"
+    ],
+    [
+     "Allergens",
+     "過敏原資訊：本產品含有小麥、牛奶、大豆製品"
+    ],
+    [
+     "Warnings",
+     "保存方式：請置於陰涼乾燥處，避免陽光直射"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑（碳酸氫鈉）、香料",
+    "淨重：300公克",
+    "製造商：大福食品股份有限公司",
+    "地址：台中市西屯區工業一路88號"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 30公克",
+     "本包裝含 10份"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "152大卡",
+      "507大卡"
+     ],
+     [
+      "蛋白質",
+      "2.1公克",
+      "7.0公克"
+     ],
+     [
+      "脂肪",
+      "7.5公克",
+      "25.0公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.2公克",
+      "10.7公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "19.0公克",
+      "63.3公克"
+     ],
+     [
+      "糖",
+      "8.4公克",
+      "28.0公克"
+     ],
+     [
+      "鈉",
+      "95毫克",
+      "317毫克"
+     ]
+    ]
+   }
+  }
+ },
+ "cookies-hard.jpg": {
+  "total": 42.5,
+  "main": 13.662,
+  "check": "```json\n{\n  \"text\": [\n    \"品名：奶油夾心餅乾\",\n    \"成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑\",\n    \"（碳酸氫鈉）、香料\",\n    \"過敏原資訊：本產品含有小麥、牛奶、大豆製品\",\n    \"營養標示\",\n    \"每一份量 30公克\",\n    \"本包裝含 10份\",\n    \"每份\",\n    \"每100公克\",\n    \"熱量\",\n    \"蛋白質\",\n    \"脂肪\",\n    \"飽和脂肪\",\n    \"反式脂肪\",\n    \"碳水化合物\",\n    \"糖\",\n    \"鈉\",\n    \"淨重：300公克\",\n    \"有效日期：2027.03.18\",\n    \"保存方式：請置於陰涼乾燥處、避免陽光直射\",\n    \"製造商：大福食品股份有限公司\",\n    \"地址：台中市西屯區工業一路88號\"\n  ],\n  \"dates\": [\n    \"2027.03.18\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"30公克\",\n    \"10份\",\n    \"100公克\",\n    \"300公克\"\n  ],\n  \"nutrition\": [\n    [\n      \"熱量\",\n      \"152大卡\",\n      \"507大卡\"\n    ],\n    [\n      \"蛋白質\",\n      \"2.1公克\",\n      \"7.0公克\"\n    ],\n    [\n      \"脂肪\",\n      \"7.5公克\",\n      \"25.0公克\"\n    ],\n    [\n      \"飽和脂肪\",\n      \"3.2公克\",\n      \"10.7公克\"\n    ],\n    [\n      \"反式脂肪\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"碳水化合物\",\n      \"19.0公克\",\n      \"63.3公克\"\n    ],\n    [\n      \"糖\",\n      \"8.4公克\",\n      \"28.0公克\"\n    ],\n    [\n      \"鈉\",\n      \"95毫克\",\n      \"317毫克\"\n    ]\n  ]\n}\n```",
+  "main_tokens": 474,
+  "check_tokens": 572,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"cream sandwich biscuits\",\n  \"main\": [\n    \"品名：奶油夾心餅乾\"\n  ],\n  \"brand\": \"大福食品股份有限公司\",\n  \"type\": \"奶油夾心餅乾\",\n  \"size\": \"300公克\",\n  \"dates\": \"有效日期：2027.03.18\",\n  \"allergens\": \"過敏原資訊：本產品含有小麥、牛奶、大豆製品\",\n  \"warnings\": \"保存方式：請置於陰涼乾燥處·避免陽光直射\",\n  \"nutrition\": {\n    \"title\": \"營養標示\",\n    \"serving\": [\n      \"每一份量 30公克\",\n      \"本包裝含 10份\"\n    ],\n    \"columns\": [\n      \"每份\",\n      \"每100公克\"\n    ],\n    \"rows\": [\n      [\"熱量\", \"152大卡\", \"507大卡\"],\n      [\"蛋白質\", \"2.1公克\", \"7.0公克\"],\n      [\"脂肪\", \"7.5公克\", \"25.0公克\"],\n      [\"飽和脂肪\", \"3.2公克\", \"10.7公克\"],\n      [\"反式脂肪\", \"0公克\", \"0公克\"],\n      [\"碳水化合物\", \"19.0公克\", \"63.3公克\"],\n      [\"糖\", \"8.4公克\", \"28.0公克\"],\n      [\"鈉\", \"95毫克\", \"317毫克\"]\n    ]\n  },\n  \"unclear\": \"\",\n  \"other\": [\n    \"成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑（碳酸氫鈉）、香料\",\n    \"淨重：300公克\",\n    \"製造商：大福食品股份有限公司\",\n    \"地址：台中市西屯區工業一路88號\"\n  ]\n}\n```",
+  "reading": {
+   "item": "cream sandwich biscuits",
+   "main": [
+    "品名：奶油夾心餅乾"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "大福食品股份有限公司"
+    ],
+    [
+     "Type",
+     "奶油夾心餅乾"
+    ],
+    [
+     "Size",
+     "300公克"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.03.18"
+    ],
+    [
+     "Allergens",
+     "過敏原資訊：本產品含有小麥、牛奶、大豆製品"
+    ],
+    [
+     "Warnings",
+     "保存方式：請置於陰涼乾燥處·避免陽光直射"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑（碳酸氫鈉）、香料",
+    "淨重：300公克",
+    "製造商：大福食品股份有限公司",
+    "地址：台中市西屯區工業一路88號"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 30公克",
+     "本包裝含 10份"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "152大卡",
+      "507大卡"
+     ],
+     [
+      "蛋白質",
+      "2.1公克",
+      "7.0公克"
+     ],
+     [
+      "脂肪",
+      "7.5公克",
+      "25.0公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.2公克",
+      "10.7公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "19.0公克",
+      "63.3公克"
+     ],
+     [
+      "糖",
+      "8.4公克",
+      "28.0公克"
+     ],
+     [
+      "鈉",
+      "95毫克",
+      "317毫克"
+     ]
+    ]
+   }
+  }
+ },
+ "vitamin-easy.jpg": {
+  "total": 20.6,
+  "main": 10.151,
+  "check": "```json\n{\n  \"text\": [\n    \"維他命C 1000 發泡錠\",\n    \"食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n    \"注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n    \"營養標示\",\n    \"每一份量 1錠 ( 4公克 )\",\n    \"本包裝含 20份\",\n    \"每份\",\n    \"每100公克\",\n    \"熱量\",\n    \"5大卡\",\n    \"125大卡\",\n    \"蛋白質\",\n    \"0公克\",\n    \"0公克\",\n    \"脂肪\",\n    \"0公克\",\n    \"0公克\",\n    \"碳水化合物\",\n    \"1.2公克\",\n    \"30.0公克\",\n    \"糖\",\n    \"0.6公克\",\n    \"15.0公克\",\n    \"鈉\",\n    \"280毫克\",\n    \"7000毫克\",\n    \"維生素C\",\n    \"1000毫克\",\n    \"25000毫克\",\n    \"內容量：20錠\",\n    \"有效日期：2027.08.05\"\n  ],\n  \"dates\": [\n    \"2027.08.05\"\n  ],\n  \"dose\": [\n    \"每日1次，每次1錠，溶於200毫升冷開水中飲用\"\n  ],\n  \"size\": [\n    \"1000\",\n    \"200毫升\",\n    \"1錠\",\n    \"4公克\",\n    \"20份\",\n    \"100公克\",\n    \"5大卡\",\n    \"125大卡\",\n    \"0公克\",\n    \"0公克\",\n    \"0公克\",\n    \"0公克\",\n    \"1.2公克\",\n    \"30.0公克\",\n    \"0.6公克\",\n    \"15.0公克\",\n    \"280毫克\",\n    \"7000毫克\",\n    \"1000毫克\",\n    \"25000毫克\",\n    \"20錠\"\n  ],\n  \"nutrition\": [\n    [\n      \"熱量\",\n      \"5大卡\",\n      \"125大卡\"\n    ],\n    [\n      \"蛋白質\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"脂肪\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"碳水化合物\",\n      \"1.2公克\",\n      \"30.0公克\"\n    ],\n    [\n      \"糖\",\n      \"0.6公克\",\n      \"15.0公克\"\n    ],\n    [\n      \"鈉\",\n      \"280毫克\",\n      \"7000毫克\"\n    ],\n    [\n      \"維生素C\",\n      \"1000毫克\",\n      \"25000毫克\"\n    ]\n  ]\n}\n```",
+  "main_tokens": 439,
+  "check_tokens": 754,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"Vitamin C effervescent tablets\",\n  \"main\": [\n    \"維他命C 1000 發泡錠\"\n  ],\n  \"brand\": \"\",\n  \"type\": \"\",\n  \"size\": \"20錠\",\n  \"dates\": \"有效日期：2027.08.05\",\n  \"dose\": \"每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n  \"allergens\": \"\",\n  \"warnings\": \"孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n  \"nutrition\": {\n    \"title\": \"營養標示\",\n    \"serving\": [\n      \"每一份量 1錠（4公克）\",\n      \"本包裝含 20份\"\n    ],\n    \"columns\": [\n      \"每份\",\n      \"每100公克\"\n    ],\n    \"rows\": [\n      [\"熱量\", \"5大卡\", \"125大卡\"],\n      [\"蛋白質\", \"0公克\", \"0公克\"],\n      [\"脂肪\", \"0公克\", \"0公克\"],\n      [\"碳水化合物\", \"1.2公克\", \"30.0公克\"],\n      [\"糖\", \"0.6公克\", \"15.0公克\"],\n      [\"鈉\", \"280毫克\", \"7000毫克\"],\n      [\"維生素C\", \"1000毫克\", \"25000毫克\"]\n    ]\n  },\n  \"unclear\": \"\",\n  \"other\": [\n    \"食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n    \"注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n    \"內容量：20錠\"\n  ]\n}\n```",
+  "reading": {
+   "item": "Vitamin C effervescent tablets",
+   "main": [
+    "維他命C 1000 發泡錠"
+   ],
+   "facts": [
+    [
+     "Size",
+     "20錠"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.08.05"
+    ],
+    [
+     "Dose",
+     "每日1次，每次1錠，溶於200毫升冷開水中飲用"
+    ],
+    [
+     "Warnings",
+     "孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用",
+    "注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。",
+    "內容量：20錠"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 1錠（4公克）",
+     "本包裝含 20份"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "5大卡",
+      "125大卡"
+     ],
+     [
+      "蛋白質",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.2公克",
+      "30.0公克"
+     ],
+     [
+      "糖",
+      "0.6公克",
+      "15.0公克"
+     ],
+     [
+      "鈉",
+      "280毫克",
+      "7000毫克"
+     ],
+     [
+      "維生素C",
+      "1000毫克",
+      "25000毫克"
+     ]
+    ]
+   }
+  }
+ },
+ "vitamin-hard.jpg": {
+  "total": 32.2,
+  "main": 9.711,
+  "check": "```json\n{\n  \"text\": [\n    \"維他命C 1000 發泡錠\",\n    \"食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n    \"注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n    \"營養標示\",\n    \"每一份量 1錠（4公克）\",\n    \"本包裝含 20份\",\n    \"每份\",\n    \"每100公克\",\n    \"熱量\",\n    \"5大卡\",\n    \"125大卡\",\n    \"蛋白質\",\n    \"0公克\",\n    \"0公克\",\n    \"脂肪\",\n    \"0公克\",\n    \"0公克\",\n    \"碳水化合物\",\n    \"1.2公克\",\n    \"30.0公克\",\n    \"糖\",\n    \"0.6公克\",\n    \"15.0公克\",\n    \"鈉\",\n    \"280毫克\",\n    \"7000毫克\",\n    \"維生素C\",\n    \"1000毫克\",\n    \"25000毫克\",\n    \"內容量：20錠\",\n    \"有效日期：2027.08.05\"\n  ],\n  \"dates\": [\n    \"2027.08.05\"\n  ],\n  \"dose\": [\n    \"每日1次，每次1錠，溶於200毫升冷開水中飲用\"\n  ],\n  \"size\": [\n    \"1000\",\n    \"200毫升\",\n    \"1錠\",\n    \"4公克\",\n    \"20份\",\n    \"5大卡\",\n    \"125大卡\",\n    \"0公克\",\n    \"0公克\",\n    \"0公克\",\n    \"0公克\",\n    \"1.2公克\",\n    \"30.0公克\",\n    \"0.6公克\",\n    \"15.0公克\",\n    \"280毫克\",\n    \"7000毫克\",\n    \"1000毫克\",\n    \"25000毫克\",\n    \"20錠\"\n  ],\n  \"nutrition\": [\n    [\n      \"熱量\",\n      \"5大卡\",\n      \"125大卡\"\n    ],\n    [\n      \"蛋白質\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"脂肪\",\n      \"0公克\",\n      \"0公克\"\n    ],\n    [\n      \"碳水化合物\",\n      \"1.2公克\",\n      \"30.0公克\"\n    ],\n    [\n      \"糖\",\n      \"0.6公克\",\n      \"15.0公克\"\n    ],\n    [\n      \"鈉\",\n      \"280毫克\",\n      \"7000毫克\"\n    ],\n    [\n      \"維生素C\",\n      \"1000毫克\",\n      \"25000毫克\"\n    ]\n  ]\n}\n```",
+  "main_tokens": 419,
+  "check_tokens": 744,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"Vitamin C tablets\",\n  \"main\": [\n    \"維他命C 1000 發泡錠\"\n  ],\n  \"type\": \"發泡錠\",\n  \"size\": \"20錠\",\n  \"dates\": \"有效日期：2027.08.05\",\n  \"dose\": \"每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n  \"warnings\": \"孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n  \"nutrition\": {\n    \"title\": \"營養標示\",\n    \"serving\": [\n      \"每一份量 1錠（4公克）\",\n      \"本包裝含 20份\"\n    ],\n    \"columns\": [\n      \"每份\",\n      \"每100公克\"\n    ],\n    \"rows\": [\n      [\"熱量\", \"5大卡\", \"125大卡\"],\n      [\"蛋白質\", \"0公克\", \"0公克\"],\n      [\"脂肪\", \"0公克\", \"0公克\"],\n      [\"碳水化合物\", \"1.2公克\", \"30.0公克\"],\n      [\"糖\", \"0.6公克\", \"15.0公克\"],\n      [\"鈉\", \"280毫克\", \"7000毫克\"],\n      [\"維生素C\", \"1000毫克\", \"25000毫克\"]\n    ]\n  },\n  \"other\": [\n    \"食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用\",\n    \"注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。\",\n    \"內容量：20錠\"\n  ]\n}\n```",
+  "reading": {
+   "item": "Vitamin C tablets",
+   "main": [
+    "維他命C 1000 發泡錠"
+   ],
+   "facts": [
+    [
+     "Type",
+     "發泡錠"
+    ],
+    [
+     "Size",
+     "20錠"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.08.05"
+    ],
+    [
+     "Dose",
+     "每日1次，每次1錠，溶於200毫升冷開水中飲用"
+    ],
+    [
+     "Warnings",
+     "孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用",
+    "注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。",
+    "內容量：20錠"
+   ],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 1錠（4公克）",
+     "本包裝含 20份"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "5大卡",
+      "125大卡"
+     ],
+     [
+      "蛋白質",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.2公克",
+      "30.0公克"
+     ],
+     [
+      "糖",
+      "0.6公克",
+      "15.0公克"
+     ],
+     [
+      "鈉",
+      "280毫克",
+      "7000毫克"
+     ],
+     [
+      "維生素C",
+      "1000毫克",
+      "25000毫克"
+     ]
+    ]
+   }
+  }
+ },
+ "granola-easy.jpg": {
+  "total": 50.2,
+  "main": 45.561,
+  "check": "```json\n{\n  \"text\": [\n    \"Oat Crunch Granola\",\n    \"Nutrition Facts\",\n    \"Serving size 1/2 cup (45g)\",\n    \"Servings per container about 8\",\n    \"Amount per serving\",\n    \"% Daily Value\",\n    \"Calories\",\n    \"190\",\n    \"Total Fat\",\n    \"6g\",\n    \"8%\",\n    \"Saturated Fat\",\n    \"1g\",\n    \"5%\",\n    \"Trans Fat\",\n    \"0g\",\n    \"Cholesterol\",\n    \"0mg\",\n    \"0%\",\n    \"Sodium\",\n    \"85mg\",\n    \"4%\",\n    \"Total Carbohydrate\",\n    \"31g\",\n    \"11%\",\n    \"Dietary Fiber\",\n    \"4g\",\n    \"14%\",\n    \"Total Sugars\",\n    \"9g\",\n    \"Includes 7g Added Sugars\",\n    \"14%\",\n    \"Protein\",\n    \"5g\",\n    \"INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS,\",\n    \"HONEY, SEA SALT, NATURAL FLAVOR.\",\n    \"CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.\",\n    \"BEST BY: 09 JUN 2027\",\n    \"Net Wt 12 oz (340g)\"\n  ],\n  \"dates\": [\n    \"09 JUN 2027\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"1/2 cup (45g)\",\n    \"12 oz (340g)\"\n  ],\n  \"nutrition\": [\n    [\n      \"Calories\",\n      \"190\",\n      \"\"\n    ],\n    [\n      \"Total Fat\",\n      \"6g\",\n      \"8%\"\n    ],\n    [\n      \"Saturated Fat\",\n      \"1g\",\n      \"5%\"\n    ],\n    [\n      \"Trans Fat\",\n      \"0g\",\n      \"\"\n    ],\n    [\n      \"Cholesterol\",\n      \"0mg\",\n      \"0%\"\n    ],\n    [\n      \"Sodium\",\n      \"85mg\",\n      \"4%\"\n    ],\n    [\n      \"Total Carbohydrate\",\n      \"31g\",\n      \"11%\"\n    ],\n    [\n      \"Dietary Fiber\",\n      \"4g\",\n      \"14%\"\n    ],\n    [\n      \"Total Sugars\",\n      \"9g\",\n      \"\"\n    ],\n    [\n      \"Includes 7g Added Sugars\",\n      \"\",\n      \"14%\"\n    ],\n    [\n      \"Protein\",\n      \"5g\",\n      \"\"\n    ]\n  ]\n}\n```",
+  "main_tokens": 510,
+  "check_tokens": 678,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"granola\",\n  \"main\": [\n    \"Oat Crunch Granola\"\n  ],\n  \"size\": \"12 oz (340g)\",\n  \"dates\": \"BEST BY: 09 JUN 2027\",\n  \"allergens\": \"CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.\",\n  \"nutrition\": {\n    \"title\": \"Nutrition Facts\",\n    \"serving\": [\n      \"Serving size 1/2 cup (45g)\",\n      \"Servings per container about 8\"\n    ],\n    \"columns\": [\n      \"Amount per serving\",\n      \"% Daily Value\"\n    ],\n    \"rows\": [\n      [\n        \"Calories\",\n        \"190\",\n        \"?\"\n      ],\n      [\n        \"Total Fat\",\n        \"6g\",\n        \"8%\"\n      ],\n      [\n        \"Saturated Fat\",\n        \"1g\",\n        \"5%\"\n      ],\n      [\n        \"Trans Fat\",\n        \"0g\",\n        \"?\"\n      ],\n      [\n        \"Cholesterol\",\n        \"0mg\",\n        \"0%\"\n      ],\n      [\n        \"Sodium\",\n        \"85mg\",\n        \"4%\"\n      ],\n      [\n        \"Total Carbohydrate\",\n        \"31g\",\n        \"11%\"\n      ],\n      [\n        \"Dietary Fiber\",\n        \"4g\",\n        \"14%\"\n      ],\n      [\n        \"Total Sugars\",\n        \"9g\",\n        \"?\"\n      ],\n      [\n        \"Includes 7g Added Sugars\",\n        \"?\",\n        \"14%\"\n      ],\n      [\n        \"Protein\",\n        \"5g\",\n        \"?\"\n      ]\n    ]\n  },\n  \"other\": [\n    \"INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS, HONEY, SEA SALT, NATURAL FLAVOR.\",\n    \"Net Wt 12 oz (340g)\"\n  ]\n}\n```",
+  "reading": {
+   "item": "granola",
+   "main": [
+    "Oat Crunch Granola"
+   ],
+   "facts": [
+    [
+     "Size",
+     "12 oz (340g)"
+    ],
+    [
+     "Dates",
+     "BEST BY: 09 JUN 2027"
+    ],
+    [
+     "Allergens",
+     "CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK."
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?.",
+   "other": [
+    "INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS, HONEY, SEA SALT, NATURAL FLAVOR.",
+    "Net Wt 12 oz (340g)"
+   ],
+   "nutrition": {
+    "title": "Nutrition Facts",
+    "serving": [
+     "Serving size 1/2 cup (45g)",
+     "Servings per container about 8"
+    ],
+    "columns": [
+     "Amount per serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "190",
+      "?"
+     ],
+     [
+      "Total Fat",
+      "6g",
+      "8%"
+     ],
+     [
+      "Saturated Fat",
+      "1g",
+      "5%"
+     ],
+     [
+      "Trans Fat",
+      "0g",
+      "?"
+     ],
+     [
+      "Cholesterol",
+      "0mg",
+      "0%"
+     ],
+     [
+      "Sodium",
+      "85mg",
+      "4%"
+     ],
+     [
+      "Total Carbohydrate",
+      "31g",
+      "11%"
+     ],
+     [
+      "Dietary Fiber",
+      "4g",
+      "14%"
+     ],
+     [
+      "Total Sugars",
+      "9g",
+      "?"
+     ],
+     [
+      "Includes 7g Added Sugars",
+      "?",
+      "14%"
+     ],
+     [
+      "Protein",
+      "5g",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "granola-hard.jpg": {
+  "total": 18.1,
+  "check": "```json\n{\n  \"text\": [\n    \"Oat Crunch Granola\",\n    \"Nutrition Facts\",\n    \"Serving size 1/2 cup (45g)\",\n    \"Servings per container about 8\",\n    \"Amount per serving\",\n    \"% Daily Value\",\n    \"Calories\",\n    \"190\",\n    \"Total Fat\",\n    \"6g\",\n    \"8%\",\n    \"Saturated Fat\",\n    \"1g\",\n    \"5%\",\n    \"Trans Fat\",\n    \"0g\",\n    \"Cholesterol\",\n    \"0mg\",\n    \"0%\",\n    \"Sodium\",\n    \"85mg\",\n    \"4%\",\n    \"Total Carbohydrate\",\n    \"31g\",\n    \"11%\",\n    \"Dietary Fiber\",\n    \"4g\",\n    \"14%\",\n    \"Total Sugars\",\n    \"9g\",\n    \"Includes 7g Added Sugars\",\n    \"14%\",\n    \"Protein\",\n    \"5g\",\n    \"INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS,\",\n    \"HONEY, SEA SALT, NATURAL FLAVOR.\",\n    \"CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.\",\n    \"BEST BY: 09 JUN 2027\",\n    \"Net Wt 12 oz (340g)\"\n  ],\n  \"dates\": [\n    \"09 JUN 2027\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"1/2 cup (45g)\",\n    \"12 oz (340g)\"\n  ],\n  \"nutrition\": [\n    [\n      \"Calories\",\n      \"190\",\n      \"\"\n    ],\n    [\n      \"Total Fat\",\n      \"6g\",\n      \"8%\"\n    ],\n    [\n      \"Saturated Fat\",\n      \"1g\",\n      \"5%\"\n    ],\n    [\n      \"Trans Fat\",\n      \"0g\",\n      \"\"\n    ],\n    [\n      \"Cholesterol\",\n      \"0mg\",\n      \"0%\"\n    ],\n    [\n      \"Sodium\",\n      \"85mg\",\n      \"4%\"\n    ],\n    [\n      \"Total Carbohydrate\",\n      \"31g\",\n      \"11%\"\n    ],\n    [\n      \"Dietary Fiber\",\n      \"4g\",\n      \"14%\"\n    ],\n    [\n      \"Total Sugars\",\n      \"9g\",\n      \"\"\n    ],\n    [\n      \"Includes 7g Added Sugars\",\n      \"\",\n      \"14%\"\n    ],\n    [\n      \"Protein\",\n      \"5g\",\n      \"\"\n    ]\n  ]\n}\n```",
+  "main": 17.846,
+  "main_tokens": 509,
+  "check_tokens": 678,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"granola\",\n  \"main\": [\n    \"Oat Crunch Granola\"\n  ],\n  \"size\": \"12 oz (340g)\",\n  \"dates\": \"BEST BY: 09 JUN 2027\",\n  \"allergens\": \"CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.\",\n  \"nutrition\": {\n    \"title\": \"Nutrition Facts\",\n    \"serving\": [\n      \"Serving size 1/2 cup (45g)\",\n      \"Servings per container about 8\"\n    ],\n    \"columns\": [\n      \"Amount per serving\",\n      \"% Daily Value\"\n    ],\n    \"rows\": [\n      [\n        \"Calories\",\n        \"190\",\n        \"\"\n      ],\n      [\n        \"Total Fat\",\n        \"6g\",\n        \"8%\"\n      ],\n      [\n        \"Saturated Fat\",\n        \"1g\",\n        \"5%\"\n      ],\n      [\n        \"Trans Fat\",\n        \"0g\",\n        \"\"\n      ],\n      [\n        \"Cholesterol\",\n        \"0mg\",\n        \"0%\"\n      ],\n      [\n        \"Sodium\",\n        \"85mg\",\n        \"4%\"\n      ],\n      [\n        \"Total Carbohydrate\",\n        \"31g\",\n        \"11%\"\n      ],\n      [\n        \"Dietary Fiber\",\n        \"4g\",\n        \"14%\"\n      ],\n      [\n        \"Total Sugars\",\n        \"9g\",\n        \"\"\n      ],\n      [\n        \"Includes 7g Added Sugars\",\n        \"\",\n        \"14%\"\n      ],\n      [\n        \"Protein\",\n        \"5g\",\n        \"\"\n      ]\n    ]\n  },\n  \"other\": [\n    \"INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS, HONEY, SEA SALT, NATURAL FLAVOR.\",\n    \"Net Wt 12 oz (340g)\"\n  ]\n}\n```",
+  "reading": {
+   "item": "granola",
+   "main": [
+    "Oat Crunch Granola"
+   ],
+   "facts": [
+    [
+     "Size",
+     "12 oz (340g)"
+    ],
+    [
+     "Dates",
+     "BEST BY: 09 JUN 2027"
+    ],
+    [
+     "Allergens",
+     "CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK."
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS, HONEY, SEA SALT, NATURAL FLAVOR.",
+    "Net Wt 12 oz (340g)"
+   ],
+   "nutrition": {
+    "title": "Nutrition Facts",
+    "serving": [
+     "Serving size 1/2 cup (45g)",
+     "Servings per container about 8"
+    ],
+    "columns": [
+     "Amount per serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "190",
+      ""
+     ],
+     [
+      "Total Fat",
+      "6g",
+      "8%"
+     ],
+     [
+      "Saturated Fat",
+      "1g",
+      "5%"
+     ],
+     [
+      "Trans Fat",
+      "0g",
+      ""
+     ],
+     [
+      "Cholesterol",
+      "0mg",
+      "0%"
+     ],
+     [
+      "Sodium",
+      "85mg",
+      "4%"
+     ],
+     [
+      "Total Carbohydrate",
+      "31g",
+      "11%"
+     ],
+     [
+      "Dietary Fiber",
+      "4g",
+      "14%"
+     ],
+     [
+      "Total Sugars",
+      "9g",
+      ""
+     ],
+     [
+      "Includes 7g Added Sugars",
+      "",
+      "14%"
+     ],
+     [
+      "Protein",
+      "5g",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "yogurt.jpg": {
+  "total": 4.9,
+  "main": 4.492,
+  "check": "```json\n{\n  \"text\": [\n    \"FreshDelight\",\n    \"福樂\",\n    \"頂級\",\n    \"希臘式優酪\",\n    \"Greek style yogurt\",\n    \"每杯\",\n    \"蛋白質\",\n    \"27g*\",\n    \"無加糖\",\n    \"無加膠\",\n    \"*每杯係指500 g\"\n  ],\n  \"dates\": [\n    \"2026.12.16\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"500 g\"\n  ],\n  \"nutrition\": []\n}\n```",
+  "main_tokens": 157,
+  "check_tokens": 147,
+  "late": null,
+  "answer": "{\n  \"item\": \"Greek style yogurt\",\n  \"main\": [\n    \"頂級希臘式優酪\",\n    \"Greek style yogurt\"\n  ],\n  \"brand\": \"福樂\",\n  \"type\": \"無加糖\",\n  \"size\": \"500 g\",\n  \"dates\": \"2026.12.16\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"I cannot read the small number under the date.\",\n  \"other\": [\n    \"每杯 蛋白質 27g*\",\n    \"無加膠\",\n    \"*每杯係指500 g\"\n  ]\n}",
+  "reading": {
+   "item": "Greek style yogurt",
+   "main": [
+    "頂級希臘式優酪",
+    "Greek style yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "福樂"
+    ],
+    [
+     "Type",
+     "無加糖"
+    ],
+    [
+     "Size",
+     "500 g"
+    ],
+    [
+     "Dates",
+     "2026.12.16"
+    ]
+   ],
+   "unclear": "I cannot read the small number under the date.",
+   "other": [
+    "每杯 蛋白質 27g*",
+    "無加膠",
+    "*每杯係指500 g"
+   ]
+  }
+ },
+ "bread1.jpg": {
+  "total": 40.0,
+  "main": 36.888,
+  "check": "```json\n{\n  \"text\": [\n    \"i_白吐司半條\",\n    \"麵粉、水、上白糖、紐西蘭進口奶油、\",\n    \"奶粉、豆泥(非基改)、酵母、鹽。\",\n    \"當日未食用完畢，請冷藏保存。\",\n    \"原產地\",\n    \"製造日期\",\n    \"有效日期\",\n    \"台灣\",\n    \"數量/重量(g)\",\n    \"單價(元/100g)\",\n    \"售價(元)\",\n    \"23\",\n    \"烘焙\",\n    \"48.0\",\n    \"48\",\n    \"限 時 折 扣\",\n    \"方型白吐司半條-HS\",\n    \"原價\",\n    \"8折\",\n    \"折扣後\",\n    \"48\",\n    \"38\",\n    \"此售價不再參與其他促銷活動\",\n    \"8824230001130191000382611251\",\n    \"台北市北投區大業路136號5樓 客服專線:0809-001-365\"\n  ],\n  \"dates\": [\n    \"2026.11.23\",\n    \"2026.11.25\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"48.0\"\n  ],\n  \"nutrition\": []\n}\n```",
+  "main_tokens": 323,
+  "check_tokens": 348,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"white bread\",\n  \"main\": [\n    \"i_白吐司半條\",\n    \"方型白吐司半條-HS\"\n  ],\n  \"brand\": \"i_\",\n  \"type\": \"白吐司半條\",\n  \"size\": \"480\",\n  \"dates\": \"製造日期 2026.11.23 有效日期 2026.11.25\",\n  \"allergens\": \"麵粉、水、上白糖、紐西蘭進口奶油、奶粉、豆泥(非基改)、酵母、鹽。\",\n  \"warnings\": \"當日未食用完畢，請冷藏保存。\",\n  \"other\": [\n    \"原產地 台灣\",\n    \"數量/重量(g) 單價(元/100g) 售價(元) 23 烘焙\",\n    \"48.0 48\",\n    \"限時折扣\",\n    \"原價 48 8折 折扣後 38\",\n    \"此售價不再參與其他促銷活動\",\n    \"8824230001130191000382611251\",\n    \"台北市北投區大業路136號5樓 客服專線:0809-001-365\"\n  ]\n}\n```",
+  "reading": {
+   "item": "white bread",
+   "main": [
+    "i_白吐司半條",
+    "方型白吐司半條-HS"
+   ],
+   "facts": [
+    [
+     "Type",
+     "白吐司半條"
+    ],
+    [
+     "Dates",
+     "製造日期 2026.11.23 有效日期 2026.11.25"
+    ],
+    [
+     "Allergens",
+     "麵粉、水、上白糖、紐西蘭進口奶油、奶粉、豆泥(非基改)、酵母、鹽。"
+    ],
+    [
+     "Warnings",
+     "當日未食用完畢，請冷藏保存。"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "原產地 台灣",
+    "數量/重量(g) 單價(元/100g) 售價(元) 23 烘焙",
+    "48.0 48",
+    "限時折扣",
+    "原價 48 8折 折扣後 38",
+    "此售價不再參與其他促銷活動",
+    "8824230001130191000382611251",
+    "台北市北投區大業路136號5樓 客服專線:0809-001-365"
+   ]
+  }
+ },
+ "batteries.jpg": {
+  "total": 11.5,
+  "main": 9.359,
+  "check": "```json\n{\n  \"text\": [\n    \"AAA 12\",\n    \"SUPER SAVER PACK\",\n    \"Energizer\",\n    \"MAX®\",\n    \"INCLUDES RECYCLED MATERIALS\",\n    \"10 YEAR SHELF LIFE\",\n    \"Energizer\",\n    \"12-2035\",\n    \"Energizer\",\n    \"ALKALINE BATTERY\",\n    \"PILE ALCALINE\",\n    \"AAA\",\n    \"SIZE FORMAT\",\n    \"E92 LR03 AM4 1.5V\",\n    \"12-2035\",\n    \"Energizer\",\n    \"MAX®\",\n    \"0725VB\",\n    \"Energizer\",\n    \"MAX®\",\n    \"0725VB\",\n    \"Energizer\",\n    \"12-2035\",\n    \"Energizer\",\n    \"ALKALINE BATTERY\",\n    \"PILE ALCALINE\",\n    \"AAA\",\n    \"SIZE FORMAT\",\n    \"E92 LR03 AM4 1.5V\",\n    \"12-2035\",\n    \"04-2051\",\n    \"SUPER SAVER PACK\",\n    \"STEEL UP TO 10% RECYCLED\",\n    \"ALKALINE BATTERIES • USE BY: SEE BATTERY\",\n    \"البطاريات القلوية • تاريخ الانتهاء: نظر إلى البطارية\"\n  ],\n  \"dates\": [\n    \"12-2035\",\n    \"04-2051\"\n  ],\n  \"dose\": [],\n  \"size\": [\n    \"AAA 12\",\n    \"12\",\n    \"10 YEAR\",\n    \"1.5V\"\n  ],\n  \"nutrition\": []\n}\n```",
+  "main_tokens": 258,
+  "check_tokens": 431,
+  "late": null,
+  "answer": "```json\n{\n  \"item\": \"batteries\",\n  \"main\": [\n    \"AAA 12\",\n    \"Energizer\",\n    \"MAX\"\n  ],\n  \"brand\": \"Energizer\",\n  \"type\": \"ALKALINE BATTERY\",\n  \"size\": \"12\",\n  \"dates\": \"12-2035\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"Some small text on the batteries is hard to read.\",\n  \"other\": [\n    \"SUPER SAVER PACK\",\n    \"INCLUDES RECYCLED MATERIALS\",\n    \"10 YEAR SHELF LIFE\",\n    \"SIZE FORMAT E92 LR03 AM4 1.5V\",\n    \"AAA\",\n    \"PILE ALCALINE\",\n    \"0725VB\",\n    \"STEEL UP TO 10% RECYCLED\",\n    \"ALKALINE BATTERIES • USE BY: SEE BATTERY\",\n    \"البطاريات القلوية • تاريخ الانتهاء: نظر إلى البطارية\"\n  ]\n}\n```",
+  "reading": {
+   "item": "batteries",
+   "main": [
+    "AAA 12",
+    "Energizer",
+    "MAX"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Energizer"
+    ],
+    [
+     "Type",
+     "ALKALINE BATTERY"
+    ],
+    [
+     "Dates",
+     "12-2035"
+    ]
+   ],
+   "unclear": "Some small text on the batteries is hard to read.",
+   "other": [
+    "SUPER SAVER PACK",
+    "INCLUDES RECYCLED MATERIALS",
+    "10 YEAR SHELF LIFE",
+    "SIZE FORMAT E92 LR03 AM4 1.5V",
+    "AAA",
+    "PILE ALCALINE",
+    "0725VB",
+    "STEEL UP TO 10% RECYCLED",
+    "ALKALINE BATTERIES • USE BY: SEE BATTERY",
+    "البطاريات القلوية • تاريخ الانتهاء: نظر إلى البطارية"
+   ]
+  }
+ },
+ "toothpaste1.jpg": {
+  "total": 14.4,
+  "main": 5.458,
+  "check": "```json\n{\n  \"text\": [\n    \"高露潔\",\n    \"Colgate®\",\n    \"含氟牙膏\",\n    \"抗敏專家\",\n    \"1分鐘抗敏**\",\n    \"抗敏+護齦\",\n    \"2重防護\",\n    \"胺基酸+雙鋅\",\n    \"110公克\",\n    \"速效胺基酸\",\n    \"110公克\",\n    \"牙齦護理\",\n    \"進階抗敏\",\n    \"1分鐘抗敏+持久保護*\",\n    \"推薦中重度牙敏感\",\n    \"*配合正確刷牙習慣並按包裝說明使用\"\n  ],\n  \"dates\": [],\n  \"dose\": [],\n  \"size\": [\n    \"110公克\",\n    \"110公克\"\n  ],\n  \"nutrition\": []\n}\n```",
+  "main_tokens": 130,
+  "check_tokens": 204,
+  "late": null,
+  "answer": "{\n  \"item\": \"toothpaste\",\n  \"main\": [\n    \"高露潔\",\n    \"Colgate\",\n    \"抗敏專家\"\n  ],\n  \"brand\": \"高露潔 Colgate\",\n  \"type\": \"含氟牙膏\",\n  \"size\": \"110公克\",\n  \"other\": [\n    \"1分鐘抗敏**\",\n    \"牙齦護理\",\n    \"速效胺基酸\"\n  ],\n  \"unclear\": \"There is no date or nutrition table on the box.\"\n}",
+  "reading": {
+   "item": "toothpaste",
+   "main": [
+    "高露潔",
+    "Colgate",
+    "抗敏專家"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "高露潔 Colgate"
+    ],
+    [
+     "Type",
+     "含氟牙膏"
+    ],
+    [
+     "Size",
+     "110公克"
+    ]
+   ],
+   "unclear": "There is no date or nutrition table on the box.",
+   "other": [
+    "1分鐘抗敏**",
+    "牙齦護理",
+    "速效胺基酸"
+   ]
+  }
+ }
+}

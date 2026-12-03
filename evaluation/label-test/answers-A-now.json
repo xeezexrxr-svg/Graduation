@@ -1,0 +1,579 @@
+{
+ "milk.jpg": {
+  "set": "truth.json",
+  "seconds": 10.2,
+  "score": "7/8",
+  "missed": [
+   "有效日期"
+  ],
+  "neurons": 192.46817016601562,
+  "reading": {
+   "item": "low-fat milk",
+   "main": [
+    "福樂",
+    "鈣多多",
+    "低脂牛乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight"
+    ],
+    [
+     "Type",
+     "乳飲品"
+    ]
+   ],
+   "unclear": "The expiry date on the top is cut off and not fully readable.",
+   "other": [
+    "補鈣金字塔",
+    "Vit D 增進鈣吸收",
+    "Vit D",
+    "牛奶鈣",
+    "鎂",
+    "鋅"
+   ]
+  },
+  "answer": "{\"item\":\"low-fat milk\",\"main\":[\"福樂\",\"鈣多多\",\"低脂牛乳\"],\"brand\":\"FreshDelight\",\"type\":\"乳飲品\",\"dates\":\"\",\"unclear\":\"The expiry date on the top is cut off and not fully readable.\",\"other\":[\"補鈣金字塔\",\"Vit D 增進鈣吸收\",\"Vit D\",\"牛奶鈣\",\"鎂\",\"鋅\"]}",
+  "check": "{\"dates\":[\"2024\"],\"dose\":[\"\"],\"size\":[\"\"]}",
+  "error": null
+ },
+ "toothpaste1.jpg": {
+  "set": "truth.json",
+  "seconds": 12.7,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 203.52273559570312,
+  "reading": {
+   "item": "toothpaste",
+   "main": [
+    "抗敏專家",
+    "Colgate",
+    "1分鐘抗敏"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "高露潔 Colgate"
+    ],
+    [
+     "Type",
+     "含氟牙膏"
+    ],
+    [
+     "Size",
+     "110公克"
+    ]
+   ],
+   "unclear": "the small note marked with two stars is not readable",
+   "other": [
+    "速效胺基酸",
+    "牙齦護理"
+   ]
+  },
+  "answer": "{\"item\":\"toothpaste\",\"main\":[\"抗敏專家\",\"Colgate\",\"1分鐘抗敏\"],\"brand\":\"高露潔 Colgate\",\"type\":\"含氟牙膏\",\"size\":\"110公克\",\"other\":[\"速效胺基酸\",\"牙齦護理\"],\"unclear\":\"the small note marked with two stars is not readable\"}",
+  "check": "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"110公克\",\"110公克\"]}",
+  "error": null
+ },
+ "cereal.jpg": {
+  "set": "truth.json",
+  "seconds": 22.1,
+  "score": "7/8",
+  "missed": [
+   "Nestle"
+  ],
+  "neurons": 300.39544677734375,
+  "reading": {
+   "item": "cereal",
+   "main": [
+    "KOKO KRUNCH",
+    "可可脆片"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "雀巢 Nestlé"
+    ],
+    [
+     "Size",
+     "NET WEIGHT 淨重 330 g (克/公克)"
+    ]
+   ],
+   "unclear": "The list of vitamins at the bottom right is cut off by the edge of the box.",
+   "other": [
+    "Whole Grain* Guaranteed",
+    "無添加人工色素 No Artificial Colours",
+    "全穀*營養好 含膳食纖維",
+    "多種維生素* 高鈣",
+    "*本產品部分原料使用全穀小麥",
+    "建議食用方式 serving suggestion",
+    "(香港) 每食用分量 30克",
+    "(台灣) 每份 30公克",
+    "能量 108千卡",
+    "能量 112千卡"
+   ]
+  },
+  "answer": "{\"item\":\"cereal\",\"main\":[\"KOKO KRUNCH\",\"可可脆片\"],\"brand\":\"雀巢 Nestlé\",\"size\":\"NET WEIGHT 淨重 330 g (克/公克)\",\"other\":[\"Whole Grain* Guaranteed\",\"無添加人工色素 No Artificial Colours\",\"全穀*營養好 含膳食纖維\",\"多種維生素* 高鈣\",\"*本產品部分原料使用全穀小麥\",\"建議食用方式 serving suggestion\",\"(香港) 每食用分量 30克\",\"(台灣) 每份 30公克\",\"能量 108千卡\",\"能量 112千卡\"],\"unclear\":\"The list of vitamins at the bottom right is cut off by the edge of the box.\"}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"330g\"]}",
+  "error": null
+ },
+ "noodles.jpg": {
+  "set": "truth.json",
+  "seconds": 15.4,
+  "score": "6/8",
+  "missed": [
+   "PASTE FLAVOR",
+   "07.15"
+  ],
+  "neurons": 234.35906982421875,
+  "reading": {
+   "item": "noodle soup",
+   "main": [
+    "ANSUNG Noodle Soup",
+    "安城湯麵"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "ANSUNG"
+    ],
+    [
+     "Type",
+     "Noodle Soup"
+    ]
+   ],
+   "unclear": "a date on the left side is partly cut off so I could not read all of it",
+   "other": [
+    "안성탕면",
+    "MILD SPICY",
+    "SOYBEAN",
+    "TASTE FLAVOR",
+    "A 2314"
+   ]
+  },
+  "answer": "{\"item\":\"noodle soup\",\"main\":[\"ANSUNG Noodle Soup\",\"安城湯麵\"],\"brand\":\"ANSUNG\",\"type\":\"Noodle Soup\",\"dates\":\"\",\"unclear\":\"a date on the left side is partly cut off so I could not read all of it\",\"other\":[\"안성탕면\",\"MILD SPICY\",\"SOYBEAN\",\"TASTE FLAVOR\",\"A 2314\"]}",
+  "check": "{\"dates\":[\"07.15\"],\"dose\":[\"\"],\"size\":[\"124g\",\"125g\"]}",
+  "error": null
+ },
+ "batteries.jpg": {
+  "set": "truth.json",
+  "seconds": 17.3,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 312.6136169433594,
+  "reading": {
+   "item": "AAA batteries",
+   "main": [
+    "Energizer",
+    "MAX",
+    "AAA 12"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Energizer"
+    ],
+    [
+     "Type",
+     "AAA alkaline batteries"
+    ],
+    [
+     "Size",
+     "12"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. some small words on the batteries and at the bottom are too tiny to read",
+   "other": [
+    "SUPER SAVER PACK",
+    "10 YEAR SHELF LIFE",
+    "INCLUDES RECYCLED MATERIALS",
+    "1.5V",
+    "AAA",
+    "SIZE 10084L (LR3) AM3",
+    "ALKALINE BATTERY",
+    "PILE ALCALINE",
+    "12-2035",
+    "0725SWB",
+    "USE BY: SEE BATTERY"
+   ]
+  },
+  "answer": "{\"item\":\"AAA batteries\",\"main\":[\"Energizer\",\"MAX\",\"AAA 12\"],\"brand\":\"Energizer\",\"type\":\"AAA alkaline batteries\",\"size\":\"12\",\"dates\":\"USE BY: 12-2035\",\"other\":[\"SUPER SAVER PACK\",\"10 YEAR SHELF LIFE\",\"INCLUDES RECYCLED MATERIALS\",\"1.5V\",\"AAA\",\"SIZE 10084L (LR3) AM3\",\"ALKALINE BATTERY\",\"PILE ALCALINE\",\"12-2035\",\"0725SWB\",\"USE BY: SEE BATTERY\"],\"unclear\":\"some small words on the batteries and at the bottom are too tiny to read\"}",
+  "check": "{\"dates\":[\"10 YEAR SHELF LIFE\"],\"dose\":[\"\"],\"size\":[\"12\",\"AAA\",\"10\"]}",
+  "error": null
+ },
+ "yogurt.jpg": {
+  "set": "truth-new.json",
+  "seconds": 18.5,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 289.9227294921875,
+  "reading": {
+   "item": "yogurt",
+   "main": [
+    "頂級 希臘式優酪",
+    "Greek style yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "福樂 Fresh Delight"
+    ],
+    [
+     "Type",
+     "Greek style yogurt"
+    ],
+    [
+     "Size",
+     "500 g"
+    ]
+   ],
+   "unclear": "I could not read the date for sure. Check it yourself. The small print at the bottom of the label is too blurry to read.",
+   "other": [
+    "無加糖",
+    "無加膠",
+    "每杯 蛋白質 27g",
+    "079141606512"
+   ]
+  },
+  "answer": "{\n  \"item\": \"yogurt\",\n  \"main\": [\"頂級 希臘式優酪\", \"Greek style yogurt\"],\n  \"brand\": \"福樂 Fresh Delight\",\n  \"type\": \"Greek style yogurt\",\n  \"size\": \"500 g\",\n  \"dates\": \"2025.12.16\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"The small print at the bottom of the label is too blurry to read.\",\n  \"other\": [\"無加糖\", \"無加膠\", \"每杯 蛋白質 27g\", \"079141606512\"]\n}",
+  "check": "{\"dates\":[\"2026.12.16\"],\"dose\":[\"\"],\"size\":[\"500g\"]}",
+  "error": null
+ },
+ "chips.jpg": {
+  "set": "truth-new.json",
+  "seconds": 14.1,
+  "score": "7/8",
+  "missed": [
+   "85g"
+  ],
+  "neurons": 269.8500061035156,
+  "reading": {
+   "item": "potato chips",
+   "main": [
+    "Lay's 樂事",
+    "波樂厚切",
+    "香烤肋排口味"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Lay's 樂事"
+    ],
+    [
+     "Type",
+     "馬鈴薯"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "最美味",
+    "馬鈴薯",
+    "40倍好風味保證",
+    "嚴選馬鈴薯",
+    "100%原切",
+    "TM"
+   ]
+  },
+  "answer": "{\"item\":\"potato chips\",\"main\":[\"Lay's 樂事\",\"波樂厚切\",\"香烤肋排口味\"],\"brand\":\"Lay's 樂事\",\"type\":\"馬鈴薯\",\"other\":[\"最美味\",\"馬鈴薯\",\"40倍好風味保證\",\"嚴選馬鈴薯\",\"100%原切\",\"TM\"]}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"85g\",\"95g\"]}",
+  "error": null
+ },
+ "chocolate.jpg": {
+  "set": "truth-new.json",
+  "seconds": 63.8,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 257.3409118652344,
+  "reading": {
+   "item": "chocolate bar",
+   "main": [
+    "HERSHEY'S",
+    "COOKIES 'N' CREME",
+    "쿠키 앤 크림"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HERSHEY'S"
+    ],
+    [
+     "Size",
+     "90 g"
+    ]
+   ],
+   "unclear": "some small text on the side edge is cut off",
+   "other": [
+    "SINCE 1894",
+    "이미지 사진",
+    "허쉬 쿠키 앤 크림",
+    "90 g(470 kcal) / 화이트크림 81 %, 쿠키 19 %"
+   ]
+  },
+  "answer": "{\"item\":\"chocolate bar\",\"main\":[\"HERSHEY'S\",\"COOKIES 'N' CREME\",\"쿠키 앤 크림\"],\"brand\":\"HERSHEY'S\",\"size\":\"90 g\",\"unclear\":\"some small text on the side edge is cut off\",\"other\":[\"SINCE 1894\",\"이미지 사진\",\"허쉬 쿠키 앤 크림\",\"90 g(470 kcal) / 화이트크림 81 %, 쿠키 19 %\"]}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"90 g (470 kcal)\"]}",
+  "error": null
+ },
+ "toothpaste2.jpg": {
+  "set": "truth-new.json",
+  "seconds": 18.7,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 168.0318145751953,
+  "reading": {
+   "item": "toothpaste",
+   "main": [
+    "全亮白",
+    "星耀",
+    "幫助拋光去漬²"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "DARLIE 好來"
+    ],
+    [
+     "Type",
+     "含氟牙膏"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "日本晚櫻精華",
+    "維生素C",
+    "星星片"
+   ]
+  },
+  "answer": "{\"item\":\"toothpaste\",\"main\":[\"全亮白\",\"星耀\",\"幫助拋光去漬²\"],\"brand\":\"DARLIE 好來\",\"type\":\"含氟牙膏\",\"other\":[\"日本晚櫻精華\",\"維生素C\",\"星星片\"]}",
+  "check": "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"]}",
+  "error": null
+ },
+ "bulb-box.jpg": {
+  "set": "truth-more.json",
+  "seconds": 17.1,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 166.28636169433594,
+  "reading": {
+   "item": "LED light bulb",
+   "main": [
+    "PHILIPS",
+    "LED ESSENTIAL 球泡",
+    "15.2W LED 3000K 燈泡色 2100流明"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "PHILIPS"
+    ],
+    [
+     "Type",
+     "LED ESSENTIAL 球泡"
+    ],
+    [
+     "Size",
+     "15.2W"
+    ]
+   ],
+   "unclear": "",
+   "other": [
+    "LED",
+    "3000K",
+    "燈泡色",
+    "2100流明",
+    "省電 88%*",
+    "安全 可靠",
+    "PHILIPS"
+   ]
+  },
+  "answer": "{\"item\":\"LED light bulb\",\"main\":[\"PHILIPS\",\"LED ESSENTIAL 球泡\",\"15.2W LED 3000K 燈泡色 2100流明\"],\"brand\":\"PHILIPS\",\"type\":\"LED ESSENTIAL 球泡\",\"size\":\"15.2W\",\"unclear\":\"\",\"other\":[\"LED\",\"3000K\",\"燈泡色\",\"2100流明\",\"省電 88%*\",\"安全 可靠\",\"PHILIPS\"]}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"15.2w\",\"3000K\",\"2100流明\"]}",
+  "error": null
+ },
+ "toothbrush1.jpg": {
+  "set": "truth-more.json",
+  "seconds": 15.6,
+  "score": "6/8",
+  "missed": [
+   "高露潔",
+   "Easy Comfort"
+  ],
+  "neurons": 216.03179931640625,
+  "reading": {
+   "item": "toothbrush",
+   "main": [
+    "全角度包覆",
+    "極護齦刷"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Colgate"
+    ],
+    [
+     "Type",
+     "齦刷"
+    ]
+   ],
+   "unclear": "the small words above the logo at the top are too blurry to read",
+   "other": [
+    "3000+ 柔絲",
+    "Colgate"
+   ]
+  },
+  "answer": "{\"item\":\"toothbrush\",\"main\":[\"全角度包覆\",\"極護齦刷\"],\"brand\":\"Colgate\",\"type\":\"齦刷\",\"other\":[\"3000+ 柔絲\",\"Colgate\"],\"unclear\":\"the small words above the logo at the top are too blurry to read\"}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"3000+\"]}",
+  "error": null
+ },
+ "toothbrush2.jpg": {
+  "set": "truth-more.json",
+  "seconds": 17.1,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 300.1045227050781,
+  "reading": {
+   "item": "toothbrushes",
+   "main": [
+    "Colgate",
+    "360°",
+    "48% 更軟刷毛"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Colgate 高露潔"
+    ],
+    [
+     "Type",
+     "ULTRA SOFT / SENSITIVE 抗敏專家"
+    ]
+   ],
+   "unclear": "Some small words on the right toothbrush and the second purple box are covered by glare and overlap.",
+   "other": [
+    "360°",
+    "全口除菌防護",
+    "美國銷售 No.1 牙刷品牌",
+    "ULTRA SOFT",
+    "SENSITIVE 抗敏專家",
+    "48% Softer Bristles 更軟刷毛",
+    "抗敏護齦",
+    "ULTRA SOFT"
+   ]
+  },
+  "answer": "{\n  \"item\": \"toothbrushes\",\n  \"main\": [\"Colgate\", \"360°\", \"48% 更軟刷毛\"],\n  \"brand\": \"Colgate 高露潔\",\n  \"type\": \"ULTRA SOFT / SENSITIVE 抗敏專家\",\n  \"dates\": \"\",\n  \"dose\": \"\",\n  \"allergens\": \"\",\n  \"warnings\": \"\",\n  \"unclear\": \"Some small words on the right toothbrush and the second purple box are covered by glare and overlap.\",\n  \"other\": [\n    \"360°\",\n    \"全口除菌防護\",\n    \"美國銷售 No.1 牙刷品牌\",\n    \"ULTRA SOFT\",\n    \"SENSITIVE 抗敏專家\",\n    \"48% Softer Bristles 更軟刷毛\",\n    \"抗敏護齦\",\n    \"ULTRA SOFT\"\n  ]\n}",
+  "check": "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"48% Softer Bristles\",\"4 Soft\",\"360°\"]}",
+  "error": null
+ },
+ "pens.jpg": {
+  "set": "truth-more.json",
+  "seconds": 13.8,
+  "score": "8/8",
+  "missed": [],
+  "neurons": 252.97726440429688,
+  "reading": {
+   "item": "gel pen",
+   "main": [
+    "ENERGEL X",
+    "Refractable Gel Roller Pen"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Pentel"
+    ],
+    [
+     "Type",
+     "極速鋼珠筆"
+    ],
+    [
+     "Size",
+     "0.5 mm"
+    ]
+   ],
+   "unclear": "A small table of Chinese text in the middle is covered by the pens and too blurry to read.",
+   "other": [
+    "0.5 mm",
+    "極速鋼珠筆",
+    "快乾",
+    "鮮明",
+    "滑順",
+    "05",
+    "ENERGEL"
+   ]
+  },
+  "answer": "{\"item\":\"gel pen\",\"main\":[\"ENERGEL X\",\"Refractable Gel Roller Pen\"],\"brand\":\"Pentel\",\"type\":\"極速鋼珠筆\",\"size\":\"0.5 mm\",\"unclear\":\"A small table of Chinese text in the middle is covered by the pens and too blurry to read.\",\"other\":[\"0.5 mm\",\"極速鋼珠筆\",\"快乾\",\"鮮明\",\"滑順\",\"05\",\"ENERGEL\"]}",
+  "check": "{\"dates\":[],\"dose\":[],\"size\":[\"0.5 mm\"]}",
+  "error": null
+ },
+ "bread1.jpg": {
+  "set": "truth-more.json",
+  "seconds": 33.0,
+  "score": "6/8",
+  "missed": [
+   "2026.11.23",
+   "2026.11.25"
+  ],
+  "neurons": 492.68634033203125,
+  "reading": {
+   "item": "white toast bread",
+   "main": [
+    "白吐司半條",
+    "限 時 折 扣",
+    "8折"
+   ],
+   "facts": [
+    [
+     "Type",
+     "白吐司"
+    ],
+    [
+     "Warnings",
+     "當日未食用完畢，請冷藏保存。"
+    ]
+   ],
+   "unclear": "I could not read the size or the date for sure. Check it yourself. the product number (貨號) is cut off and cannot be read.",
+   "other": [
+    "麵粉、水、上白糖、紐西蘭進口奶油、奶粉、豆泥(非基改)、酵母、鹽。",
+    "原產地 台灣",
+    "數量/重量(g) 400",
+    "單價(元/100g) 48",
+    "售價(元) 23",
+    "方形白吐司半條-HS",
+    "原價 -40-",
+    "折後 38",
+    "此售價不再參與其他促銷活動",
+    "8824230001130191000382611251",
+    "台北市大安區大安路136號5樓 客服專線:0809-001-365"
+   ]
+  },
+  "answer": "{\n  \"item\": \"white toast bread\",\n  \"main\": [\"白吐司半條\", \"限 時 折 扣\", \"8折\"],\n  \"type\": \"白吐司\",\n  \"size\": \"400g\",\n  \"dates\": \"製造日期 2026.11.23 有效日期 2026.11.25\",\n  \"warnings\": \"當日未食用完畢，請冷藏保存。\",\n  \"unclear\": \"the product number (貨號) is cut off and cannot be read.\",\n  \"other\": [\n    \"麵粉、水、上白糖、紐西蘭進口奶油、奶粉、豆泥(非基改)、酵母、鹽。\",\n    \"原產地 台灣\",\n    \"數量/重量(g) 400\",\n    \"單價(元/100g) 48\",\n    \"售價(元) 23\",\n    \"方形白吐司半條-HS\",\n    \"原價 -40-\",\n    \"折後 38\",\n    \"此售價不再參與其他促銷活動\",\n    \"8824230001130191000382611251\",\n    \"台北市大安區大安路136號5樓 客服專線:0809-001-365\"\n  ]\n}",
+  "check": "{\"dates\":[\"2026.11.23\",\"2026.11.25\"],\"dose\":[],\"size\":[\"48\"]}",
+  "error": null
+ },
+ "hotdog-bun.jpg": {
+  "set": "truth-more.json",
+  "seconds": 24.6,
+  "score": "4/4",
+  "missed": [],
+  "neurons": 329.1954345703125,
+  "reading": {
+   "item": "hot dog bread",
+   "main": [
+    "蔥花熱狗麵包1入",
+    "限時折扣"
+   ],
+   "facts": [],
+   "unclear": "I could not read the size for sure. Check it yourself.",
+   "other": [
+    "原價 25",
+    "8折",
+    "折扣後 20",
+    "此售價不再參與其他促銷活動",
+    "20044810100000202611253",
+    "台北市北投區大業路136號5樓 客服專線0809-001-365"
+   ]
+  },
+  "answer": "{\n  \"item\": \"hot dog bread\",\n  \"main\": [\"蔥花熱狗麵包1入\", \"限時折扣\"],\n  \"size\": \"1入\",\n  \"other\": [\n    \"原價 25\",\n    \"8折\",\n    \"折扣後 20\",\n    \"此售價不再參與其他促銷活動\",\n    \"20044810100000202611253\",\n    \"台北市北投區大業路136號5樓 客服專線0809-001-365\"\n  ]\n}",
+  "check": "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"]}",
+  "error": null
+ }
+}
