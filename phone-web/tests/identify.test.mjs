@@ -438,3 +438,10 @@ test("Read a page online: words the two reads disagree on are listed", async () 
   assert.equal(unchecked.checked, false);
   assert.match(unchecked.note, /could not be double-checked/);
 });
+
+test("a sideways label says how far to turn the photo", () => {
+  assert.equal(parseLabelReading("MAIN: 亨氏\nTURN: 90").turn, 90);
+  assert.equal(parseLabelReading("MAIN: 亨氏\nTURN: 270 degrees").turn, 270);
+  assert.equal(parseLabelReading("MAIN: 亨氏\nTURN: 45").turn, undefined);
+  assert.equal(parseLabelReading("MAIN: 亨氏").turn, undefined);
+});

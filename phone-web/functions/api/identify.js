@@ -58,8 +58,7 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "TABLE: the nutrition table's title\nSERVING: a line above the table, such as the serving size\n"
   + "COLUMNS: column headings separated by |\nROW: row name | value | value (one ROW line per table row)\n"
   + "TURN: only if most of the label's text runs sideways or upside down: how many degrees the photo must "
-  + "be turned clockwise for that text to be upright (90, 180 or 270)
-"
+  + "be turned clockwise for that text to be upright (90, 180 or 270)\n"
   + "UNCLEAR: one short sentence, in simple everyday English words a child knows, about important text "
   + "you could not read\n"
   + "TEXT: one line of any other readable text on the product, small print too (one TEXT line per "
