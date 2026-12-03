@@ -32,26 +32,27 @@ const LABEL_QUESTION = "Is any text printed or written on the object? If yes, co
 // "Read the label" (?label=1): the whole label, sorted for the label-first result.
 // Qwen read 40 of 40 key words on 5 store photos (Moondream 9, Llama 4 30,
 // Mistral 33 but it invented an expiry date), see evaluation/label-test/.
-// It costs ~300-400 of the 10,000 free daily neurons, so it runs only when asked.
+// It costs ~200-430 of the 10,000 free daily neurons, so it runs only when asked.
+// Shelf price tags are left out: on 9 photos the worst wrong facts came from them
+// (a price under glare guessed as 199; a 2-for deal's average read as the price).
 const LABEL_MODEL = "@cf/qwen/qwen3.8-27b";
 const FULL_LABEL_QUESTION = "Read the label of the main product in this photo for someone who finds "
   + "reading hard. Accuracy matters more than completeness. Rules: copy words and numbers exactly as "
   + "printed, in their original language and script (do not translate, do not change Traditional "
   + "Chinese to Simplified). Never guess or complete a word, number or date: if any part of it is cut "
   + "off, blurred, covered or under glare, leave it out and name it in \"unclear\". Use only text on "
-  + "the main product itself. Price: only from a shelf tag that clearly names this product; give the "
-  + "price to pay now, not a crossed-out old price. Dates: copy each one with its printed label "
+  + "the main product itself; ignore shelf price tags and signs. Dates: copy each one with its printed label "
   + "(for example 有效日期, EXP), only if every digit is readable; a date that is not fully readable "
   + "goes only in \"unclear\". Fields hold only text printed on the label, never your own notes. "
   + "\"unclear\" is one short sentence in simple everyday English words that a child knows. "
   + "Return JSON only, leaving out fields you cannot see: "
   + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
-  + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\",\"price\":\"\","
+  + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\","
   + "\"dates\":\"\",\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\","
   + "\"unclear\":\"what important text you could not read\",\"other\":[\"up to 12 other "
   + "short pieces of readable text on the product\"]}";
 const LABEL_FACTS = [
-  ["brand", "Brand"], ["type", "Type"], ["size", "Size"], ["price", "Price"],
+  ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
 ];
 // Values that only say "nothing here".
