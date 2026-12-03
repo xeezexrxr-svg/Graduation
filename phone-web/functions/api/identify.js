@@ -224,9 +224,10 @@ const CHECK_QUESTION = "Copy every line of readable text on the main product in 
   + "anything not fully readable. Answer with the copied lines only.";
 const CHECK_GRACE_MS = 35000;
 // Some reads wait 20-80 s in Cloudflare's queue before they start (one 92-token
-// check took 28 s; it normally takes 3). If a read has not answered by then, the
-// same request is sent again and the first answer wins. Costs more only when it happens.
-const HEDGE_AFTER_MS = 16000;
+// check took 28 s; it normally takes 3). A read that has not answered after 10 s
+// (a long label normally takes 8-12 s) is sent again and the first answer wins.
+// Costs more only when it happens (about US$0.002 each time).
+const HEDGE_AFTER_MS = 10000;
 
 export function hedged(call, afterMs = HEDGE_AFTER_MS) {
   return new Promise((resolve, reject) => {
