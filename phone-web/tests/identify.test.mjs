@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, hedged, markUnchecked, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
+import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, checkNutritionSums, hedged, markUnchecked, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
 
 // Calls /api/identify with a fake Workers AI and returns the models it was asked to use.
 async function modelsUsed(query, branch) {
@@ -375,4 +375,28 @@ test("only an allergen statement is shown as allergens", () => {
   assert.deepEqual(milk.other, ["乳飲品", "Vit D"]);
   assert.deepEqual(parseLabelReading("MAIN: 餅乾\nALLERGENS: 本產品含有小麥、牛奶").facts, [["Allergens", "本產品含有小麥、牛奶"]]);
   assert.equal(markUnchecked("幫助拋光去漬²", "幫助拋光去漬", new Set()).count, 0);
+});
+
+test("a nutrition table must add up", () => {
+  // Carrefour photo 8: glare over "每一份量 10公克"; both reads gave 30公克. Every row then fails.
+  const nuts = { title: "營養標示", serving: ["每一份量30公克"], columns: ["每份", "每100公克"], rows: [
+    ["熱量", "57 大卡", "569.2 大卡"], ["蛋白質", "1.7 公克", "16.9 公克"], ["脂肪", "5 公克", "50 公克"],
+    ["飽和脂肪", "0.3 公克", "2.6 公克"], ["反式脂肪", "0 公克", "0 公克"], ["糖", "0.2 公克", "1.7 公克"], ["鈉", "10 毫克", "103 毫克"]] };
+  const wrongServing = checkNutritionSums(nuts);
+  assert.deepEqual(wrongServing.table.serving, ["每一份量⟦30⟧公克"]);
+  assert.match(wrongServing.notes[0], /serving size does not match/);
+  // With the real 10公克 every row adds up.
+  assert.deepEqual(checkNutritionSums({ ...nuts, serving: ["每一份量 10公克"] }).notes, []);
+  // Carrefour photo 32: sodium per serving "46.5" read as 465 by both reads. Only that row fails.
+  const sauce = { title: "營養標示", serving: ["每一份量 10公克", "本包裝含 48.5份"], columns: ["每份", "每100公克"], rows: [
+    ["熱量", "6.6大卡", "66.4大卡"], ["蛋白質", "0.2公克", "2.1公克"], ["脂肪", "0.4公克", "4.4公克"],
+    ["碳水化合物", "0.5公克", "4.6公克"], ["糖", "0.1公克", "1.2公克"], ["鈉", "465毫克", "465毫克"]] };
+  const wrongRow = checkNutritionSums({ ...sauce, columns: ["每一份量 10公克", "本包裝含 48.5份", "每份", "每100公克"] });
+  assert.deepEqual(wrongRow.table.rows.at(-1), ["鈉", "?", "?"]);
+  assert.deepEqual(wrongRow.table.rows[0], ["熱量", "6.6大卡", "66.4大卡"]);
+  // Milk with a 185.8 ml serving adds up; a table with % columns is not checked.
+  assert.deepEqual(checkNutritionSums({ title: "", serving: ["每一份量185.8毫升"], columns: ["每份", "每100毫升"], rows: [["熱量", "122.3 大卡", "65.8 大卡"], ["鈣", "206.98 毫克", "111.4 毫克"]] }).notes, []);
+  assert.deepEqual(checkNutritionSums({ title: "", serving: ["每一份量100公克"], columns: ["每份", "每日參考值百分比"], rows: [["熱量", "85大卡", "4%"]] }).notes, []);
+  // Heinz ketchup's own rounding (6.7 per 17 g, 42 per 100 g) is not a misread.
+  assert.deepEqual(checkNutritionSums({ title: "", serving: ["每一份量 17公克"], columns: ["每份", "每100公克"], rows: [["熱量", "6.7大卡", "42大卡"], ["碳水化合物", "1.3公克", "8.4公克"], ["鈉", "194毫克", "1213毫克"]] }).notes, []);
 });

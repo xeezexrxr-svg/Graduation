@@ -380,6 +380,11 @@ export function checkLabelReading(reading, checkAnswer) {
     }
     if (unsureWords) notes.push("Words with a dotted line could not be double-checked: check them yourself.");
   }
+  if (table) {
+    const sums = checkNutritionSums(table);
+    table = sums.table;
+    notes.push(...sums.notes);
+  }
   if (!notes.length && other.length === reading.other.length && !fullText) return reading;
   const checkedReading = {
     ...reading,
@@ -391,6 +396,55 @@ export function checkLabelReading(reading, checkAnswer) {
   if (table) checkedReading.nutrition = table;
   else delete checkedReading.nutrition;
   return checkedReading;
+}
+
+// The table must add up: per serving x 100 / serving size is about the per-100 g
+// (or ml) value. Two reads can share a mistake; the sum catches it. Real cases from
+// the Carrefour photos: a glare-covered "每一份量 10公克" read as 30公克 by both reads
+// (every row then fails), and sodium "46.5" read as 465 by both (that row fails).
+const SERVING = /([\d.]+)\s*(公克|克|毫升|g|ml)(?![a-z])/i;
+const AMOUNT = /^\s*([\d.]+)\s*([^\d\s].*)?$/;
+
+function decimalsOf(text) {
+  return (String(text).split(".")[1] || "").length;
+}
+
+export function checkNutritionSums(table) {
+  const plain = (text) => String(text || "").replace(/[⟦⟧]/g, "");
+  const servingIndex = table.serving.findIndex((line) => /份量|serving size/i.test(plain(line)) && SERVING.test(plain(line)));
+  const size = servingIndex >= 0 ? Number(plain(table.serving[servingIndex]).match(SERVING)[1]) : NaN;
+  const values = Math.max(0, ...table.rows.map((row) => row.length - 1));
+  // Only the value headings count; Qwen sometimes puts the serving lines among the columns.
+  const columns = table.columns.filter((name) => /每份|100|serving|%|百分比|每日|daily/i.test(name) && !/份量|包裝|size|per container/i.test(name));
+  const per100 = columns.findIndex((name) => /100/.test(name));
+  const perServing = columns.findIndex((name) => /每份|serving/i.test(name) && !/100|%|百分比/.test(name));
+  if (!(size > 0) || per100 < 0 || perServing < 0 || columns.length !== values) return { table, notes: [] };
+  let checked = 0;
+  const bad = new Set();
+  table.rows.forEach((row, index) => {
+    const one = plain(row[1 + perServing]).match(AMOUNT);
+    const hundred = plain(row[1 + per100]).match(AMOUNT);
+    if (!one || !hundred || (one[2] || "").replace(/\s/g, "") !== (hundred[2] || "").replace(/\s/g, "")) return;
+    const expected = (Number(one[1]) * 100) / size;
+    const actual = Number(hundred[1]);
+    // Labels round, and are often 5-10% off themselves (Heinz ketchup: 6.7 大卡 per 17 g
+    // but 42 per 100 g). A misread is far bigger (x3, x10), so allow the rounding plus 15%.
+    const allowed = (0.5 * 10 ** -decimalsOf(one[1]) * 100) / size + 0.5 * 10 ** -decimalsOf(hundred[1])
+      + 0.15 * Math.max(actual, expected);
+    checked += 1;
+    if (Math.abs(expected - actual) > allowed) bad.add(index);
+  });
+  if (!bad.size) return { table, notes: [] };
+  // Most rows wrong: the serving size is what was misread.
+  if (checked >= 3 && bad.size >= Math.ceil(checked * 0.6)) {
+    const serving = table.serving.map((line, index) => (index !== servingIndex || /⟦[^⟧]*\d/.test(line) ? line
+      : line.replace(/(\d[\d.]*)(\s*(?:公克|克|毫升|g|ml))/i, "⟦$1⟧$2")));
+    return { table: { ...table, serving }, notes: ["The serving size does not match the table: check it yourself."] };
+  }
+  const rows = table.rows.map((row, index) => (bad.has(index)
+    ? [row[0], ...row.slice(1).map((cell, cellIndex) => (cellIndex === perServing || cellIndex === per100 ? "?" : cell))]
+    : row));
+  return { table: { ...table, rows }, notes: ["Some numbers in the nutrition table do not add up: they show ?."] };
 }
 
 // Each number in the table must be on the checker's line for the row of the same

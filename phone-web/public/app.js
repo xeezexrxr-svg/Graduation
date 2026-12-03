@@ -1638,8 +1638,9 @@ function readScannerText(selectedOnly) {
 const CLOUD_TIMEOUT_MS = 20000;
 // "Not right? Try again" asks a slower, smarter model, so it may wait longer.
 const CAREFUL_TIMEOUT_MS = 60000;
-// "Read the label" waits longest: a few reads took over a minute when Cloudflare was busy.
-const LABEL_TIMEOUT_MS = 90000;
+// "Read the label" waits longest: the back of a Lindt bar or a shampoo bottle (3,000+
+// characters in several languages) took 60-120 s in the 2026-12-04 Carrefour test.
+const LABEL_TIMEOUT_MS = 150000;
 
 // Sends the photo (or the closest object's crop) to the ClearView cloud.
 // careful: use the slower, smarter model.
@@ -1801,6 +1802,10 @@ async function readLabel() {
   scanButton.disabled = true;
   retryButton.disabled = true;
   setStatus("Reading the label. This takes about 10 seconds…");
+  // A long label takes much longer: say so, so the wait doesn't look stuck.
+  const longLabel = setTimeout(() => {
+    if (!outdated()) setStatus("This label has a lot of text. Still reading… (up to 2 minutes)");
+  }, 20000);
   try {
     const { reading } = await askCloud(labelImage || selectedImage, { label: true });
     if (outdated()) return;
@@ -1823,6 +1828,7 @@ async function readLabel() {
   } catch (error) {
     if (!outdated()) setStatus(error.message || "Could not read the label. Please try again.", "error");
   } finally {
+    clearTimeout(longLabel);
     if (!outdated()) {
       labelButton.disabled = false;
       scanButton.disabled = false;
