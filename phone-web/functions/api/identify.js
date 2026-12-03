@@ -52,7 +52,7 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "Return JSON only, leaving out fields you cannot see: "
   + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
   + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\","
-  + "\"dates\":\"\",\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\","
+  + "\"dates\":\"\",\"dose\":\"for medicine or supplements only: how much to take and how often\",\"allergens\":\"\",\"warnings\":\"\","
   + "\"nutrition\":{\"title\":\"\",\"serving\":[\"lines above the table, such as the serving size\"],"
   + "\"columns\":[\"the column headings\"],\"rows\":[[\"row name\",\"value\",\"value\"]]},"
   + "\"unclear\":\"what important text you could not read\",\"other\":[\"every other line of "
@@ -227,7 +227,7 @@ export function checkLabelReading(reading, checkAnswer) {
   // Not one number confirmed: the table may not be there at all (Qwen once
   // invented one for the front of a yogurt tub), so leave it out.
   const noTable = nutrition && !nutrition.confirmed;
-  if (noTable) notes.push("I could not read a nutrition table for sure.");
+  if (noTable) notes.push("I could not read a nutrition table in this photo.");
   else if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
   if (!notes.length && other.length === reading.other.length) return reading;
   const checkedReading = {

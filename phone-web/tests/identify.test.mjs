@@ -257,7 +257,7 @@ test("nutrition numbers the checker did not read in the same row show ?", () => 
   // Not one number confirmed: the whole table is left out (it may be invented).
   const swapped = checkLabelReading(reading, '{"nutrition":[["熱量","8.4公克"],["糖","152大卡","507大卡"]]}');
   assert.equal(swapped.nutrition, undefined);
-  assert.match(swapped.unclear, /could not read a nutrition table/);
+  assert.match(swapped.unclear, /could not read a nutrition table in this photo/);
 });
 
 test("a row is matched by its own name before a shorter name inside it", () => {
