@@ -78,6 +78,7 @@ const CHECK_CORE_QUESTION = "Copy, exactly as printed (do not translate), these 
   + "line of your answer. Ignore shelf price tags. "
   + "Leave out anything not fully readable. Answer with the copied lines only.";
 const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
+const SIZE_WITH_UNIT = /(?<![A-Za-z\d.])\d[\d.,]*\s*(?:k?g|mg|m?l|oz|lbs?|w|mm|cm|kw|v|cc|ct|pcs|count|packs?|tablets?|capsules?|公克|克|毫克|公斤|毫升|公升|升|瓦|入|粒|錠|颗|顆|片|包|盒|瓶|罐|條|条|支|個|个|張|张|份|袋)(?![a-z])/i;
 const NUTRIENT_WORD = /蛋白質|蛋白质|熱量|热量|脂肪|碳水|糖|鈉|钠|鈣|钙|protein|calorie|\bfat\b|sugar|sodium|carb/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
@@ -215,7 +216,9 @@ export function parseLabelReading(answer) {
     .filter(([, value]) => value && !EMPTY_VALUE.test(value))
     // A size is a number with its unit (500 g, 15.2W, 1入). A bare number may be
     // something else: both models once read the bread's unit price "48.0" as size "480".
-    .filter(([name, value]) => name !== "Size" || (/[^\d\s.,]/u.test(value) && /\d/.test(value)))
+    // A size is a number with a unit (500 g, 15.2W, 1入, 60錠): not a bare number, not a
+    // model code ("ZC703"), not a count of bristles ("3000+ 柔絲").
+    .filter(([name, value]) => name !== "Size" || SIZE_WITH_UNIT.test(value))
     // Only a heading with nothing after it ("有效日期：") says nothing.
     .filter(([, value]) => !/^[^:：]{1,12}[:：]\s*$/.test(value))
     // A brand is a word, not a stray mark ("i__" from a bread sticker).

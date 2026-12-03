@@ -1,0 +1,567 @@
+{
+ "01": {
+  "core_seconds": 42.2,
+  "text_seconds": 9.3,
+  "neurons": 612,
+  "reading": {
+   "item": "Cream sandwich biscuits",
+   "main": [
+    "品名：奶油夾心餅乾"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "大福食品股份有限公司"
+    ],
+    [
+     "Type",
+     "奶油夾心餅乾"
+    ],
+    [
+     "Allergens",
+     "過敏原資訊：本產品含有小麥、牛奶、大豆製品"
+    ],
+    [
+     "Warnings",
+     "保存方式：請置於陰涼乾燥處，避免陽光直射"
+    ]
+   ],
+   "unclear": "I could not double-check the numbers in time, so they are hidden. Try Read the label again. The full list of ingredients is hard to read because the words are small.",
+   "other": [],
+   "unchecked": true
+  },
+  "words": {
+   "other": [
+    "品名：奶油夾心餅乾",
+    "成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑",
+    "（碳酸氫鈉）、香料",
+    "過敏原資訊：本產品含有小麥、牛奶、大豆製品",
+    "淨重：300公克",
+    "有效日期：2027.03.18",
+    "保存方式：請置於陰涼乾燥處，避免陽光直射",
+    "製造商：大福食品股份有限公司",
+    "地址：台中市西屯區工業一路88號"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "02": {
+  "core_seconds": 7.4,
+  "text_seconds": 6.9,
+  "neurons": 821,
+  "reading": {
+   "item": "Cream sandwich biscuits",
+   "main": [
+    "奶油夾心餅乾"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "大福食品股份有限公司"
+    ],
+    [
+     "Type",
+     "餅乾"
+    ],
+    [
+     "Size",
+     "300公克"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.03.18"
+    ],
+    [
+     "Allergens",
+     "本產品含有小麥、牛奶、大豆製品"
+    ],
+    [
+     "Warnings",
+     "請置於陰涼乾燥處、避免陽光直射"
+    ]
+   ],
+   "unclear": "The full list of ingredients is hard to read because the text is small and blurry.",
+   "other": [],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 30公克"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "152大卡",
+      "507大卡"
+     ],
+     [
+      "蛋白質",
+      "2.1公克",
+      "7.0公克"
+     ],
+     [
+      "脂肪",
+      "7.5公克",
+      "25.0公克"
+     ],
+     [
+      "飽和脂肪",
+      "3.2公克",
+      "10.7公克"
+     ],
+     [
+      "反式脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "19.0公克",
+      "63.3公克"
+     ],
+     [
+      "糖",
+      "8.4公克",
+      "28.0公克"
+     ],
+     [
+      "鈉",
+      "95毫克",
+      "317毫克"
+     ]
+    ]
+   }
+  },
+  "words": {
+   "other": [
+    "品名：奶油夾心餅乾",
+    "成分：小麥粉、砂糖、植物油（棕櫚油）、奶油、全脂奶粉、玉米澱粉、食鹽、膨脹劑",
+    "（碳酸氫納）、香料",
+    "過敏原資訊：本產品含有小麥、牛奶、大豆製品",
+    "淨重：300公克",
+    "有效日期：2027.03.18",
+    "保存方式：請置於陰涼乾燥處、避免陽光直射",
+    "製造商：大福食品股份有限公司",
+    "地址：台中市西屯區工業一路88號"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "03": {
+  "core_seconds": 11.3,
+  "text_seconds": 17.2,
+  "neurons": 766,
+  "reading": {
+   "item": "granola",
+   "main": [
+    "Oat Crunch Granola"
+   ],
+   "facts": [
+    [
+     "Type",
+     "granola"
+    ],
+    [
+     "Size",
+     "12 oz (340g)"
+    ],
+    [
+     "Dates",
+     "BEST BY: 09 JUN 2027"
+    ],
+    [
+     "Allergens",
+     "ALMONDS. MAY CONTAIN PEANUTS AND MILK."
+    ]
+   ],
+   "unclear": "Some numbers in the nutrition table could not be read for sure: they show ?. Words with a dotted line could not be double-checked: check them yourself. I could not read the daily value for calories, trans fat, or total sugars.",
+   "other": [],
+   "nutrition": {
+    "title": "⟦Nutrition⟧ ⟦Facts⟧",
+    "serving": [
+     "Serving size 1/2 cup (45g)"
+    ],
+    "columns": [
+     "Amount per serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "190",
+      "?"
+     ],
+     [
+      "Total Fat",
+      "6g",
+      "8%"
+     ],
+     [
+      "Saturated Fat",
+      "1g",
+      "5%"
+     ],
+     [
+      "Trans Fat",
+      "0g",
+      "?"
+     ],
+     [
+      "Cholesterol",
+      "0mg",
+      "0%"
+     ],
+     [
+      "Sodium",
+      "85mg",
+      "4%"
+     ],
+     [
+      "Total Carbohydrate",
+      "31g",
+      "11%"
+     ],
+     [
+      "Dietary Fiber",
+      "4g",
+      "14%"
+     ],
+     [
+      "Total Sugars",
+      "9g",
+      "?"
+     ],
+     [
+      "Includes 7g Added Sugars",
+      "?",
+      "14%"
+     ],
+     [
+      "Protein",
+      "5g",
+      "?"
+     ]
+    ]
+   }
+  },
+  "words": {
+   "other": [
+    "Oat Crunch Granola",
+    "INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS,",
+    "HONEY, SEA SALT, NATURAL FLAVOR.",
+    "CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.",
+    "BEST BY: 09 JUN 2027",
+    "Net Wt 12 oz (340g)"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "04": {
+  "core_seconds": 9.7,
+  "text_seconds": 7.4,
+  "neurons": 782,
+  "reading": {
+   "item": "granola",
+   "main": [
+    "Oat Crunch Granola"
+   ],
+   "facts": [
+    [
+     "Type",
+     "granola"
+    ],
+    [
+     "Size",
+     "12 oz (340g)"
+    ],
+    [
+     "Dates",
+     "BEST BY: 09 JUN 2027"
+    ],
+    [
+     "Allergens",
+     "ALMONDS. MAY CONTAIN PEANUTS AND MILK."
+    ]
+   ],
+   "unclear": "The photo is tilted, so some of the words on the right side are hard to see.",
+   "other": [],
+   "nutrition": {
+    "title": "Nutrition Facts",
+    "serving": [
+     "Serving size 1/2 cup (45g)"
+    ],
+    "columns": [
+     "Amount per serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "190",
+      ""
+     ],
+     [
+      "Total Fat",
+      "6g",
+      "8%"
+     ],
+     [
+      "Saturated Fat",
+      "1g",
+      "5%"
+     ],
+     [
+      "Trans Fat",
+      "0g",
+      ""
+     ],
+     [
+      "Cholesterol",
+      "0mg",
+      "0%"
+     ],
+     [
+      "Sodium",
+      "85mg",
+      "4%"
+     ],
+     [
+      "Total Carbohydrate",
+      "31g",
+      "11%"
+     ],
+     [
+      "Dietary Fiber",
+      "4g",
+      "14%"
+     ],
+     [
+      "Total Sugars",
+      "9g",
+      ""
+     ],
+     [
+      "Includes 7g Added Sugars",
+      "",
+      "14%"
+     ],
+     [
+      "Protein",
+      "5g",
+      ""
+     ]
+    ]
+   }
+  },
+  "words": {
+   "other": [
+    "Oat Crunch Granola",
+    "INGREDIENTS: WHOLE GRAIN OATS, CANE SUGAR, SUNFLOWER OIL, ALMONDS,",
+    "HONEY, SEA SALT, NATURAL FLAVOR.",
+    "CONTAINS: ALMONDS. MAY CONTAIN PEANUTS AND MILK.",
+    "BEST BY: 09 JUN 2027",
+    "Net Wt 12 oz (340g)"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "05": {
+  "core_seconds": 6.4,
+  "text_seconds": 7.3,
+  "neurons": 766,
+  "reading": {
+   "item": "Vitamin C effervescent tablets",
+   "main": [
+    "維他命C 1000 發泡錠"
+   ],
+   "facts": [
+    [
+     "Type",
+     "發泡錠"
+    ],
+    [
+     "Size",
+     "20錠"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.08.05"
+    ],
+    [
+     "Dose",
+     "每日1次，每次1錠，溶於200毫升冷開水中飲用"
+    ],
+    [
+     "Warnings",
+     "孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。"
+    ]
+   ],
+   "unclear": "I could not read the brand name or any allergy warnings.",
+   "other": [],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 1錠 ( 4公克 )"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "5大卡",
+      "125大卡"
+     ],
+     [
+      "蛋白質",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.2公克",
+      "30.0公克"
+     ],
+     [
+      "糖",
+      "0.6公克",
+      "15.0公克"
+     ],
+     [
+      "鈉",
+      "280毫克",
+      "7000毫克"
+     ],
+     [
+      "維生素C",
+      "1000毫克",
+      "25000毫克"
+     ]
+    ]
+   }
+  },
+  "words": {
+   "other": [
+    "維他命C 1000 發泡錠",
+    "食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用",
+    "注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。",
+    "內容量：20錠",
+    "有效日期：2027.08.05"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "06": {
+  "core_seconds": 6.5,
+  "text_seconds": 5.5,
+  "neurons": 767,
+  "reading": {
+   "item": "Vitamin C effervescent tablets",
+   "main": [
+    "維他命C 1000 發泡錠"
+   ],
+   "facts": [
+    [
+     "Type",
+     "發泡錠"
+    ],
+    [
+     "Size",
+     "20錠"
+    ],
+    [
+     "Dates",
+     "有效日期：2027.08.05"
+    ],
+    [
+     "Dose",
+     "每日1次，每次1錠，溶於200毫升冷開水中飲用"
+    ],
+    [
+     "Warnings",
+     "孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。"
+    ]
+   ],
+   "unclear": "The brand name and the list of ingredients are not shown on this label.",
+   "other": [],
+   "nutrition": {
+    "title": "營養標示",
+    "serving": [
+     "每一份量 1錠 ( 4公克 )"
+    ],
+    "columns": [
+     "每份",
+     "每100公克"
+    ],
+    "rows": [
+     [
+      "熱量",
+      "5大卡",
+      "125大卡"
+     ],
+     [
+      "蛋白質",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "脂肪",
+      "0公克",
+      "0公克"
+     ],
+     [
+      "碳水化合物",
+      "1.2公克",
+      "30.0公克"
+     ],
+     [
+      "糖",
+      "0.6公克",
+      "15.0公克"
+     ],
+     [
+      "鈉",
+      "280毫克",
+      "7000毫克"
+     ],
+     [
+      "維生素C",
+      "1000毫克",
+      "25000毫克"
+     ]
+    ]
+   }
+  },
+  "words": {
+   "other": [
+    "維他命C 1000 發泡錠",
+    "食用方法：每日1次，每次1錠，溶於200毫升冷開水中飲用",
+    "注意事項：孕婦及哺乳期婦女請諮詢醫師後食用。請放置於兒童無法取得之處。",
+    "內容量：20錠",
+    "有效日期：2027.08.05"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ }
+}

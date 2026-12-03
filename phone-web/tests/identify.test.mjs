@@ -515,3 +515,9 @@ test("a size needs a number, and an empty heading is not a fact", () => {
   assert.deepEqual(parseLabelReading("MAIN: 鮮乳\nSIZE: 無添加\nDATES: 有效日期：").facts, []);
   assert.deepEqual(parseLabelReading("MAIN: 蛋\nSIZE: 規格：10粒\nDATES: 有效日期：2026.12.25").facts, [["Size", "規格：10粒"], ["Dates", "有效日期：2026.12.25"]]);
 });
+
+test("a size is a number with a unit", () => {
+  const size = (text) => parseLabelReading(`MAIN: x\nSIZE: ${text}`).facts.length === 1;
+  for (const ok of ["500 g", "15.2W", "110公克", "NET WT 13OZ (369g)", "1入", "60錠入", "0.5 mm", "1858ml", "2入/盒", "10粒", "65 mm 刀長"]) assert.equal(size(ok), true, ok);
+  for (const bad of ["ZC703", "3000+ 柔絲", "480", "無添加", "AAA", "M301W"]) assert.equal(size(bad), false, bad);
+});
