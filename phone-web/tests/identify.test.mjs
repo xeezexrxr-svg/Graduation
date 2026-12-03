@@ -466,3 +466,8 @@ test("a confirmed spaced date gets no dotted line", () => {
   const checked = checkLabelReading(reading, "鄉野土雞蛋\n有效日期：2026-12-25");
   assert.deepEqual(checked.facts, [["Dates", "有效日期：2026 -12- 25"]]);
 });
+
+test("a quote mark on its own is not a word to check", () => {
+  assert.equal(markUnchecked("“咕咚”就在我們‘咕咚’", "咕咚就在我們咕咚", new Set()).count, 0);
+  assert.equal(markUnchecked("Don’t", "don't", new Set()).count, 0); // the checker text is normalised first
+});

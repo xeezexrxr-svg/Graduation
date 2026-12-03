@@ -358,7 +358,7 @@ function checkLines(checkAnswer) {
 const CJK_RUN = /^[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+$/u;
 // A Latin word stops where Chinese starts: "億光LED照明" is 億光 + LED + 照明. (Treating
 // "LED照明" as one Chinese run marked every Latin letter next to Chinese as unsure.)
-const CHECK_UNIT = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+|\d+(?:[.\/\-:]\d+)*|(?:(?![\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}])[\p{L}\p{N}'’])+/gu;
+const CHECK_UNIT = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+|\d+(?:[.\/\-:]\d+)*|(?:(?![\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}])[\p{L}\p{N}])(?:(?![\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}])[\p{L}\p{N}'’])*/gu;
 // Text made comparable: full-width letters (ＬＥＤ) as normal ones, any case, no spaces.
 export const comparable = (text) => String(text).normalize("NFKC").toLowerCase().replace(/\s+/g, "").replace(/’/g, "'");
 
