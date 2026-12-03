@@ -29,16 +29,94 @@ const LABEL_QUESTION = "Is any text printed or written on the object? If yes, co
   + "original language and script, without translating. If you cannot read any text, use an empty "
   + "string. Return JSON only: {\"visible_text\":\"\",\"product\":\"\"} where product is the product "
   + "name in English if the text names one.";
-// Test branches only (?label=1): read the whole label and sort it for the
-// label-first result screen. Being compared across models before any use.
-const FULL_LABEL_QUESTION = "Read the label of the main product in this photo. Copy words exactly as "
-  + "printed, in their original language and script (do not translate). Never guess: if a word, "
-  + "number or date is cut off, blurred or hidden, leave it out and say so in \"unclear\". "
-  + "Return JSON only, leaving out fields you cannot see: {\"item\":\"what it is, in 1-3 plain English "
-  + "words\",\"main\":[\"the biggest words on the label, 1-3 lines\"],\"brand\":\"\",\"type\":\"\","
-  + "\"size\":\"weight, volume or count\",\"price\":\"\",\"dates\":\"use-by / expiry dates with their label\","
-  + "\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\",\"unclear\":\"important text "
-  + "you could not read, in plain English\",\"other\":\"all other readable text on the label\"}";
+// "Read the label" (?label=1): the whole label, sorted for the label-first result.
+// Qwen read 40 of 40 key words on 5 store photos (Moondream 9, Llama 4 30,
+// Mistral 33 but it invented an expiry date), see evaluation/label-test/.
+// It costs ~300-400 of the 10,000 free daily neurons, so it runs only when asked.
+const LABEL_MODEL = "@cf/qwen/qwen3.8-27b";
+const FULL_LABEL_QUESTION = "Read the label of the main product in this photo for someone who finds "
+  + "reading hard. Accuracy matters more than completeness. Rules: copy words and numbers exactly as "
+  + "printed, in their original language and script (do not translate, do not change Traditional "
+  + "Chinese to Simplified). Never guess or complete a word, number or date: if any part of it is cut "
+  + "off, blurred, covered or under glare, leave it out and name it in \"unclear\". Use only text on "
+  + "the main product itself. Price: only from a shelf tag that clearly names this product; give the "
+  + "price to pay now, not a crossed-out old price. Dates: copy each one with its printed label "
+  + "(for example 有效日期, EXP), only if every digit is readable; a date that is not fully readable "
+  + "goes only in \"unclear\". Fields hold only text printed on the label, never your own notes. "
+  + "\"unclear\" is one short sentence in simple everyday English words that a child knows. "
+  + "Return JSON only, leaving out fields you cannot see: "
+  + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
+  + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\",\"price\":\"\","
+  + "\"dates\":\"\",\"dose\":\"how much to take or use\",\"allergens\":\"\",\"warnings\":\"\","
+  + "\"unclear\":\"what important text you could not read\",\"other\":[\"up to 12 other "
+  + "short pieces of readable text on the product\"]}";
+const LABEL_FACTS = [
+  ["brand", "Brand"], ["type", "Type"], ["size", "Size"], ["price", "Price"],
+  ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
+];
+// Values that only say "nothing here".
+const EMPTY_VALUE = /^(none|n\/?a|unclear|unknown|not (visible|shown|stated|readable)|-|—)?\.?$/i;
+
+function plainValue(value) {
+  if (typeof value === "string") return value.replace(/\s+/g, " ").trim();
+  if (typeof value === "number") return String(value);
+  if (Array.isArray(value)) return value.map(plainValue).filter((piece) => !EMPTY_VALUE.test(piece)).join("; ");
+  if (value && typeof value === "object") {
+    return Object.entries(value)
+      .map(([key, piece]) => [key, plainValue(piece)])
+      .filter(([, piece]) => !EMPTY_VALUE.test(piece))
+      .map(([key, piece]) => `${key}: ${piece}`)
+      .join("; ");
+  }
+  return "";
+}
+
+function listValue(value) {
+  const list = Array.isArray(value) ? value : typeof value === "string" ? value.split(/[;\n]/) : [];
+  return list.map(plainValue).filter((piece) => !EMPTY_VALUE.test(piece));
+}
+
+// The model's JSON is sometimes slightly broken (one answer listed "other" as
+// "a","b","c" without brackets), so fall back to picking out each known field.
+function looseLabelJson(text) {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  const body = start >= 0 && end > start ? text.slice(start, end + 1) : text;
+  try {
+    return JSON.parse(body);
+  } catch {
+    const fields = {};
+    const pattern = /"(\w+)"\s*:\s*("(?:[^"\\]|\\.)*"(?:\s*,\s*"(?:[^"\\]|\\.)*"(?!\s*:))*|\[[^\]]*\])/g;
+    for (const [, key, raw] of body.matchAll(pattern)) {
+      try {
+        fields[key] = JSON.parse(raw.startsWith("[") ? raw : `[${raw}]`);
+      } catch {
+        // Leave out a field that still cannot be read.
+      }
+    }
+    for (const [key, value] of Object.entries(fields)) {
+      if (Array.isArray(value) && value.length === 1 && key !== "main" && key !== "other") fields[key] = value[0];
+    }
+    return Object.keys(fields).length ? fields : null;
+  }
+}
+
+export function parseLabelReading(answer) {
+  const fields = looseLabelJson(String(answer || ""));
+  if (!fields || typeof fields !== "object") return null;
+  const main = listValue(fields.main).slice(0, 3);
+  const facts = LABEL_FACTS
+    .map(([key, name]) => [name, plainValue(fields[key]).slice(0, 160)])
+    .filter(([, value]) => value && !EMPTY_VALUE.test(value));
+  const reading = {
+    item: plainValue(fields.item).slice(0, 40),
+    main,
+    facts,
+    unclear: EMPTY_VALUE.test(plainValue(fields.unclear)) ? "" : plainValue(fields.unclear).slice(0, 240),
+    other: listValue(fields.other).slice(0, 12),
+  };
+  return reading.main.length || reading.facts.length || reading.other.length ? reading : null;
+}
 // Answers that describe the instructions or say "no text" instead of quoting text.
 const NOT_LABEL_TEXT = /^(none|no( readable| visible)? text|n\/a|empty|unknown)$|traditional chinese|chinese characters|label text|visible text|exact text|original language/i;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -361,10 +439,15 @@ export async function onRequestPost({ request, env }) {
       rawTypes[name] = describeResultType(raw);
       return readAiResult(raw);
     };
-    if (testBranch && options.get("label") === "1") {
-      const started = Date.now();
-      const { answer = "", usage } = (await ask("fullLabel", FULL_LABEL_QUESTION, 700)) || {};
-      return jsonResponse({ model: testModel || VISION_MODEL, seconds: (Date.now() - started) / 1000, answer, usage });
+    if (options.get("label") === "1") {
+      const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
+      const { answer = "", usage } = await askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900);
+      const reading = parseLabelReading(answer);
+      return jsonResponse({
+        reading: reading || undefined,
+        // Test branches also return the raw answer and cost, for evaluation/label-test.
+        ...(testBranch ? { answer, usage, model } : {}),
+      });
     }
     // Describe and read the label at the same time; a failed label read
     // doesn't block the description.

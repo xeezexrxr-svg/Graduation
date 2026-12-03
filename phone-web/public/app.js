@@ -50,6 +50,7 @@ const textCameraView = document.querySelector("#textCameraView");
 const textCameraTip = document.querySelector("#textCameraTip");
 const autoCaptureInput = document.querySelector("#autoCapture");
 const retryButton = document.querySelector("#retryButton");
+const labelButton = document.querySelector("#labelButton");
 const historyCard = document.querySelector("#historyCard");
 const historyList = document.querySelector("#historyList");
 const lineSpacingInput = document.querySelector("#lineSpacing");
@@ -194,6 +195,8 @@ function showSelectedImage(blob) {
   lastScan = null;
   retryButton.hidden = true;
   retryButton.disabled = false;
+  labelButton.hidden = true;
+  labelButton.disabled = false;
 }
 
 // Light, zoom and tap-to-focus, on phones whose camera offers them to websites
@@ -878,19 +881,32 @@ function setRulerView(on) {
 // Shows the result in blocks: what it is, then what the label suggests. Read
 // aloud speaks the blocks in order, each with a short lead-in, and highlights the words.
 // unsure: the name is only a low-confidence guess, so say "might be", not "is".
+// With a label reading ("Read the label"), the label's words are the result:
+// main words, then the important facts, then anything that could not be read.
 function renderResult(result) {
-  const { label, explanation, product, unsure } = result;
-  const blocks = [
-    { body: `${nameSentence(label, unsure)} ${explanation}` },
-    product && { heading: "The label suggests", lead: "The label suggests this is ", body: product },
-  ].filter(Boolean);
+  const { label, explanation, product, unsure, reading } = result;
+  const blocks = reading
+    ? [
+      reading.main.length && { lead: "The label says: ", body: reading.main.join("\n"), className: "label-main" },
+      reading.facts.length && {
+        heading: "Important",
+        body: reading.facts.map(([name, value]) => `${name}: ${value}`).join("\n"),
+        className: "fact-lines",
+      },
+      reading.unclear && { heading: "Check this yourself", lead: "Check this yourself: ", body: reading.unclear, className: "check-it" },
+    ].filter(Boolean)
+    : [
+      { body: `${nameSentence(label, unsure)} ${explanation}` },
+      product && { heading: "The label suggests", lead: "The label suggests this is ", body: product },
+    ].filter(Boolean);
 
   activeWord = null;
   resultContent.replaceChildren();
   const title = document.createElement("h3");
   title.className = "object-title";
   title.tabIndex = -1; // so focus can move here and screen readers announce the result
-  title.textContent = label;
+  title.textContent = reading ? reading.item || label : label;
+  if (reading) title.classList.add("item-kind");
   if (unsure) {
     const question = document.createElement("span");
     question.setAttribute("aria-hidden", "true");
@@ -914,7 +930,7 @@ function renderResult(result) {
       section.append(heading);
     }
     const paragraph = document.createElement("p");
-    paragraph.className = "object-description";
+    paragraph.className = block.className ? `object-description ${block.className}` : "object-description";
     if (currentDescription) currentDescription += " ";
     const offset = currentDescription.length + (block.lead || "").length;
     for (const word of renderReadableText(paragraph, block.body)) {
@@ -924,6 +940,17 @@ function renderResult(result) {
     currentDescription += `${block.lead || ""}${block.body}${/[.!?。！？]$/.test(block.body) ? "" : "."}`;
     section.append(paragraph);
     resultContent.append(section);
+  }
+  // The rest of the label is folded away and not read aloud, so the result stays short.
+  if (reading?.other.length) {
+    const rest = document.createElement("details");
+    rest.className = "result-block label-other";
+    const summary = document.createElement("summary");
+    summary.textContent = "Everything else on the label";
+    const text = document.createElement("p");
+    text.textContent = reading.other.join("\n");
+    rest.append(summary, text);
+    resultContent.append(rest);
   }
   readButton.disabled = !("speechSynthesis" in window);
 }
@@ -946,6 +973,7 @@ function rememberScan(result) {
       stopReading();
       renderResult(scan.result);
       retryButton.hidden = true;
+      labelButton.hidden = true;
       setStatus(`Showing an earlier scan: ${scan.result.label}.`, "info");
       resultContent.querySelector(".object-title")?.focus();
     });
@@ -1503,18 +1531,18 @@ const CAREFUL_TIMEOUT_MS = 60000;
 
 // Sends the photo (or the closest object's crop) to the ClearView cloud.
 // careful: use the slower, smarter model.
-async function askCloud(image, { careful = false } = {}) {
+async function askCloud(image, { careful = false, label = false } = {}) {
   if (!navigator.onLine) throw new Error("You're offline. Connect to the internet and try again.");
   let response;
   try {
-    response = await fetch(careful ? "/api/identify?careful=1" : "/api/identify", {
+    response = await fetch(label ? "/api/identify?label=1" : careful ? "/api/identify?careful=1" : "/api/identify", {
       method: "POST",
       headers: {
         "Content-Type": image.type || "image/jpeg",
         "X-ClearView-Client": "phone",
       },
       body: image,
-      signal: AbortSignal.timeout(careful ? CAREFUL_TIMEOUT_MS : CLOUD_TIMEOUT_MS),
+      signal: AbortSignal.timeout(careful || label ? CAREFUL_TIMEOUT_MS : CLOUD_TIMEOUT_MS),
     });
   } catch (error) {
     console.error("Cloud request failed", error);
@@ -1583,6 +1611,7 @@ async function scanImage({ again = false } = {}) {
   stopReading();
   scanButton.disabled = true;
   retryButton.disabled = true;
+  labelButton.disabled = true;
   scanButton.textContent = "Identifying…";
   setStatus(again
     ? "Looking more carefully. This can take up to a minute…"
@@ -1620,8 +1649,9 @@ async function scanImage({ again = false } = {}) {
     const sameAgain = again && lastScan?.label.toLowerCase() === result.label.toLowerCase();
     renderResult(result);
     rememberScan(result);
-    lastScan = { detected, label: result.label };
+    lastScan = { detected, label: result.label, result };
     retryButton.hidden = false;
+    labelButton.hidden = false;
     resultContent.parentElement.scrollIntoView({
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "nearest",
@@ -1641,7 +1671,48 @@ async function scanImage({ again = false } = {}) {
     if (!outdated()) {
       scanButton.disabled = false;
       retryButton.disabled = false;
+      labelButton.disabled = false;
       scanButton.textContent = "Identify object";
+    }
+  }
+}
+
+// "Read the label": a slower, stronger model reads every word on the label of
+// the whole photo (the label may reach past the closest object's box) and sorts
+// it. It uses more of the free daily allowance, so it runs only when asked.
+async function readLabel() {
+  if (!selectedImage || !lastScan) return;
+  const run = scanRun;
+  const outdated = () => run !== scanRun;
+  stopReading();
+  labelButton.disabled = true;
+  scanButton.disabled = true;
+  retryButton.disabled = true;
+  setStatus("Reading the label. This takes about 20 seconds…");
+  try {
+    const { reading } = await askCloud(selectedImage, { label: true });
+    if (outdated()) return;
+    if (!reading) {
+      setStatus("I couldn't read any words on this label. Move closer, avoid glare, and try again.", "warning");
+      return;
+    }
+    const result = { ...lastScan.result, reading };
+    renderResult(result);
+    // Recent scans then show the label reading too.
+    if (recentScans[0]?.result === lastScan.result) recentScans[0].result = result;
+    lastScan.result = result;
+    labelButton.hidden = true; // a second read costs as much and says the same
+    setStatus(reading.unclear ? "Read the label. Some of it couldn't be read: see below." : "Read the label.",
+      reading.unclear ? "warning" : "success");
+    resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
+    if (autoReadInput.checked) readAloud();
+  } catch (error) {
+    if (!outdated()) setStatus(error.message || "Could not read the label. Please try again.", "error");
+  } finally {
+    if (!outdated()) {
+      labelButton.disabled = false;
+      scanButton.disabled = false;
+      retryButton.disabled = false;
     }
   }
 }
@@ -1660,6 +1731,7 @@ photoButton.addEventListener("click", () => photoInput.click());
 photoInput.addEventListener("change", () => preparePhoto(photoInput.files?.[0]));
 scanButton.addEventListener("click", () => scanImage());
 retryButton.addEventListener("click", () => scanImage({ again: true }));
+labelButton.addEventListener("click", readLabel);
 autoCaptureInput.addEventListener("change", () => {
   if (cameraStream) watchObjectCamera();
 });

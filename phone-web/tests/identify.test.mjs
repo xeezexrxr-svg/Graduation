@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, parseRecognition, readAiResult } from "../functions/api/identify.js";
+import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
 
 // Calls /api/identify with a fake Workers AI and returns the models it was asked to use.
 async function modelsUsed(query, branch) {
@@ -152,4 +152,46 @@ test("label reading ignores answers that echo the instructions instead of real t
   assert.equal(read("").recognizedText, "");
   assert.equal(read("烏龍茶 無糖").recognizedText, "烏龍茶 無糖");
   assert.equal(read("cero emisiones").recognizedText, "cero emisiones");
+});
+
+// "Read the label": real answers from the 2026-12-03 label test (evaluation/label-test/answers.json).
+test("a label reading keeps exact words, and says what could not be read", () => {
+  const reading = parseLabelReading('{"item":"milk carton","main":["福樂","鈣多多"],"brand":"FreshDelight","type":"低脂牛乳","dates":"有效日期 2026 (rest of date obscured by cap)","unclear":"The full use-by date is partly hidden behind the white cap.","other":["Vit D","補鈣金字塔","乳飲品"]}');
+  assert.deepEqual(reading.main, ["福樂", "鈣多多"]);
+  assert.deepEqual(reading.facts, [["Brand", "FreshDelight"], ["Type", "低脂牛乳"], ["Dates", "有效日期 2026 (rest of date obscured by cap)"]]);
+  assert.match(reading.unclear, /hidden behind the white cap/);
+  assert.deepEqual(reading.other, ["Vit D", "補鈣金字塔", "乳飲品"]);
+});
+
+test("slightly broken label JSON is still read field by field", () => {
+  // Qwen listed "other" as "a","b" without brackets on the cereal photo.
+  const reading = parseLabelReading('{"item":"breakfast cereal","main":["KOKO KRUNCH","可可脆片"],"brand":"雀巢 Nestlé","size":"NET WEIGHT 淨重 330 g","other":"Whole Grain* Guaranteed TM","無添加人工色素 No Artificial Colours","unclear":"The small footnote line is partly cut off."}');
+  assert.deepEqual(reading.main, ["KOKO KRUNCH", "可可脆片"]);
+  assert.deepEqual(reading.facts, [["Brand", "雀巢 Nestlé"], ["Size", "NET WEIGHT 淨重 330 g"]]);
+  assert.deepEqual(reading.other, ["Whole Grain* Guaranteed TM", "無添加人工色素 No Artificial Colours"]);
+  assert.match(reading.unclear, /cut off/);
+});
+
+test("'unclear' and empty placeholders are not shown as facts", () => {
+  // Mistral filled fields it could not see with "unclear" or [] (in a ```json fence).
+  const reading = parseLabelReading('```json\n{"item":"milk","main":["福樂 鈣多多"],"brand":"Fresh Delight","dose":"unclear","allergens":"","dates":[],"warnings":"none"}\n```');
+  assert.deepEqual(reading.facts, [["Brand", "Fresh Delight"]]);
+  assert.equal(parseLabelReading("I cannot read this photo."), null);
+});
+
+test("'Read the label' asks Qwen and returns the sorted reading only", async () => {
+  const used = [];
+  const env = {
+    CF_PAGES_BRANCH: "main",
+    AI: { run: async (model) => { used.push(model); return { response: '{"item":"batteries","main":["Energizer MAX"],"dates":"12-2035"}' }; } },
+  };
+  const request = new Request("https://graduation-6j1.pages.dev/api/identify?label=1", {
+    method: "POST",
+    headers: { "Content-Type": "image/jpeg", [CLIENT_HEADER]: "test" },
+    body: new Uint8Array([1, 2, 3]),
+  });
+  const body = await (await onRequestPost({ request, env })).json();
+  assert.deepEqual(used, ["@cf/qwen/qwen3.8-27b"]);
+  assert.deepEqual(body.reading.facts, [["Dates", "12-2035"]]);
+  assert.equal(body.answer, undefined); // the raw answer is for test branches only
 });

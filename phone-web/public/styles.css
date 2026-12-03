@@ -647,8 +647,49 @@ button.camera-tool[aria-pressed="true"] {
   min-height: 60px;
 }
 
-.reading-actions .retry-button {
+.reading-actions .retry-button,
+.reading-actions .wide-button {
   grid-column: 1 / -1;
+}
+
+/* "Read the label": the label's own words are the result; the item's name is a small line above. */
+.object-title.item-kind {
+  margin-bottom: 2px;
+  color: var(--mute);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.object-description.label-main {
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.object-description.label-main,
+.object-description.fact-lines,
+.label-other p {
+  white-space: pre-line;
+}
+
+.object-description.check-it {
+  padding: 8px 12px;
+  border-left: 5px solid var(--warning);
+  border-radius: 6px;
+  background: var(--raise);
+}
+
+.label-other summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.label-other p {
+  margin: 8px 0 0;
 }
 
 /* Recent scans, newest first. */
