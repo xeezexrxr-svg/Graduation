@@ -496,3 +496,16 @@ test("a held-back date is decided by a third read", async () => {
   assert.equal(heldBack({ unclear: "I could not read the date for sure. Check it yourself." }), true);
   assert.equal(heldBack({ unclear: "Some small text is blurry." }), false);
 });
+
+test("two other reads that agree on a date outvote the main read", async () => {
+  const { majorityDate } = await import("../functions/api/identify.js");
+  const reading = { item: "pork", main: ["五花火鍋片"], facts: [["Dates", "有效日期 2024.12.05"]], unclear: "", other: [] };
+  // Real case: the sticker says 2026.12.05.
+  const fixed = majorityDate(reading, "有效日期 2026.12.05\n348 45.0 157", "2026.12.05\n348");
+  assert.deepEqual(fixed.facts, [["Dates", "有效日期 2026.12.05"]]);
+  assert.deepEqual(checkLabelReading(fixed, "有效日期 2026.12.05\n2026.12.05").facts, [["Dates", "有效日期 2026.12.05"]]);
+  // The other two disagree with each other: nothing is changed (and the date stays held back).
+  assert.deepEqual(majorityDate(reading, "2026.12.05", "2026.12.06").facts, reading.facts);
+  // Already confirmed: unchanged.
+  assert.deepEqual(majorityDate(reading, "2024.12.05", "2026.12.05").facts, reading.facts);
+});

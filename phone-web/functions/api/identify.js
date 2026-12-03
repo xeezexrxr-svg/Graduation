@@ -255,6 +255,26 @@ const TIE_BREAK_QUESTION = "Look closely at the main product in this photo and w
   + "printed, every date, every dose or direction of use, every size or weight, and every row of the "
   + "nutrition table with all of its numbers (name and values on one line, separated by |). Ignore shelf "
   + "price tags. Leave out anything not fully readable. Answer with those lines only.";
+// When the main read's one date is not in the other reads, but those two agree on one
+// date of the same shape, theirs is used: 2 of 3 reads. (A pork sticker's 2026.12.05 was
+// read as 2024.12.05 by the main read and as 2026.12.05 by the other two.)
+const DATE_TOKEN = /\d{1,4}[.\/-]\d{1,2}(?:[.\/-]\d{1,4})?/g;
+export function majorityDate(reading, checkAnswer, tieAnswer) {
+  const dates = reading?.facts.find(([name]) => name === "Dates");
+  if (!dates) return reading;
+  const own = tightNumbers(dates[1]).match(DATE_TOKEN) || [];
+  if (own.length !== 1) return reading;
+  const tokens = (text) => new Map((tightNumbers(text).match(DATE_TOKEN) || []).map((token) => [numberKey(token), token]));
+  const checked = tokens(checkAnswer);
+  const tied = tokens(tieAnswer);
+  if (checked.has(numberKey(own[0]))) return reading;
+  const shape = (token) => numberKey(token).split(".").map((part) => part.length).join("-");
+  const agreed = [...checked.keys()].filter((key) => tied.has(key) && shape(key) === shape(own[0]));
+  if (agreed.length !== 1) return reading;
+  const fixed = tightNumbers(dates[1]).replace(own[0], checked.get(agreed[0]));
+  return { ...reading, facts: reading.facts.map((fact) => (fact === dates ? ["Dates", fixed] : fact)) };
+}
+
 // A date, dose or size left out, or a nutrition number shown as ?, after the check.
 export const heldBack = (reading) => Boolean(reading)
   && /could not read (the date|the size|how much|a nutrition)|nutrition table could not be read for sure/.test(reading.unclear || "");
@@ -999,7 +1019,9 @@ export async function onRequestPost({ request, env }) {
         tieBreak = await hedged(() => askChatModel(env, CHECK_MODEL, imageUri, TIE_BREAK_QUESTION, 1500, {
           detail: "high", thinking: false,
         })).catch(() => null);
-        if (tieBreak?.answer) reading = checkLabelReading(parsed, `${check.answer}\n${tieBreak.answer}`);
+        if (tieBreak?.answer) {
+          reading = checkLabelReading(majorityDate(parsed, check.answer, tieBreak.answer), `${check.answer}\n${tieBreak.answer}`);
+        }
       }
       if (part === "text") {
         // Without a check, other words are not shown as if they were checked.
