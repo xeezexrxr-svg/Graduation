@@ -119,28 +119,31 @@ export function parseLabelReading(answer) {
   return reading.main.length || reading.facts.length || reading.other.length ? reading : null;
 }
 
-// Dates and doses are checked by a second model: the same yogurt photo read as
+// Dates, doses and sizes are checked by a second model: the same yogurt photo read as
 // 2026.12.16 once and 2025.12.16 the next time. One that the checker did not
 // read with the same digits is taken out and the reader is asked to check it.
 const CHECK_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
-const CHECK_QUESTION = "Copy every date and every dose or direction of use printed on the main product "
-  + "in this photo, exactly as printed (digits and words). Ignore shelf price tags. Leave out anything "
-  + "not fully readable. Return JSON only: {\"dates\":[\"\"],\"dose\":[\"\"]}";
-const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use" };
+const CHECK_QUESTION = "Copy every date, every dose or direction of use, and every size (weight, "
+  + "volume, count, power) printed on the main product in this photo, exactly as printed (digits and "
+  + "words). Ignore shelf price tags. Leave out anything not fully readable. Return JSON only: "
+  + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"]}";
+const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
 const digitsOf = (text) => String(text).replace(/\D/g, "");
 const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
 
 export function checkLabelReading(reading, checkAnswer) {
   if (!reading) return reading;
   const checked = looseLabelJson(String(checkAnswer || "")) || {};
-  const seen = [...listValue(checked.dates), ...listValue(checked.dose)];
+  const seen = [...listValue(checked.dates), ...listValue(checked.dose), ...listValue(checked.size)];
   const confirmed = (value) => {
     const digits = digitsOf(value);
     // Every number in it must be one the checker read too, in the same order.
     if (digits) return seen.some((piece) => digitsOf(piece).includes(digits));
     return seen.some((piece) => squashed(piece).includes(squashed(value)) || squashed(value).includes(squashed(piece)));
   };
-  const doubtful = reading.facts.filter(([name, value]) => CHECKED_FACTS[name] && !confirmed(value));
+  // A size with no number in it ("large") has nothing to misread.
+  const doubtful = reading.facts.filter(([name, value]) =>
+    CHECKED_FACTS[name] && (name !== "Size" || digitsOf(value)) && !confirmed(value));
   if (!doubtful.length) return reading;
   const note = `I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`;
   return {

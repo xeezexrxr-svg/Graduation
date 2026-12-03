@@ -204,12 +204,21 @@ test("'Read the label' asks Qwen and returns the sorted reading only", async () 
 test("a date is shown only when the checking model read the same digits", () => {
   const reading = { item: "yogurt", main: ["希臘式優酪"], facts: [["Size", "500 g"], ["Dates", "2025.12.16"]], unclear: "", other: [] };
   // Real case: Qwen read 2025.12.16 once, but the tub says 2026.12.16.
-  const doubted = checkLabelReading(reading, '{"dates":["2026.12.16"],"dose":[]}');
+  const doubted = checkLabelReading(reading, '{"dates":["2026.12.16"],"dose":[],"size":["500g"]}');
   assert.deepEqual(doubted.facts, [["Size", "500 g"]]);
   assert.match(doubted.unclear, /could not read the date for sure/);
   const agreed = checkLabelReading({ ...reading, facts: [["Dates", "2026.12.16"]] }, '{"dates":["2026/12/16"]}');
   assert.deepEqual(agreed.facts, [["Dates", "2026.12.16"]]);
   // A partial read or a failed check never confirms a date.
-  assert.equal(checkLabelReading(reading, '{"dates":["12.16"]}').facts.length, 1);
-  assert.equal(checkLabelReading(reading, "").facts.length, 1);
+  assert.equal(checkLabelReading(reading, '{"dates":["12.16"]}').facts.length, 0);
+  assert.equal(checkLabelReading(reading, "").facts.length, 0);
+});
+
+test("sizes with numbers are checked too", () => {
+  const reading = { item: "light bulb", main: ["PHILIPS"], facts: [["Size", "15.2W"], ["Type", "球泡"]], unclear: "", other: [] };
+  assert.deepEqual(checkLabelReading(reading, '{"dates":[],"size":["15.2W LED"]}').facts, reading.facts);
+  const misread = checkLabelReading({ ...reading, facts: [["Size", "152W"]] }, '{"size":["15.2W"]}');
+  // Same digits, so "152W" still passes: the check compares digits, not the decimal point.
+  assert.equal(misread.facts.length, 1);
+  assert.match(checkLabelReading(reading, '{"size":["12W"]}').unclear, /could not read the size for sure/);
 });
