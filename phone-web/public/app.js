@@ -905,7 +905,7 @@ function renderResult(result) {
         body: reading.facts.map(([name, value]) => `${name}: ${value}`).join("\n"),
         className: "fact-lines",
       },
-      reading.nutrition && { heading: reading.nutrition.title || "Nutrition", nutrition: reading.nutrition },
+      reading.nutrition && { heading: splitMarks(reading.nutrition.title).text || "Nutrition", nutrition: reading.nutrition },
       reading.unclear && { heading: "Check this yourself", lead: "Check this yourself: ", body: reading.unclear, className: "check-it" },
     ].filter(Boolean)
     : [
@@ -935,10 +935,12 @@ function renderResult(result) {
   wordElements = [];
   // Puts text in `element` as tappable words and adds it to what Read aloud says.
   // end: the mark that ends this piece in speech (a full stop pauses between blocks).
-  const addReadable = (element, text, lead = "", end = ".") => {
+  const addReadable = (element, marked, lead = "", end = ".") => {
+    const { text, unsure } = splitMarks(marked);
     if (currentDescription) currentDescription += " ";
     const offset = currentDescription.length + lead.length;
     for (const word of renderReadableText(element, text)) {
+      if (unsure.some(([from, to]) => word.start < to && word.end > from)) word.element.classList.add("unsure-word");
       wordElements.push({ ...word, start: word.start + offset, end: word.end + offset });
     }
     currentDescription += `${lead}${text}${/[.!?。！？:,]$/.test(text) ? "" : end}`;
@@ -969,11 +971,45 @@ function renderResult(result) {
     const summary = document.createElement("summary");
     summary.textContent = "All other words on the label";
     const text = document.createElement("p");
-    text.textContent = reading.other.join("\n");
+    for (const [index, line] of reading.other.entries()) {
+      if (index) text.append("\n");
+      appendMarked(text, line);
+    }
     rest.append(summary, text);
     resultContent.append(rest);
   }
   readButton.disabled = !("speechSynthesis" in window);
+}
+
+// Words the second read did not read the same way come wrapped in ⟦ ⟧. Returns
+// the text without the marks and the [from, to) ranges that were marked.
+function splitMarks(marked) {
+  const unsure = [];
+  let text = "";
+  for (const piece of String(marked || "").split(/(⟦[^⟧]*⟧)/)) {
+    if (piece.startsWith("⟦") && piece.endsWith("⟧")) {
+      unsure.push([text.length, text.length + piece.length - 2]);
+      text += piece.slice(1, -1);
+    } else {
+      text += piece.replace(/[⟦⟧]/g, "");
+    }
+  }
+  return { text, unsure };
+}
+
+// Plain (not read-aloud) text with the unsure words given a dotted line.
+function appendMarked(parent, marked) {
+  const { text, unsure } = splitMarks(marked);
+  let cursor = 0;
+  for (const [from, to] of unsure) {
+    parent.append(text.slice(cursor, from));
+    const word = document.createElement("span");
+    word.className = "unsure-word";
+    word.textContent = text.slice(from, to);
+    parent.append(word);
+    cursor = to;
+  }
+  parent.append(text.slice(cursor));
 }
 
 // The nutrition table as a table: serving lines, then one row per nutrient,

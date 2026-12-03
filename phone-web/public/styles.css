@@ -716,6 +716,13 @@ button.camera-tool[aria-pressed="true"] {
   font-weight: 800;
 }
 
+/* A word the second read did not read the same way: check it yourself. */
+.unsure-word {
+  text-decoration: underline dotted var(--warning);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
 .object-description.nutrition-serving {
   font-size: 0.9em;
 }

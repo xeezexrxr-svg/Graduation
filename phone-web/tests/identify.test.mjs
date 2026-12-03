@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
+import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, hedged, markUnchecked, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
 
 // Calls /api/identify with a fake Workers AI and returns the models it was asked to use.
 async function modelsUsed(query, branch) {
@@ -277,7 +277,9 @@ test("a stray mark is not shown as the brand", () => {
 test("a date among the other words is kept only if the checker read it", () => {
   const reading = { item: "noodles", main: ["安城湯麵"], facts: [], unclear: "", other: ["7.07.15", "A 2314", "PRODUCT OF KOREA"] };
   assert.deepEqual(checkLabelReading(reading, '{"dates":[]}').other, ["A 2314", "PRODUCT OF KOREA"]);
-  assert.deepEqual(checkLabelReading(reading, '{"dates":["2027.07.15"]}').other, reading.other);
+  assert.deepEqual(checkLabelReading(reading, '{"dates":["7.07.15"]}').other, reading.other);
+  // A cut-off date is not confirmed by a different, whole one.
+  assert.deepEqual(checkLabelReading(reading, '{"dates":["2027.07.15"]}').other, ["A 2314", "PRODUCT OF KOREA"]);
   // Ordinary numbers are not dates.
   const sizes = { ...reading, other: ["0.5 mm", "15.2W", "1/2 cup (45g)"] };
   assert.deepEqual(checkLabelReading(sizes, '{"dates":[]}').other, sizes.other);
@@ -296,7 +298,7 @@ test("when the check does not come back, the numbers are hidden and the reader i
     CF_PAGES_BRANCH: "main",
     AI: {
       run: async (model, input) => {
-        if (input.messages[0].content[0].text.startsWith("Copy every date")) throw new Error("timeout");
+        if (input.messages[0].content[0].text.startsWith("Copy every line")) throw new Error("timeout");
         return { response: '{"item":"yogurt","main":["希臘式優酪"],"brand":"福樂","dates":"2026.12.16"}' };
       },
     },
@@ -310,4 +312,49 @@ test("when the check does not come back, the numbers are hidden and the reader i
   assert.deepEqual(reading.facts, [["Brand", "福樂"]]);
   assert.equal(reading.unchecked, true);
   assert.match(reading.unclear, /double-check the numbers in time/);
+});
+
+test("the tagged-line answer is read like the JSON one", () => {
+  const reading = parseLabelReading([
+    "ITEM: cookies", "MAIN: 奶油夾心餅乾", "SIZE: 300公克", "DATES: 有效日期：2027.03.18",
+    "TABLE: 營養標示", "SERVING: 每一份量 30公克", "COLUMNS: 每份 | 每100公克",
+    "ROW: 熱量 | 152大卡 | 507大卡", "ROW: 鈉 | 95毫克 | 317毫克", "TEXT: 製造商：大福食品股份有限公司",
+  ].join("\n"));
+  assert.deepEqual(reading.main, ["奶油夾心餅乾"]);
+  assert.deepEqual(reading.facts, [["Size", "300公克"], ["Dates", "有效日期：2027.03.18"]]);
+  assert.deepEqual(reading.nutrition, { title: "營養標示", serving: ["每一份量 30公克"], columns: ["每份", "每100公克"], rows: [["熱量", "152大卡", "507大卡"], ["鈉", "95毫克", "317毫克"]] });
+  assert.deepEqual(reading.other, ["製造商：大福食品股份有限公司"]);
+});
+
+test("the checker's plain lines confirm numbers row by row and words one by one", () => {
+  const reading = parseLabelReading("MAIN: 奶油夾心餅乾\nDATES: 有效日期：2027.03.18\nROW: 熱量 | 152大卡 | 507大卡\nROW: 糖 | 8.4公克 | 28.0公克\nTEXT: 保存方式：請置於陰涼乾燥處");
+  const check = "奶油夾心餅乾\n營養標示\n熱量 | 152大卡 | 507大卡\n糖 | 8.4公克 | 23.0公克\n有效日期：2027.03.18\n保存方式：請置於陰涼乾燥處";
+  const checked = checkLabelReading(reading, check);
+  assert.deepEqual(checked.nutrition.rows, [["熱量", "152大卡", "507大卡"], ["糖", "8.4公克", "?"]]);
+  assert.deepEqual(checked.facts, [["Dates", "有效日期：2027.03.18"]]);
+  assert.deepEqual(checked.main, ["奶油夾心餅乾"]);
+  assert.deepEqual(checked.other, ["保存方式：請置於陰涼乾燥處"]);
+});
+
+test("a word the checker read differently gets a dotted line (⟦ ⟧)", () => {
+  // Real misreads from 2026-12-03: "Refillable" for "Retractable", 하쉬 for 허쉬.
+  const corpus = "retractablegelrollerpen\n허쉬쿠키앤크림";
+  assert.deepEqual(markUnchecked("Refillable Gel Roller Pen", corpus, new Set()), { text: "⟦Refillable⟧ Gel Roller Pen", count: 1 });
+  assert.equal(markUnchecked("하쉬 쿠키 앤 크림", corpus, new Set()).text, "⟦하쉬⟧ 쿠키 앤 크림");
+  assert.equal(markUnchecked("極速鋼珠筆", "速鋼珠筆", new Set()).text, "⟦極⟧速鋼珠筆");
+  assert.equal(markUnchecked("90 g", "", new Set(["90"])).text, "90 ⟦g⟧");
+});
+
+test("a slow read is asked again and the first answer wins", async () => {
+  let calls = 0;
+  const value = await hedged(() => {
+    calls += 1;
+    return new Promise((resolve) => setTimeout(() => resolve(calls === 1 ? "slow" : "fast"), calls === 1 ? 200 : 10));
+  }, 50);
+  assert.equal(value, "fast");
+  assert.equal(calls, 2);
+  // A quick answer is never asked twice.
+  let once = 0;
+  assert.equal(await hedged(async () => { once += 1; return "ok"; }, 50), "ok");
+  assert.equal(once, 1);
 });

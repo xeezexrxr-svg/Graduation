@@ -36,27 +36,31 @@ const LABEL_QUESTION = "Is any text printed or written on the object? If yes, co
 // Shelf price tags are left out: on 9 photos the worst wrong facts came from them
 // (a price under glare guessed as 199; a 2-for deal's average read as the price).
 const LABEL_MODEL = "@cf/qwen/qwen3.8-27b";
+// Tagged lines, not JSON: no quotes or brackets to write, so the answer comes faster.
 const FULL_LABEL_QUESTION = "Read the label of the main product in this photo for someone who finds "
   + "reading hard. Accuracy matters more than completeness. Rules: copy words and numbers exactly as "
   + "printed, in their original language and script (do not translate, do not change Traditional "
   + "Chinese to Simplified). Never guess or complete a word, number or date: if any part of it is cut "
-  + "off, blurred, covered or under glare, leave it out and name it in \"unclear\". Use only text on "
-  + "the main product itself; ignore shelf price tags and signs. Dates: copy each one with its printed label "
-  + "(for example 有效日期, EXP), only if every digit is readable; a date that is not fully readable "
-  + "goes only in \"unclear\". Fields hold only text printed on the label, never your own notes. "
-  + "\"unclear\" is one short sentence in simple everyday English words that a child knows. "
+  + "off, blurred, covered or under glare, leave it out and name it in UNCLEAR. Use only text on "
+  + "the main product itself; ignore shelf price tags and signs. Dates: copy each one with its printed "
+  + "label (for example 有效日期, EXP), only if every digit is readable; a date that is not fully "
+  + "readable goes only in UNCLEAR. Lines hold only text printed on the label, never your own notes. "
   + "Nutrition table (營養標示, Nutrition Facts): only if one is printed and visible in this photo, "
-  + "copy every row in order, each value in the row it is printed on; write \"?\" for a value you "
-  + "cannot read. Never fill in a table or allergens from what such products usually contain. "
-  + "Allergens: only a printed allergen line (過敏原, 含有, Contains, May contain). "
-  + "Return JSON only, leaving out fields you cannot see: "
-  + "{\"item\":\"what it is, in 1-3 plain English words\",\"main\":[\"the biggest words on the label, "
-  + "1-3 lines\"],\"brand\":\"\",\"type\":\"\",\"size\":\"weight, volume or count\","
-  + "\"dates\":\"\",\"dose\":\"for medicine or supplements only: how much to take and how often\",\"allergens\":\"\",\"warnings\":\"\","
-  + "\"nutrition\":{\"title\":\"\",\"serving\":[\"lines above the table, such as the serving size\"],"
-  + "\"columns\":[\"the column headings\"],\"rows\":[[\"row name\",\"value\",\"value\"]]},"
-  + "\"unclear\":\"what important text you could not read\",\"other\":[\"every other line of "
-  + "readable text on the product that is not in another field, small print too, in reading order\"]}";
+  + "copy every row in order, each value in the row it is printed on; write ? for a value you cannot "
+  + "read. Never fill in a table or allergens from what such products usually contain. "
+  + "Allergens: only a printed allergen line (過敏原, 含有, Contains, May contain). DOSE is for medicine "
+  + "or supplements only.\n"
+  + "Answer only with lines like these, each starting with its tag, leaving out tags you have nothing for:\n"
+  + "ITEM: what it is, in 1-3 plain English words\n"
+  + "MAIN: one line of the biggest words on the label (up to 3 MAIN lines)\n"
+  + "BRAND: \nTYPE: \nSIZE: weight, volume or count\nDATES: \nDOSE: how much to take and how often\n"
+  + "ALLERGENS: \nWARNINGS: \n"
+  + "TABLE: the nutrition table's title\nSERVING: a line above the table, such as the serving size\n"
+  + "COLUMNS: column headings separated by |\nROW: row name | value | value (one ROW line per table row)\n"
+  + "UNCLEAR: one short sentence, in simple everyday English words a child knows, about important text "
+  + "you could not read\n"
+  + "TEXT: one line of any other readable text on the product, small print too (one TEXT line per "
+  + "printed line, in reading order)";
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -155,8 +159,34 @@ function parseNutrition(value) {
   };
 }
 
+const TAGS = {
+  ITEM: "item", MAIN: "main", BRAND: "brand", TYPE: "type", SIZE: "size", DATES: "dates", DOSE: "dose",
+  ALLERGENS: "allergens", WARNINGS: "warnings", UNCLEAR: "unclear", TEXT: "other",
+};
+
+function taggedFields(text) {
+  const fields = { main: [], other: [] };
+  const table = { serving: [], columns: [], rows: [] };
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.replace(/^[\s*•-]+/, "").match(/^([A-Z]+)\s*[:：]\s*(.*)$/);
+    if (!match) continue;
+    const [, tag, value] = match;
+    const cells = () => value.split("|").map((cell) => cell.trim());
+    if (tag === "MAIN" || tag === "TEXT") fields[TAGS[tag]].push(value);
+    else if (TAGS[tag]) fields[TAGS[tag]] = fields[TAGS[tag]] ? `${fields[TAGS[tag]]}; ${value}` : value;
+    else if (tag === "TABLE") table.title = value;
+    else if (tag === "SERVING") table.serving.push(value);
+    else if (tag === "COLUMNS") table.columns = cells().filter(Boolean);
+    else if (tag === "ROW") table.rows.push(cells());
+  }
+  if (table.rows.length) fields.nutrition = table;
+  return fields;
+}
+
 export function parseLabelReading(answer) {
-  const fields = looseLabelJson(String(answer || ""));
+  const text = String(answer || "");
+  // Older answers (and the tests) are JSON; the label question now asks for tagged lines.
+  const fields = /^\s*(```(json)?\s*)?\{/.test(text) ? looseLabelJson(text) : taggedFields(text);
   if (!fields || typeof fields !== "object") return null;
   // Big words past the third line are kept, at the top of the other words.
   const allMain = listValue(fields.main);
@@ -188,16 +218,43 @@ export function parseLabelReading(answer) {
 // Llama 4 shifted nutrition rows on tilted photos and doubted 41 of 94 right
 // numbers; a second Qwen read confirmed all 94 and confirmed nothing wrong.
 const CHECK_MODEL = "@cf/qwen/qwen3.8-27b";
-const CHECK_QUESTION = "Copy every date, every dose or direction of use, and every size (weight, "
-  + "volume, count, power) printed on the main product in this photo, exactly as printed (digits and "
-  + "words), and every row of its nutrition table if it has one. Ignore shelf price tags. Leave out "
-  + "anything not fully readable. Return JSON only: "
-  + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"],\"nutrition\":[[\"row name\",\"value\",\"value\"]]}";
-// The checker can also copy every line of text, so words can be double-checked too.
-const CHECK_TEXT_QUESTION = CHECK_QUESTION.replace("Return JSON only: {",
-  "Also copy every line of readable text on the main product, exactly as printed, in reading order. "
-  + "Return JSON only: {\"text\":[\"\"],");
+const CHECK_QUESTION = "Copy every line of readable text on the main product in this photo, exactly "
+  + "as printed (do not translate), one printed line per line of your answer, in reading order. For a "
+  + "table row, put its name and values on one line, separated by |. Ignore shelf price tags. Leave out "
+  + "anything not fully readable. Answer with the copied lines only.";
 const CHECK_GRACE_MS = 35000;
+// Some reads wait 20-80 s in Cloudflare's queue before they start (one 92-token
+// check took 28 s; it normally takes 3). If a read has not answered by then, the
+// same request is sent again and the first answer wins. Costs more only when it happens.
+const HEDGE_AFTER_MS = 16000;
+
+export function hedged(call, afterMs = HEDGE_AFTER_MS) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let running = 0;
+    let lastError;
+    const attempt = () => {
+      running += 1;
+      call().then((value) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(value);
+        }
+      }, (error) => {
+        running -= 1;
+        lastError = error;
+        if (!settled && running === 0) {
+          settled = true;
+          clearTimeout(timer);
+          reject(lastError);
+        }
+      });
+    };
+    const timer = setTimeout(() => { if (!settled) attempt(); }, afterMs);
+    attempt();
+  });
+}
 // Looks like a date: 2026.11.23, 7.07.15, 12/2035, 2026-12-16.
 const DATE_LIKE = /\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4}|\b\d{1,2}[\/-]\d{4}\b/;
 const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
@@ -206,58 +263,141 @@ const digitsOf = (text) => String(text).replace(/\D/g, "");
 const NUMBER = /\d+(?:[.\/\-:]\d+)*/g;
 const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
 
+// The checker's answer as lines. JSON answers (older checks, tests) become lines too.
+function checkLines(checkAnswer) {
+  const text = String(checkAnswer || "");
+  if (/^\s*(```(json)?\s*)?\{/.test(text)) {
+    const fields = looseLabelJson(text) || {};
+    return {
+      fullText: Array.isArray(fields.text),
+      lines: [
+        ...listValue(fields.text), ...listValue(fields.dates), ...listValue(fields.dose), ...listValue(fields.size),
+        ...(Array.isArray(fields.nutrition) ? fields.nutrition : []).filter(Array.isArray)
+          .map((row) => row.map(plainValue).join(" | ")),
+      ],
+    };
+  }
+  const lines = text.split(/\r?\n/).map((line) => line.replace(/^[\s*•-]+/, "").trim()).filter(Boolean);
+  return { fullText: lines.length > 0, lines };
+}
+
+// Marks with ⟦ ⟧ the words the checker did not read the same way. A Chinese,
+// Japanese or Korean character counts as read when it and a neighbour appear
+// together in the checker's text; other words and numbers must appear whole.
+const CJK_RUN = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+/u;
+const CHECK_UNIT = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]+|\d+(?:[.\/\-:]\d+)*|[\p{L}\p{N}][\p{L}\p{N}'’]*/gu;
+
+export function markUnchecked(text, corpus, numbers) {
+  let marked = "";
+  let cursor = 0;
+  let count = 0;
+  for (const match of String(text).matchAll(CHECK_UNIT)) {
+    const unit = match[0];
+    marked += text.slice(cursor, match.index);
+    cursor = match.index + unit.length;
+    if (CJK_RUN.test(unit)) {
+      const chars = [...unit];
+      const ok = chars.map((char, index) => (chars.length === 1 ? corpus.includes(char)
+        : (index > 0 && corpus.includes(chars[index - 1] + char))
+          || (index < chars.length - 1 && corpus.includes(char + chars[index + 1]))));
+      chars.forEach((char, index) => {
+        if (!ok[index] && (index === 0 || ok[index - 1])) marked += "⟦";
+        marked += char;
+        if (!ok[index] && (index === chars.length - 1 || ok[index + 1])) marked += "⟧";
+      });
+      count += ok.filter((value) => !value).length;
+    } else {
+      // A number as printed (2027.03.18) must be one the checker read; a word must appear in its text.
+      const ok = /^\d[\d.\/:-]*$/.test(unit) ? numbers.has(digitsOf(unit)) : corpus.includes(unit.toLowerCase().replace(/’/g, "'"));
+      marked += ok ? unit : `⟦${unit}⟧`;
+      if (!ok) count += 1;
+    }
+  }
+  return { text: marked + text.slice(cursor), count };
+}
+
 export function checkLabelReading(reading, checkAnswer) {
   if (!reading) return reading;
-  const checked = looseLabelJson(String(checkAnswer || "")) || {};
-  const seen = [...listValue(checked.dates), ...listValue(checked.dose), ...listValue(checked.size)];
+  const { lines, fullText } = checkLines(checkAnswer);
+  // Every number the checker read, as printed with its dots or dashes.
+  const seenNumbers = new Set(lines.flatMap((line) => (line.match(NUMBER) || []).map(digitsOf)));
   const confirmed = (value) => {
     // Each number in it ("2026.11.23", "500 g") must be one the checker read too.
     // Numbers are checked one by one: a fact can hold two dates.
     const numbers = String(value).match(NUMBER) || [];
-    if (numbers.length) return numbers.every((number) => seen.some((piece) => digitsOf(piece).includes(digitsOf(number))));
-    return seen.some((piece) => squashed(piece).includes(squashed(value)) || squashed(value).includes(squashed(piece)));
+    if (numbers.length) return numbers.every((number) => seenNumbers.has(digitsOf(number)));
+    return lines.some((line) => squashed(line).includes(squashed(value)));
   };
   // A size with no number in it ("large") has nothing to misread.
   const doubtful = reading.facts.filter(([name, value]) =>
     CHECKED_FACTS[name] && (name !== "Size" || digitsOf(value)) && !confirmed(value));
   // A date in the other words needs the same check: a cut-off "7.07.15" once
   // landed there and could be taken for a whole date.
-  const other = reading.other.filter((piece) => !DATE_LIKE.test(piece) || confirmed(piece.match(DATE_LIKE)[0]));
+  let other = reading.other.filter((piece) => !DATE_LIKE.test(piece) || confirmed(piece.match(DATE_LIKE)[0]));
   const notes = [];
   if (doubtful.length) {
     notes.push(`I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`);
   }
-  const nutrition = checkNutrition(reading.nutrition, checked.nutrition);
+  const nutrition = checkNutrition(reading.nutrition, lines);
   // Not one number confirmed: the table may not be there at all (Qwen once
   // invented one for the front of a yogurt tub), so leave it out.
   const noTable = nutrition && !nutrition.confirmed;
   if (noTable) notes.push("I could not read a nutrition table in this photo.");
   else if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
-  if (!notes.length && other.length === reading.other.length) return reading;
+
+  let main = reading.main;
+  let facts = reading.facts.filter((fact) => !doubtful.includes(fact));
+  let table = noTable ? null : nutrition?.table;
+  // Words: only when the checker copied the whole label (not just numbers).
+  if (fullText) {
+    const corpus = lines.map((line) => line.toLowerCase().replace(/\s+/g, "").replace(/’/g, "'")).join("\n");
+    let unsureWords = 0;
+    const mark = (text) => {
+      const result = markUnchecked(text, corpus, seenNumbers);
+      unsureWords += result.count;
+      return result.text;
+    };
+    main = main.map(mark);
+    facts = facts.map(([name, value]) => [name, mark(value)]);
+    other = other.map(mark);
+    if (table) {
+      table = {
+        ...table,
+        title: mark(table.title),
+        serving: table.serving.map(mark),
+        rows: table.rows.map(([name, ...cells]) => [mark(name), ...cells]),
+      };
+    }
+    if (unsureWords) notes.push("Words with a dotted line could not be double-checked: check them yourself.");
+  }
+  if (!notes.length && other.length === reading.other.length && !fullText) return reading;
   const checkedReading = {
     ...reading,
+    main,
     other,
-    facts: reading.facts.filter((fact) => !doubtful.includes(fact)),
+    facts,
     unclear: [...notes, reading.unclear].filter(Boolean).join(" "),
   };
-  if (noTable) delete checkedReading.nutrition;
-  else if (nutrition) checkedReading.nutrition = nutrition.table;
+  if (table) checkedReading.nutrition = table;
+  else delete checkedReading.nutrition;
   return checkedReading;
 }
 
-// Each number in the table must be in the checker's row of the same name; a
-// number it did not read (or read in another row) becomes "?".
-function checkNutrition(table, checkerRows) {
+// Each number in the table must be on the checker's line for the row of the same
+// name; a number it did not read there (or read in another row) becomes "?".
+function checkNutrition(table, lines) {
   if (!table) return null;
-  const theirs = (Array.isArray(checkerRows) ? checkerRows : []).filter(Array.isArray)
-    .map((row) => ({ name: squashed(plainValue(row[0])), numbers: row.slice(1).map((cell) => digitsOf(plainValue(cell))) }));
+  const theirs = lines.map((line) => {
+    const name = line.includes("|") ? line.split("|")[0] : line.replace(/[\d.\/,%-].*$/, "");
+    return { name: squashed(name).replace(/[:：]$/, ""), numbers: (line.match(NUMBER) || []).map(digitsOf) };
+  }).filter((row) => row.name && row.numbers.length);
   let doubted = 0;
   let confirmed = 0;
   const rows = table.rows.map((row) => {
     const name = squashed(row[0]);
     // Same name first: "飽和脂肪" (saturated fat) also contains "脂肪" (fat).
     const match = theirs.find((other) => other.name === name)
-      || theirs.find((other) => other.name && (other.name.includes(name) || name.includes(other.name)));
+      || theirs.find((other) => other.name.includes(name) || name.includes(other.name));
     return [row[0], ...row.slice(1).map((cell) => {
       const digits = digitsOf(cell);
       if (cell === "?") {
@@ -606,12 +746,11 @@ export async function onRequestPost({ request, env }) {
       // unconfirmed, never trusted.
       const started = Date.now();
       const timing = {};
-      const wordCheck = testBranch && options.get("wordcheck") === "1";
-      const checking = askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri,
-        wordCheck ? CHECK_TEXT_QUESTION : CHECK_QUESTION, wordCheck ? 2500 : 900, {
+      const checkModel = (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL;
+      const checking = hedged(() => askChatModel(env, checkModel, imageUri, CHECK_QUESTION, 2500, {
         detail: "high",
         thinking: false,
-      }).then((result) => {
+      })).then((result) => {
         timing.check = (Date.now() - started) / 1000;
         return result;
       }).catch((error) => {
@@ -620,11 +759,10 @@ export async function onRequestPost({ request, env }) {
       });
       // No thinking step, sharp image: on 15 photos as accurate as thinking
       // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
-      const { answer = "", usage } = await askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
+      const { answer = "", usage } = await hedged(() => askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
         thinking: testBranch && options.get("think") === "on" ? undefined : false,
         detail: (testBranch && options.get("detail")) || "high",
-        json: testBranch && options.get("json") === "1",
-      });
+      }));
       timing.main = (Date.now() - started) / 1000;
       // The reader is waiting: give the check at most 35 more seconds (on a busy
       // evening 1 in 6 checks came back more than 20 s after the main read).
