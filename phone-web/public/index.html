@@ -136,6 +136,20 @@
 
         <section class="text-scanner" aria-label="Scan and read text">
           <fieldset class="tint-picker language-picker">
+            <legend>Read with</legend>
+            <div class="tint-options language-options">
+              <label class="tint-option">
+                <input type="radio" name="pageReader" value="online" checked>
+                <span>Online (more accurate)</span>
+              </label>
+              <label class="tint-option">
+                <input type="radio" name="pageReader" value="phone">
+                <span>This phone (private)</span>
+              </label>
+            </div>
+            <p class="picker-note" id="pageReaderNote">The photo is sent online to be read. It is not saved.</p>
+          </fieldset>
+          <fieldset class="tint-picker language-picker" id="ocrLanguagePicker" hidden>
             <legend>Text language</legend>
             <div class="tint-options language-options">
               <label class="tint-option">
@@ -198,6 +212,8 @@
             tabindex="0"
             hidden
           ></div>
+          <!-- Online reading: words the two reads disagreed on, to check on the page. -->
+          <p class="text-unsure" id="textUnsure" hidden></p>
           <div class="ruler-controls" id="rulerControls" hidden>
             <button class="button button-secondary" id="rulerPrevButton" type="button">Previous line</button>
             <button class="button button-secondary" id="rulerNextButton" type="button">Next line</button>

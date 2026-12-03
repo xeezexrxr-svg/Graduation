@@ -37,6 +37,7 @@ const copyTextButton = document.querySelector("#copyTextButton");
 const recognizedText = document.querySelector("#recognizedText");
 const textReadingPreview = document.querySelector("#textReadingPreview");
 const textScanStatus = document.querySelector("#textScanStatus");
+const textUnsure = document.querySelector("#textUnsure");
 const fontSizeInput = document.querySelector("#fontSize");
 const letterSpacingInput = document.querySelector("#letterSpacing");
 const speechRateInput = document.querySelector("#speechRate");
@@ -1568,6 +1569,16 @@ async function scanTextImage() {
   try {
     stopReading();
     if (rulerView) setRulerView(false);
+    textUnsure.hidden = true;
+    if (pageReaderMode() === "online" && navigator.onLine) {
+      try {
+        await readPageOnline(textSelectedImage);
+        return;
+      } catch (error) {
+        console.error("Online page reading failed; reading on this phone", error);
+        setTextScanStatus(`${error.message || "Couldn't read online."} Reading on this phone instead…`, "warning");
+      }
+    }
     const language = selectedOcrLanguage();
     setTextScanStatus(`Getting the ${OCR_LANGUAGES[language].name} reader ready…`);
     const worker = await getTextOcrWorker(language);
@@ -1598,6 +1609,50 @@ async function scanTextImage() {
     textScanInProgress = false;
     updateTextScanControls();
   }
+}
+
+// Read a page online: two separate reads; words they disagree on are listed under
+// the text ("Check these words on the page"), since the text box can't mark them.
+async function readPageOnline(image) {
+  setTextScanStatus("Reading the page online. This takes about 10 seconds…");
+  const photo = await shrinkPhoto(image, MAX_OCR_IMAGE_SIDE);
+  let response;
+  try {
+    response = await fetch("/api/identify?page=1", {
+      method: "POST",
+      headers: { "Content-Type": photo.type || "image/jpeg", "X-ClearView-Client": "phone" },
+      body: photo,
+      signal: AbortSignal.timeout(LABEL_TIMEOUT_MS),
+    });
+  } catch (error) {
+    throw new Error(error.name === "TimeoutError" ? "The page took too long to read online." : "Couldn't reach the internet.");
+  }
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload?.page) throw new Error(payload?.error || "Couldn't read the page online.");
+  const { lines, unsure, note } = payload.page;
+  const text = lines.join("\n").replace(/[⟦⟧]/g, "").trim();
+  recognizedText.value = text;
+  if (!text) {
+    setTextScanStatus("No text was found. Try a sharper, closer photo with the page upright and without glare.", "warning");
+    return;
+  }
+  if (unsure.length) {
+    textUnsure.textContent = `Check these words on the page: ${unsure.join("、")}`;
+    textUnsure.hidden = false;
+  }
+  setTextScanStatus(note || "Text read online and double-checked.", note ? "warning" : "success");
+}
+
+// The photo at most maxSide pixels on its longer side (a phone photo can be over the 4 MB limit).
+async function shrinkPhoto(blob, maxSide) {
+  const image = await loadImage(blob);
+  const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+  if (scale === 1 && blob.size < 3.5 * 1024 * 1024) return blob;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvasToJpeg(canvas, 0.9);
 }
 
 async function copyScannerText(selectedOnly) {
@@ -2024,6 +2079,28 @@ for (const option of document.querySelectorAll('input[name="tint"]')) {
   });
 }
 applyTint(document.documentElement.dataset.tint || "cream");
+
+// Read a page with: "online" (two cloud reads, far more accurate: 99–100% of characters
+// against 86–99% on this phone in the 2026-12-04 test) or "phone" (Tesseract, private).
+const ocrLanguagePicker = document.querySelector("#ocrLanguagePicker");
+const pageReaderNote = document.querySelector("#pageReaderNote");
+const pageReaderMode = () => document.querySelector('input[name="pageReader"]:checked')?.value || "online";
+function showPageReaderChoice() {
+  const online = pageReaderMode() === "online";
+  ocrLanguagePicker.hidden = online; // the online reader finds the language itself
+  pageReaderNote.textContent = online
+    ? "The photo is sent online to be read. It is not saved."
+    : "The photo stays on this phone.";
+}
+const savedPageReader = loadSetting("pageReader");
+for (const option of document.querySelectorAll('input[name="pageReader"]')) {
+  if (savedPageReader === "online" || savedPageReader === "phone") option.checked = option.value === savedPageReader;
+  option.addEventListener("change", () => {
+    saveSetting("pageReader", option.value);
+    showPageReaderChoice();
+  });
+}
+showPageReaderChoice();
 
 const savedOcrLanguage = loadSetting("ocrLanguage");
 for (const option of document.querySelectorAll('input[name="ocrLanguage"]')) {

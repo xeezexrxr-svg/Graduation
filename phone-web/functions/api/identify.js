@@ -268,7 +268,7 @@ export function checkPage(answer, checkAnswer) {
   const numbers = new Set(checkLines.flatMap((line) => (line.match(NUMBER) || []).map(numberKey)));
   const marked = kept.map((line) => markUnchecked(line, corpus, numbers).text);
   const unsure = [...new Set(marked.flatMap((line) => (line.match(/⟦[^⟧]*⟧/g) || []).map((word) => word.slice(1, -1))))];
-  if (unsure.length) notes.push("Words in the list below could not be double-checked: check them on the page.");
+  if (unsure.length) notes.push("The listed words could not be double-checked: check them on the page.");
   return { lines: marked, unsure, checked: true, note: notes.join(" ") };
 }
 // Some reads wait 20-80 s in Cloudflare's queue before they start (one 92-token

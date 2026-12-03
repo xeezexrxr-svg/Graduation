@@ -19,7 +19,7 @@ The mobile ClearView website, designed for readers with dyslexia. It shares its 
 
 The website needs HTTPS for camera access and clipboard access, so use the deployed Cloudflare Pages URL on your phone. The photo picker remains available when camera access is denied or unavailable.
 
-The separate text scanner uses Tesseract.js in the browser to recognize English and Traditional Chinese. Open it from the three-line menu; its camera and photo picker are separate from object scanning. Its OCR models are downloaded on first use and cached by the browser; the selected image is processed on-device and is not uploaded for text scanning. Object identification still sends the image to Cloudflare Workers AI.
+**Read a page** has two readers. **Online (more accurate, the default)** sends the page photo (at most 2400 px) to `/api/identify?page=1`, where two separately worded Qwen 3.8 reads copy the page; words they disagree on are listed under the text to check on the page, a line stuck in a loop is left out, and pinyin / 注音 printed beside the characters is left out. On the test pages it got 99–100% of characters right (the on-phone reader: 86–100%, and it could not read a pinyin story book). **This phone (private)** keeps the photo on the phone and is used automatically when the online reader can't be reached. The on-phone text scanner uses Tesseract.js in the browser to recognize English and Traditional Chinese. Open it from the three-line menu; its camera and photo picker are separate from object scanning. Its OCR models are downloaded on first use and cached by the browser; the selected image is processed on-device and is not uploaded for text scanning. Object identification still sends the image to Cloudflare Workers AI.
 
 ## Deploy to Cloudflare Pages
 

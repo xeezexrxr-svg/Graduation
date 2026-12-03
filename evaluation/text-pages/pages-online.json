@@ -1,0 +1,65 @@
+{
+ "ocr-test-page.png": {
+  "online": 1.0,
+  "tesseract": 0.991,
+  "seconds": 5.9,
+  "unsure": [],
+  "note": "",
+  "online_text": "Take one tablet twice a day after meals.\n\nDo not use after the expiry date.\n\nKeep out of reach of children.\n\n每日兩次，飯後服用一錠。\n\n請放在兒童拿不到的地方。",
+  "tesseract_text": "Take one tablet twice a day after meals.\nDo not use after the expiry date.\n\nKeep out of reach of children.\n\n每 日 兩 次 , 飯 後 服用 一 錠 。\n\n請 放 在 兒童 拿 不 到 的 地 方 。\n"
+ },
+ "ocr-phone-photo.jpg": {
+  "online": 1.0,
+  "tesseract": 0.872,
+  "seconds": 13.5,
+  "unsure": [],
+  "note": "",
+  "online_text": "Take one tablet twice a day after meals.\n\nDo not use after the expiry date.\n\nKeep out of reach of children.\n\n每日兩次，飯後服用一錠。\n\n請放在兒童拿不到的地方。",
+  "tesseract_text": "Take one tablet twice a day after meals.\nDo not use after the expiry date.\nKeep out of reach of children.\nsEmR - RERA—E\n請 族 在 兒童 拿 不 到 的 地 方\n"
+ },
+ "story-en.png": {
+  "online": 0.994,
+  "tesseract": 0.988,
+  "seconds": 3.6,
+  "unsure": [],
+  "note": "",
+  "online_text": "Once upon a time, a little fox lived\nat the edge of a quiet green wood.\nEvery morning she ran to the river\nto say hello to her friend the duck.\n\"Good morning, Duck!\" said the fox.\n\"Good morning, Fox!\" said the duck.\n\n4",
+  "tesseract_text": "$\n\nOnce upon a time, a little fox lived\n\nat the edge of a quiet green wood.\n\nEvery morning she ran to the river\n\nto say hello to her friend the duck.\n\n\"Good morning, Duck!\" said the fox.\n\n\"Good morning, Fox!\" said the duck.\n\n4\n"
+ },
+ "story-zh.png": {
+  "online": 1.0,
+  "tesseract": 0.859,
+  "seconds": 15.9,
+  "unsure": [],
+  "note": "",
+  "online_text": "從前從前，森林的邊上住著一隻小狐狸。\n每天早上，她都跑到河邊，\n跟她的好朋友小鴨子說早安。\n「小鴨子，早安！」小狐狸說。\n「小狐狸，早安！」小鴨子說。",
+  "tesseract_text": "®\n從 前 從 前 , 森 林 的 邊 上 住 著 一 隻 小 狐狸 。\n每 天 早上 , 她 都 跑 到 河 邊 ,\n跟 她 的 好 朋友 小 鴨子 說 早 安 。\n“小 鴨子 , 早 安 ! 」 小 狐狸 說 。\n“小 狐狸 , 早 安 ! 」 小 鴨子 說 。\n"
+ },
+ "story-photo.jpg": {
+  "online": 1.0,
+  "tesseract": 0.0,
+  "seconds": 3.2,
+  "unsure": [],
+  "note": "",
+  "online_text": "The fox and the duck sat by the river.\nThey watched the sun go down.\n小狐狸和小鴨子坐在河邊，\n一起看著太陽下山。",
+  "tesseract_text": "]\n"
+ },
+ "book/book-en-photo.jpg": {
+  "online": 1.0,
+  "tesseract": 1.0,
+  "seconds": 7.5,
+  "unsure": [],
+  "note": "",
+  "online_text": "The little fox woke up early on Saturday morning. The sky was grey and the grass was wet,\nbut she did not mind at all. Today was the day of the river picnic. She packed two apples, a\npiece of bread, some cheese and a small bottle of water into her basket. On the way she met\nthe duck, who was carrying a blue umbrella and a book about stars. Together they walked\nalong the path, past the old mill and over the wooden bridge. When they reached the river,\nthe sun came out from behind the clouds and the water began to sparkle. They sat on a flat\nrock, shared their food and talked about the stars until the evening came.",
+  "tesseract_text": "The little fox woke up early on Saturday morning. The sky was grey and the grass was wet,\nbut she did not mind at all. Today was the day of the river picnic. She packed two apples, a\npiece of bread, some cheese and a small bottle of water into her basket. On the way she met\nthe duck, who was carrying a blue umbrella and a book about stars. Together they walked\nalong the path, past the old mill and over the wooden bridge. When they reached the river,\nthe sun came out from behind the clouds and the water began to sparkle. They sat on a flat\nrock, shared their food and talked about the stars until the evening came.\n"
+ },
+ "book/book-zh-photo.jpg": {
+  "online": 1.0,
+  "tesseract": 0.929,
+  "seconds": 14.4,
+  "unsure": [],
+  "note": "",
+  "online_text": "小狐狸星期六一大早就起床了。天空灰灰的，草地也濕濕的，可是她一點也不在意。\n今天是河邊野餐的日子。她把兩顆蘋果、一塊麵包、一些起司和一小瓶水放進籃子裡\n。在路上，她遇見了小鴨子，小鴨子拿著一把藍色的雨傘和一本關於星星的書。他們\n一起沿著小路走，經過老磨坊，走過木頭橋。到了河邊，太陽從雲後面出來，河水閃\n閃發亮。他們坐在一塊平平的石頭上，一起分享食物，聊著星星，一直到傍晚。",
+  "tesseract_text": "小 狐狸 星期 六 一 大 早 就 起 床 了 。 天 空 灰 灰 的 , 草地 也 濕 濕 的 , 可 是 她 一 點 也 不 在 意 。\n今天 是 河 邊 野 餐 的 日 子 。 她 把 兩 顆 蘋果 、 一 塊 麵 包 、 一 些 起 司 和 一 小 瓶 水 放 進 籃子 裡\n。 在 路 上 , 她 遇見 了 小 鴨子 , 小 鴨子 拿 著 一 把 藍 色 的 兩 傘 和 一 本 關於 星星 的 書 。 他 們\n一 起 沿 著 小 路 走 , 經 過 老 磨坊 , 走 過 木頭 橋 。 到 了 河 邊 , 太 陽 從 雲 後 面 出 來 , 河 水 閃\n閱 發 亮 。 他 們 坐 在 一 塊 平平 的 石頭 上 , 一 起 分 享 食物 , 聊 著 星星 , 一 直到 傍晚 。\n"
+ }
+}
