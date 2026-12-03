@@ -445,3 +445,10 @@ test("a sideways label says how far to turn the photo", () => {
   assert.equal(parseLabelReading("MAIN: 亨氏\nTURN: 45").turn, undefined);
   assert.equal(parseLabelReading("MAIN: 亨氏").turn, undefined);
 });
+
+test("a nutrient amount is not shown as the size", () => {
+  const reading = parseLabelReading("MAIN: 希臘式優酪\nSIZE: 每杯 蛋白質 27g");
+  assert.deepEqual(reading.facts, []);
+  assert.deepEqual(reading.other, ["每杯 蛋白質 27g"]);
+  assert.deepEqual(parseLabelReading("MAIN: 優酪\nSIZE: 500 g").facts, [["Size", "500 g"]]);
+});

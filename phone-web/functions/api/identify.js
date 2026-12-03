@@ -78,6 +78,7 @@ const CHECK_CORE_QUESTION = "Copy, exactly as printed (do not translate), these 
   + "line of your answer. Ignore shelf price tags. "
   + "Leave out anything not fully readable. Answer with the copied lines only.";
 const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
+const NUTRIENT_WORD = /蛋白質|蛋白质|熱量|热量|脂肪|碳水|糖|鈉|钠|鈣|钙|protein|calorie|\bfat\b|sugar|sodium|carb/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -220,6 +221,8 @@ export function parseLabelReading(answer) {
   // Allergens is only an allergen statement. Qwen also put "乳飲品" (milk drink) and a
   // whole ingredient list there; those move to the other words.
   const notAllergens = facts.filter(([name, value]) => name === "Allergens" && !ALLERGEN_LINE.test(value));
+  // A size is not a nutrient amount ("每杯 蛋白質 27g" is protein per cup): to the other words.
+  notAllergens.push(...facts.filter(([name, value]) => name === "Size" && NUTRIENT_WORD.test(value)));
   const reading = {
     item: plainValue(fields.item).slice(0, 40),
     main,
