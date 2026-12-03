@@ -222,3 +222,15 @@ test("sizes with numbers are checked too", () => {
   assert.equal(misread.facts.length, 1);
   assert.match(checkLabelReading(reading, '{"size":["12W"]}').unclear, /could not read the size for sure/);
 });
+
+test("two dates in one fact are checked one by one", () => {
+  // Real bread sticker: both models read both dates, as one string and as two.
+  const reading = { item: "bread", main: ["白吐司半條"], facts: [["Dates", "製造日期 2026.11.23 有效日期 2026.11.25"]], unclear: "", other: [] };
+  assert.equal(checkLabelReading(reading, '{"dates":["2026.11.23","2026.11.25"]}').facts.length, 1);
+  assert.equal(checkLabelReading(reading, '{"dates":["2026.11.23","2026.11.26"]}').facts.length, 0);
+});
+
+test("a size without a unit is not shown", () => {
+  assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"size":"480"}').facts, []);
+  assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"size":"1入"}').facts, [["Size", "1入"]]);
+});

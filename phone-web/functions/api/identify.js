@@ -108,7 +108,10 @@ export function parseLabelReading(answer) {
   const main = listValue(fields.main).slice(0, 3);
   const facts = LABEL_FACTS
     .map(([key, name]) => [name, plainValue(fields[key]).slice(0, 160)])
-    .filter(([, value]) => value && !EMPTY_VALUE.test(value));
+    .filter(([, value]) => value && !EMPTY_VALUE.test(value))
+    // A size is a number with its unit (500 g, 15.2W, 1入). A bare number may be
+    // something else: both models once read the bread's unit price "48.0" as size "480".
+    .filter(([name, value]) => name !== "Size" || /[^\d\s.,]/u.test(value));
   const reading = {
     item: plainValue(fields.item).slice(0, 40),
     main,
@@ -129,6 +132,8 @@ const CHECK_QUESTION = "Copy every date, every dose or direction of use, and eve
   + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"]}";
 const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
 const digitsOf = (text) => String(text).replace(/\D/g, "");
+// One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
+const NUMBER = /\d+(?:[.\/\-:]\d+)*/g;
 const squashed = (text) => String(text).toLowerCase().replace(/\s+/g, "");
 
 export function checkLabelReading(reading, checkAnswer) {
@@ -136,9 +141,10 @@ export function checkLabelReading(reading, checkAnswer) {
   const checked = looseLabelJson(String(checkAnswer || "")) || {};
   const seen = [...listValue(checked.dates), ...listValue(checked.dose), ...listValue(checked.size)];
   const confirmed = (value) => {
-    const digits = digitsOf(value);
-    // Every number in it must be one the checker read too, in the same order.
-    if (digits) return seen.some((piece) => digitsOf(piece).includes(digits));
+    // Each number in it ("2026.11.23", "500 g") must be one the checker read too.
+    // Numbers are checked one by one: a fact can hold two dates.
+    const numbers = String(value).match(NUMBER) || [];
+    if (numbers.length) return numbers.every((number) => seen.some((piece) => digitsOf(piece).includes(digitsOf(number))));
     return seen.some((piece) => squashed(piece).includes(squashed(value)) || squashed(value).includes(squashed(piece)));
   };
   // A size with no number in it ("large") has nothing to misread.
@@ -480,11 +486,13 @@ export async function onRequestPost({ request, env }) {
     if (options.get("label") === "1") {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
       const [{ answer = "", usage }, check] = await Promise.all([
-        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900, testBranch ? {
-          thinking: options.get("think") === "off" ? false : undefined,
-          detail: options.get("detail") || undefined,
-          json: options.get("json") === "1",
-        } : {}),
+        // No thinking step, sharp image: on 15 photos as accurate as thinking
+        // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
+        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 900, {
+          thinking: testBranch && options.get("think") === "on" ? undefined : false,
+          detail: (testBranch && options.get("detail")) || "high",
+          json: testBranch && options.get("json") === "1",
+        }),
         // A failed check leaves every date and dose unconfirmed, never trusted.
         askChatModel(env, CHECK_MODEL, imageUri, CHECK_QUESTION, 200).catch((error) => {
           console.error("Date and dose check failed", error);

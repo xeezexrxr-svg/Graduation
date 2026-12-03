@@ -2,6 +2,8 @@
 
 const MAX_IMAGE_SIDE = 1280;
 const MAX_OCR_IMAGE_SIDE = 2400;
+// "Read the label" gets a sharper copy of the photo, so small print stays readable.
+const LABEL_IMAGE_SIDE = 2048;
 const JPEG_QUALITY = 0.82;
 // Below this on-device confidence, a name is presented as a guess ("might be").
 const UNSURE_BELOW = 0.6;
@@ -61,6 +63,7 @@ let cameraStream = null;
 let textCameraStream = null;
 let textCameraRequestId = 0;
 let selectedImage = null;
+let labelImage = null; // the same photo, sharper, for "Read the label"
 let selectedImageUrl = null;
 let textSelectedImage = null;
 let textSelectedImageUrl = null;
@@ -181,9 +184,10 @@ function releaseSelectedImage() {
   }
 }
 
-function showSelectedImage(blob) {
+function showSelectedImage(blob, sharper = blob) {
   releaseSelectedImage();
   selectedImage = blob;
+  labelImage = sharper;
   selectedImageUrl = URL.createObjectURL(blob);
   photoPreview.src = selectedImageUrl;
   photoPreview.hidden = false;
@@ -349,6 +353,7 @@ async function startCamera() {
     stopCamera();
     releaseSelectedImage();
     selectedImage = null;
+    labelImage = null;
     scanRun += 1;
     scanButton.disabled = true;
     scanButton.textContent = "Identify object";
@@ -358,8 +363,9 @@ async function startCamera() {
       audio: false,
       video: {
         facingMode: { ideal: "environment" },
-        width: { ideal: 1280 },
-        height: { ideal: 960 },
+        // Bigger than the 1280 px scan photo, so "Read the label" gets a sharp copy.
+        width: { ideal: 1920 },
+        height: { ideal: 1440 },
       },
     });
     cameraVideo.srcObject = cameraStream;
@@ -417,7 +423,8 @@ async function capturePhoto() {
   }
   try {
     const image = await captureVideoJpeg(cameraVideo, MAX_IMAGE_SIDE, JPEG_QUALITY);
-    showSelectedImage(image);
+    const sharper = await captureVideoJpeg(cameraVideo, LABEL_IMAGE_SIDE, 0.9);
+    showSelectedImage(image, sharper);
     stopCamera();
   } catch (error) {
     setStatus(error.message, "error");
@@ -475,7 +482,12 @@ async function preparePhoto(file) {
       throw new Error("This browser could not prepare that photo.");
     }
     context.drawImage(image, 0, 0, captureCanvas.width, captureCanvas.height);
-    showSelectedImage(await canvasToJpeg(captureCanvas));
+    const scanPhoto = await canvasToJpeg(captureCanvas);
+    const labelScale = Math.min(1, LABEL_IMAGE_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
+    captureCanvas.width = Math.max(1, Math.round(image.naturalWidth * labelScale));
+    captureCanvas.height = Math.max(1, Math.round(image.naturalHeight * labelScale));
+    context.drawImage(image, 0, 0, captureCanvas.width, captureCanvas.height);
+    showSelectedImage(scanPhoto, await canvasToJpeg(captureCanvas, 0.9));
     stopCamera();
   } catch (error) {
     setStatus(error.message, "error");
@@ -1688,9 +1700,9 @@ async function readLabel() {
   labelButton.disabled = true;
   scanButton.disabled = true;
   retryButton.disabled = true;
-  setStatus("Reading the label. This takes about 20 seconds…");
+  setStatus("Reading the label. This takes about 10 seconds…");
   try {
-    const { reading } = await askCloud(selectedImage, { label: true });
+    const { reading } = await askCloud(labelImage || selectedImage, { label: true });
     if (outdated()) return;
     if (!reading) {
       setStatus("I couldn't read any words on this label. Move closer, avoid glare, and try again.", "warning");
