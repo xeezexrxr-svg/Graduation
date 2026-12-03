@@ -1093,14 +1093,17 @@ function renderNutrition(section, table, addReadable) {
       const cell = line.insertCell();
       if (!value) return;
       const end = index < lastFilled ? "," : ".";
+      // Said with its column ("每份 152大卡, 每100公克 507大卡"), so a listener knows
+      // which number is which; the table on screen shows the headings once.
+      const column = headings?.[index + 1] ? `${headings[index + 1]} ` : "";
       if (value === "?") {
         // Shown as "?", said as "not sure".
         cell.textContent = "?";
         cell.className = "unsure-value";
         cell.title = "Not sure: check it yourself";
-        currentDescription += ` not sure${end}`;
+        currentDescription += ` ${column}not sure${end}`;
       } else {
-        addReadable(cell, value, "", end);
+        addReadable(cell, value, column, end);
       }
     });
   }
