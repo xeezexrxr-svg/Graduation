@@ -241,6 +241,36 @@ const CHECK_QUESTION = "Copy every line of readable text on the main product in 
   + "table row, put its name and values on one line, separated by |. Ignore shelf price tags. Leave out "
   + "anything not fully readable. Answer with the copied lines only.";
 const CHECK_GRACE_MS = 35000;
+
+// Read a page online. Two differently worded questions, so the reads are less alike.
+const PAGE_QUESTION = "Copy all the text on this page exactly as printed, in its original language and "
+  + "script (do not translate; keep Traditional or Simplified Chinese as printed). Leave out pinyin and "
+  + "zhuyin (注音) pronunciation printed above or beside the characters. Keep the reading order, one "
+  + "printed line per line, and an empty line between paragraphs. Never guess or complete a word: leave "
+  + "out anything cut off, blurred or hidden. Answer with the text only.";
+const PAGE_CHECK_QUESTION = "Transcribe the printed text in this photo, line by line, exactly as it "
+  + "appears (same language and characters, no translation, no pinyin or zhuyin). Leave out anything "
+  + "you cannot read with certainty. Output only the transcribed text.";
+
+// The page as lines: words the second read did not read the same way are wrapped
+// in ⟦ ⟧ (the app lists them to check), and a line stuck in a loop is left out.
+export function checkPage(answer, checkAnswer) {
+  const lines = String(answer || "").replace(/^```\w*\n?|```$/g, "").split(/\r?\n/).map((line) => line.trimEnd());
+  const kept = lines.filter((line) => !loopingLine(line));
+  const notes = [];
+  if (kept.length < lines.length) notes.push("Some text could not be read reliably: check the page yourself.");
+  const checkLines = String(checkAnswer || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (!checkLines.length) {
+    notes.push("The words could not be double-checked this time. Read it again to check them.");
+    return { lines: kept, unsure: [], checked: false, note: notes.join(" ") };
+  }
+  const corpus = checkLines.map(comparable).join("");
+  const numbers = new Set(checkLines.flatMap((line) => (line.match(NUMBER) || []).map(numberKey)));
+  const marked = kept.map((line) => markUnchecked(line, corpus, numbers).text);
+  const unsure = [...new Set(marked.flatMap((line) => (line.match(/⟦[^⟧]*⟧/g) || []).map((word) => word.slice(1, -1))))];
+  if (unsure.length) notes.push("Words in the list below could not be double-checked: check them on the page.");
+  return { lines: marked, unsure, checked: true, note: notes.join(" ") };
+}
 // Some reads wait 20-80 s in Cloudflare's queue before they start (one 92-token
 // check took 28 s; it normally takes 3). A read that has not answered after 10 s
 // (a long label normally takes 8-12 s) is sent again and the first answer wins.
@@ -875,6 +905,30 @@ export async function onRequestPost({ request, env }) {
       rawTypes[name] = describeResultType(raw);
       return readAiResult(raw);
     };
+    if (options.get("page") === "1") {
+      // Read a page (online): two separate reads of the whole page; words they
+      // disagree on are listed for the reader to check.
+      const started = Date.now();
+      const checking = hedged(() => askChatModel(env, CHECK_MODEL, imageUri, PAGE_CHECK_QUESTION, 3000, {
+        detail: "high", thinking: false,
+      })).catch((error) => {
+        console.error("Page check failed", error);
+        return { answer: "" };
+      });
+      const { answer = "", usage } = await hedged(() => askChatModel(env, LABEL_MODEL, imageUri, PAGE_QUESTION, 3000, {
+        detail: "high", thinking: false,
+      }));
+      let timer;
+      const check = await Promise.race([
+        checking,
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
+      ]);
+      clearTimeout(timer);
+      return jsonResponse({
+        page: checkPage(answer, check.answer),
+        ...(testBranch ? { answer, usage, checkAnswer: check.answer, checkUsage: check.usage, seconds: (Date.now() - started) / 1000 } : {}),
+      });
+    }
     if (options.get("label") === "1") {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
       // A failed or late check leaves every date, dose, size and nutrition number

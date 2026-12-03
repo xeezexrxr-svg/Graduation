@@ -426,3 +426,15 @@ test("a looping line is left out; a mostly unconfirmed line is kept apart", asyn
   assert.deepEqual(checked.other, ["成分：小麥粉、砂糖"]);
   assert.deepEqual(checked.uncheckedLines, ["負責廠商電話：0800-011169"]);
 });
+
+test("Read a page online: words the two reads disagree on are listed", async () => {
+  const { checkPage } = await import("../functions/api/identify.js");
+  const page = checkPage("小狐狸和小鴨子坐在河邊，\n一起看著太陽下山。\n\nThe fox sat by the river.", "小狐狸和小鴨子坐在河邊，\n一起看著太陽下⟦山⟧。\nThe fox sat by the river.".replace(/[⟦⟧]/g, "").replace("下山", "下出"));
+  assert.deepEqual(page.lines, ["小狐狸和小鴨子坐在河邊，", "一起看著太陽下⟦山⟧。", "", "The fox sat by the river."]);
+  assert.deepEqual(page.unsure, ["山"]);
+  assert.equal(page.checked, true);
+  // No second read: nothing is marked, and the reader is told.
+  const unchecked = checkPage("Take one tablet.", "");
+  assert.equal(unchecked.checked, false);
+  assert.match(unchecked.note, /could not be double-checked/);
+});
