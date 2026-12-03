@@ -56,7 +56,7 @@ const FULL_LABEL_QUESTION = "Read the label of the main product in this photo fo
   + "\"nutrition\":{\"title\":\"\",\"serving\":[\"lines above the table, such as the serving size\"],"
   + "\"columns\":[\"the column headings\"],\"rows\":[[\"row name\",\"value\",\"value\"]]},"
   + "\"unclear\":\"what important text you could not read\",\"other\":[\"every other line of "
-  + "readable text on the product, in reading order\"]}";
+  + "readable text on the product that is not in another field, small print too, in reading order\"]}";
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -158,7 +158,9 @@ function parseNutrition(value) {
 export function parseLabelReading(answer) {
   const fields = looseLabelJson(String(answer || ""));
   if (!fields || typeof fields !== "object") return null;
-  const main = listValue(fields.main).slice(0, 3);
+  // Big words past the third line are kept, at the top of the other words.
+  const allMain = listValue(fields.main);
+  const main = allMain.slice(0, 3);
   const facts = LABEL_FACTS
     .map(([key, name]) => [name, plainValue(fields[key]).slice(0, 160)])
     .filter(([, value]) => value && !EMPTY_VALUE.test(value))
@@ -172,7 +174,7 @@ export function parseLabelReading(answer) {
     main,
     facts,
     unclear: EMPTY_VALUE.test(plainValue(fields.unclear)) ? "" : plainValue(fields.unclear).slice(0, 240),
-    other: listValue(fields.other).slice(0, 40),
+    other: [...allMain.slice(3), ...listValue(fields.other)].slice(0, 40),
   };
   const nutrition = parseNutrition(fields.nutrition);
   if (nutrition) reading.nutrition = nutrition;
@@ -191,6 +193,9 @@ const CHECK_QUESTION = "Copy every date, every dose or direction of use, and eve
   + "words), and every row of its nutrition table if it has one. Ignore shelf price tags. Leave out "
   + "anything not fully readable. Return JSON only: "
   + "{\"dates\":[\"\"],\"dose\":[\"\"],\"size\":[\"\"],\"nutrition\":[[\"row name\",\"value\",\"value\"]]}";
+const CHECK_GRACE_MS = 20000;
+// Looks like a date: 2026.11.23, 7.07.15, 12/2035, 2026-12-16.
+const DATE_LIKE = /\d{1,4}[.\/-]\d{1,2}[.\/-]\d{1,4}|\b\d{1,2}[\/-]\d{4}\b/;
 const CHECKED_FACTS = { Dates: "the date", Dose: "how much to take or use", Size: "the size" };
 const digitsOf = (text) => String(text).replace(/\D/g, "");
 // One number as printed, with its dots, slashes or dashes: 2026.11.23, 12-2035, 15.2.
@@ -211,6 +216,9 @@ export function checkLabelReading(reading, checkAnswer) {
   // A size with no number in it ("large") has nothing to misread.
   const doubtful = reading.facts.filter(([name, value]) =>
     CHECKED_FACTS[name] && (name !== "Size" || digitsOf(value)) && !confirmed(value));
+  // A date in the other words needs the same check: a cut-off "7.07.15" once
+  // landed there and could be taken for a whole date.
+  const other = reading.other.filter((piece) => !DATE_LIKE.test(piece) || confirmed(piece.match(DATE_LIKE)[0]));
   const notes = [];
   if (doubtful.length) {
     notes.push(`I could not read ${doubtful.map(([name]) => CHECKED_FACTS[name]).join(" or ")} for sure. Check it yourself.`);
@@ -221,9 +229,10 @@ export function checkLabelReading(reading, checkAnswer) {
   const noTable = nutrition && !nutrition.confirmed;
   if (noTable) notes.push("I could not read a nutrition table for sure.");
   else if (nutrition?.doubted) notes.push("Some numbers in the nutrition table could not be read for sure: they show ?.");
-  if (!notes.length) return reading;
+  if (!notes.length && other.length === reading.other.length) return reading;
   const checkedReading = {
     ...reading,
+    other,
     facts: reading.facts.filter((fact) => !doubtful.includes(fact)),
     unclear: [...notes, reading.unclear].filter(Boolean).join(" "),
   };
@@ -589,28 +598,32 @@ export async function onRequestPost({ request, env }) {
     };
     if (options.get("label") === "1") {
       const model = (testBranch && TEST_MODELS[options.get("model")]) || LABEL_MODEL;
-      const [{ answer = "", usage }, check] = await Promise.all([
-        // No thinking step, sharp image: on 15 photos as accurate as thinking
-        // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
-        askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
-          thinking: testBranch && options.get("think") === "on" ? undefined : false,
-          detail: (testBranch && options.get("detail")) || "high",
-          json: testBranch && options.get("json") === "1",
-        }),
-        // A failed check leaves every date and dose unconfirmed, never trusted.
-        askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri, CHECK_QUESTION, 900, {
-          detail: "high",
-          thinking: false,
-        }).catch((error) => {
-          console.error("Date and dose check failed", error);
-          return { answer: "" };
-        }),
+      // A failed or late check leaves every date, dose, size and nutrition number
+      // unconfirmed, never trusted.
+      const checking = askChatModel(env, (testBranch && TEST_MODELS[options.get("checker")]) || CHECK_MODEL, imageUri, CHECK_QUESTION, 900, {
+        detail: "high",
+        thinking: false,
+      }).catch((error) => {
+        console.error("Label check failed", error);
+        return { answer: "" };
+      });
+      // No thinking step, sharp image: on 15 photos as accurate as thinking
+      // (106 vs 107 of 116 key words) and 4-10 s instead of 10-25 s.
+      const { answer = "", usage } = await askChatModel(env, model, imageUri, FULL_LABEL_QUESTION, 2500, {
+        thinking: testBranch && options.get("think") === "on" ? undefined : false,
+        detail: (testBranch && options.get("detail")) || "high",
+        json: testBranch && options.get("json") === "1",
+      });
+      // The reader is waiting: give the check at most 20 more seconds.
+      const check = await Promise.race([
+        checking,
+        new Promise((resolve) => { setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
       ]);
       const reading = checkLabelReading(parseLabelReading(answer), check.answer);
       return jsonResponse({
         reading: reading || undefined,
         // Test branches also return the raw answers and cost, for evaluation/label-test.
-        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage } : {}),
+        ...(testBranch ? { answer, usage, model, checkAnswer: check.answer, checkUsage: check.usage, checkLate: check.late } : {}),
       });
     }
     // Describe and read the label at the same time; a failed label read

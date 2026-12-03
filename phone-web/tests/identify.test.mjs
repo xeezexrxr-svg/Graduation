@@ -273,3 +273,20 @@ test("a row is matched by its own name before a shorter name inside it", () => {
 test("a stray mark is not shown as the brand", () => {
   assert.deepEqual(parseLabelReading('{"item":"bread","main":["白吐司半條"],"brand":"i__","type":"白吐司半條"}').facts, [["Type", "白吐司半條"]]);
 });
+
+test("a date among the other words is kept only if the checker read it", () => {
+  const reading = { item: "noodles", main: ["安城湯麵"], facts: [], unclear: "", other: ["7.07.15", "A 2314", "PRODUCT OF KOREA"] };
+  assert.deepEqual(checkLabelReading(reading, '{"dates":[]}').other, ["A 2314", "PRODUCT OF KOREA"]);
+  assert.deepEqual(checkLabelReading(reading, '{"dates":["2027.07.15"]}').other, reading.other);
+  // Ordinary numbers are not dates.
+  const sizes = { ...reading, other: ["0.5 mm", "15.2W", "1/2 cup (45g)"] };
+  assert.deepEqual(checkLabelReading(sizes, '{"dates":[]}').other, sizes.other);
+  assert.deepEqual(checkLabelReading({ ...reading, other: ["USE BY 12-2035"] }, '{"dates":[]}').other, []);
+});
+
+test("big words past the third line are kept, not dropped", () => {
+  // Real bulb box: Qwen gave five main lines and the last two were lost.
+  const reading = parseLabelReading('{"item":"bulb","main":["PHILIPS","LED ESSENTIAL 球泡","15.2W LED","3000K 燈泡色","2100 流明"],"other":["省電 88%*"]}');
+  assert.deepEqual(reading.main, ["PHILIPS", "LED ESSENTIAL 球泡", "15.2W LED"]);
+  assert.deepEqual(reading.other, ["3000K 燈泡色", "2100 流明", "省電 88%*"]);
+});

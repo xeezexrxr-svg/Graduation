@@ -1599,6 +1599,8 @@ function readScannerText(selectedOnly) {
 const CLOUD_TIMEOUT_MS = 20000;
 // "Not right? Try again" asks a slower, smarter model, so it may wait longer.
 const CAREFUL_TIMEOUT_MS = 60000;
+// "Read the label" waits longest: a few reads took over a minute when Cloudflare was busy.
+const LABEL_TIMEOUT_MS = 90000;
 
 // Sends the photo (or the closest object's crop) to the ClearView cloud.
 // careful: use the slower, smarter model.
@@ -1613,7 +1615,7 @@ async function askCloud(image, { careful = false, label = false } = {}) {
         "X-ClearView-Client": "phone",
       },
       body: image,
-      signal: AbortSignal.timeout(careful || label ? CAREFUL_TIMEOUT_MS : CLOUD_TIMEOUT_MS),
+      signal: AbortSignal.timeout(label ? LABEL_TIMEOUT_MS : careful ? CAREFUL_TIMEOUT_MS : CLOUD_TIMEOUT_MS),
     });
   } catch (error) {
     console.error("Cloud request failed", error);
