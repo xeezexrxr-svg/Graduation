@@ -252,11 +252,15 @@ const CHECK_GRACE_MS = 35000;
 const PAGE_QUESTION = "Copy all the text on this page exactly as printed, in its original language and "
   + "script (do not translate; keep Traditional or Simplified Chinese as printed). Leave out pinyin and "
   + "zhuyin (注音) pronunciation printed above or beside the characters. Keep the reading order, one "
-  + "printed line per line, and an empty line between paragraphs. Never guess or complete a word: leave "
-  + "out anything cut off, blurred or hidden. Answer with the text only.";
+  + "printed line per line, and an empty line between paragraphs. Copy each character exactly as its "
+  + "strokes appear, even if it is rare or looks unusual: never replace it with a more common character "
+  + "that looks similar, and never correct the text. Never guess or complete a word: leave out anything "
+  + "cut off, blurred or hidden. Answer with the text only.";
 const PAGE_CHECK_QUESTION = "Transcribe the printed text in this photo, line by line, exactly as it "
-  + "appears (same language and characters, no translation, no pinyin or zhuyin). Leave out anything "
-  + "you cannot read with certainty. Output only the transcribed text.";
+  + "appears (same language and characters, no translation, no pinyin or zhuyin). Look at the strokes of "
+  + "every character: write the character that is printed, even an uncommon one, not a common one that "
+  + "resembles it, and do not fix anything. Leave out anything you cannot read with certainty. Output "
+  + "only the transcribed text.";
 
 // The page as lines: words the second read did not read the same way are wrapped
 // in ⟦ ⟧ (the app lists them to check), and a line stuck in a loop is left out.
