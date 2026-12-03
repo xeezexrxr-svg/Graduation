@@ -943,7 +943,11 @@ export async function onRequestPost({ request, env }) {
     const careful = options.get("careful") === "1";
     const testModel = careful ? CAREFUL_MODEL : testBranch ? TEST_MODELS[options.get("model")] : undefined;
     const ask = async (name, question, maxTokens) => {
-      if (testModel) return askChatModel(env, testModel, imageUri, question, maxTokens);
+      if (testModel) {
+        // Test branches: ?think=off asks the model without its thinking step (much faster).
+        return askChatModel(env, testModel, imageUri, question, maxTokens,
+          testBranch && options.get("think") === "off" ? { thinking: false } : {});
+      }
       const raw = await env.AI.run(VISION_MODEL, {
       task: "query",
       image: imageUri,
