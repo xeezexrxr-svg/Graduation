@@ -2034,6 +2034,28 @@ function mergeSides(first, second) {
   };
 }
 
+// Two readings of the same product? Different brands (億光 and 啟信蛋品), or with no brand
+// on one side, names and main words with nothing in common, mean a different product.
+const BRAND_PIECES = (text) => {
+  const plain = String(text || "").replace(/[⟦⟧]/g, "").toLowerCase();
+  const pieces = new Set(plain.match(/[a-z0-9]{3,}/g) || []);
+  const han = plain.replace(/[^\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/gu, "");
+  for (let index = 0; index + 2 <= han.length; index += 1) pieces.add(han.slice(index, index + 2));
+  return pieces;
+};
+const shareAny = (left, right) => [...BRAND_PIECES(left)].some((piece) => BRAND_PIECES(right).has(piece));
+function sameProduct(first, second) {
+  const brand = (reading) => reading.facts.find(([name]) => name === "Brand")?.[1] || "";
+  // Nothing to compare (a side with only small print): trust the reader.
+  if (!second.item && !second.main.length && !brand(second)) return true;
+  // Any one match is enough: a brand can be "HEINZ" on one side and "亨氏" on the other.
+  const nameWords = (reading) => new Set(String(reading.item || "").toLowerCase().match(/[a-z]{3,}/g) || []);
+  const sharedName = [...nameWords(first)].some((word) => nameWords(second).has(word));
+  // Brand, name and big words only: sizes ("公克") are on almost everything.
+  const words = (reading) => [reading.item, brand(reading), ...reading.main].join(" ");
+  return sharedName || shareAny(brand(first), brand(second)) || shareAny(words(first), words(second));
+}
+
 // "Add another side": read a new photo of the same product and add it to the result.
 async function addAnotherSide(file) {
   if (!file || !lastScan?.result.reading) return;
@@ -2053,6 +2075,10 @@ async function addAnotherSide(file) {
     const side = core.reading || { item: "", main: [], facts: [], unclear: "", other: [] };
     side.other = text?.words?.other || side.other || [];
     side.uncheckedLines = text?.words?.uncheckedLines || [];
+    if (!sameProduct(lastScan.result.reading, side)) {
+      setStatus("This looks like a different product, so it was not added. Scan it on its own.", "warning");
+      return;
+    }
     const reading = mergeSides(lastScan.result.reading, side);
     const result = { ...lastScan.result, reading };
     renderResult(result);
