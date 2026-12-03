@@ -9,7 +9,7 @@ It comes in two forms that share the same detection model and design:
 | Best for | Everyday use: point your phone at things | A fixed reading station, or offline use |
 | Object detection | Everyday-object detector (YOLOE, 175 objects) combined with YOLO26, in the browser | The same pair locally (YOLO26 alone and YOLO-World as options) |
 | Description of the closest object | Cloudflare Workers AI | Cloudflare Workers AI (optional) |
-| Label / page text | Workers AI, plus Tesseract.js for whole pages | EasyOCR, locally |
+| Label / page text | **Read the label** and **Read a page**: two separate Qwen 3.8 reads checked against each other (Tesseract.js on the phone for private or offline page reading) | EasyOCR, locally |
 | Speech | The phone's built-in voices | Windows voices |
 
 ## How it works
@@ -38,6 +38,19 @@ It comes in two forms that share the same detection model and design:
 The cloud's name wins, because it looks at the object closely. If the cloud step is
 unavailable, both apps give the on-device name and a short built-in description, and when
 the detector is less than 60% sure they say so: "This might be a cup."
+
+**Read the label.** After a scan, "Read the label" reads every word on the product's label:
+the main words, an Important list (brand, type, size, dates, dose, allergens, warnings), the
+nutrition table, and all other words. A second, separate read checks it: a date, dose, size
+or table number is shown only if both reads (or, as a tie-breaker, two of three) agree, a
+nutrition table must add up, and a word the reads disagree on gets a dotted underline. A
+"Better photo" tip says what would help, and "Add another side" adds a photo of another side
+(the date is often on the bottom). Results: `evaluation/label-test/` (on 60 Carrefour photos
+no wrong date, dose or size was shown; generated medicine labels: every dose right).
+
+**Read a page.** Online (default): two reads of the page, words they disagree on listed to
+check; 99–100% of characters right on the test pages, pinyin books included
+(`evaluation/text-pages/notes-pages.md`). "This phone" keeps the photo on the phone (Tesseract).
 
 **A second look.** When the name is wrong, "Not right? Try again" on the phone sends the
 whole photo to a slower, stronger model (Qwen 3.8). On the 16 photos the first model found
