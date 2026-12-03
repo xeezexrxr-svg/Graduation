@@ -1008,10 +1008,13 @@ function renderNutrition(section, table, addReadable) {
     name.scope = "row";
     line.append(name);
     const cells = row.slice(1);
-    addReadable(name, row[0], "", cells.length ? ":" : ".");
+    // Empty cells are shown but not said ("Calories: 190." not "190, .").
+    const lastFilled = cells.findLastIndex(Boolean);
+    addReadable(name, row[0], "", lastFilled >= 0 ? ":" : ".");
     cells.forEach((value, index) => {
       const cell = line.insertCell();
-      const end = index < cells.length - 1 ? "," : ".";
+      if (!value) return;
+      const end = index < lastFilled ? "," : ".";
       if (value === "?") {
         // Shown as "?", said as "not sure".
         cell.textContent = "?";

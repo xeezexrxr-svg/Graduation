@@ -684,8 +684,11 @@ button.camera-tool[aria-pressed="true"] {
 .nutrition-table {
   width: 100%;
   margin-top: 6px;
+  /* Fits the phone's width: names and headings wrap between words; a word is
+     only broken if it cannot fit on a line at all. */
+  overflow-wrap: break-word;
   border-collapse: collapse;
-  font-size: 0.85em;
+  font-size: 0.8em;
   line-height: 1.5;
 }
 
