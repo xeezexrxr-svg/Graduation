@@ -257,3 +257,13 @@ test("nutrition numbers the checker did not read in the same row show ?", () => 
   const swapped = checkLabelReading(reading, '{"nutrition":[["熱量","8.4公克"],["糖","152大卡","507大卡"]]}');
   assert.deepEqual(swapped.nutrition.rows, [["熱量", "?", "?"], ["糖", "?", "?"]]);
 });
+
+test("a row is matched by its own name before a shorter name inside it", () => {
+  // Real bug: 飽和脂肪 (saturated fat) was compared with the 脂肪 (fat) row.
+  const reading = {
+    item: "cookies", main: ["餅乾"], facts: [], unclear: "", other: [],
+    nutrition: { title: "營養標示", serving: [], columns: [], rows: [["脂肪", "7.5公克"], ["飽和脂肪", "3.2公克"]] },
+  };
+  const checked = checkLabelReading(reading, '{"nutrition":[["脂肪","7.5公克"],["飽和脂肪","3.2公克"]]}');
+  assert.deepEqual(checked, reading);
+});

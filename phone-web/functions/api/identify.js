@@ -229,7 +229,9 @@ function checkNutrition(table, checkerRows) {
   let doubted = 0;
   const rows = table.rows.map((row) => {
     const name = squashed(row[0]);
-    const match = theirs.find((other) => other.name && (other.name === name || other.name.includes(name) || name.includes(other.name)));
+    // Same name first: "飽和脂肪" (saturated fat) also contains "脂肪" (fat).
+    const match = theirs.find((other) => other.name === name)
+      || theirs.find((other) => other.name && (other.name.includes(name) || name.includes(other.name)));
     return [row[0], ...row.slice(1).map((cell) => {
       const digits = digitsOf(cell);
       if (cell === "?") {
