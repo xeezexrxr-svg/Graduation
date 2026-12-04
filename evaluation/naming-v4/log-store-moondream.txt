@@ -1,0 +1,34 @@
+apple.jpg          yes  apple
+banana.jpg         yes  banana
+pear1.jpg          no   round, yellowish-orange object
+pear2.jpg          no   round, yellowish fruit
+orange1.jpg        yes  orange
+orange2.jpg        yes  orange
+carrot1.jpg        no   bright orange, oblong object
+carrot2.jpg        yes  carrot
+broccoli1.jpg      yes  broccoli
+broccoli2.jpg      yes  broccoli
+tomato.jpg         yes  tomato
+bread1.jpg         no   packaged rectangular food item
+bread2.jpg         no   sandwich
+hotdog-bun.jpg     yes  bread
+milk.jpg           yes  milk
+yogurt.jpg         yes  yogurt
+cereal.jpg         no   Koko milk chocolate
+chips.jpg          no   chips
+chocolate.jpg      yes  chocolate bar
+noodles.jpg        no   AnSung noodle soup
+pens.jpg           yes  pen
+scissors.jpg       yes  scissors
+batteries.jpg      yes  battery
+toothbrush1.jpg    yes  toothbrush
+toothbrush2.jpg    yes  toothbrush
+toothpaste1.jpg    yes  toothpaste
+toothpaste2.jpg    no   Darlie breath strips
+
+App's answer correct: 18/27 (67%)
+Details: evaluation\naming-v4\store-moondream.csv
+
+real	0m54.769s
+user	0m0.015s
+sys	0m0.000s

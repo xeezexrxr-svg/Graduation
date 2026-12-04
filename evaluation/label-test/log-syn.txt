@@ -1,0 +1,6 @@
+cookies-easy.jpg     lines 7/8    close 0.88  nutrition right  0 ?  0 WRONG 0 missing 16  date {'right': 0, 'held': 1, 'wrong_text': ''}   31.3s 
+cookies-hard.jpg     lines 7/8    close 0.95  nutrition right 16 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   46.3s 
+vitamin-easy.jpg     lines 5/5    close 0.97  nutrition right 14 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   10.2s 
+vitamin-hard.jpg     lines 5/5    close 0.97  nutrition right 14 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   10.4s 
+granola-easy.jpg     lines 4/5    close 0.89  nutrition right 17 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   12.8s 
+granola-hard.jpg     lines 5/5    close 0.95  nutrition right 17 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   17.3s 

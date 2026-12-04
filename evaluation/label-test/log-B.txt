@@ -1,0 +1,15 @@
+milk.jpg         7/8   77.0s  103.75908660888672  
+toothpaste1.jpg  0/8   90.2s  None  TimeoutError('The read operation timed out')
+cereal.jpg       7/8   12.9s  128.48635864257812  
+noodles.jpg      6/8   11.6s  94.44999694824219  
+batteries.jpg    7/8    6.1s  119.1772689819336  
+yogurt.jpg       6/8    3.9s  107.54090881347656  
+chips.jpg        7/8    4.1s  103.46817779541016  
+chocolate.jpg    8/8    4.3s  108.99545288085938  
+toothpaste2.jpg  8/8    4.9s  106.08636474609375  
+bulb-box.jpg     8/8    4.2s  106.66818237304688  
+toothbrush1.jpg  6/8    3.4s  96.19544982910156  
+toothbrush2.jpg  8/8    5.2s  119.75908660888672  
+pens.jpg         8/8    4.8s  101.14090728759766  
+bread1.jpg       6/8    7.9s  160.48635864257812  
+hotdog-bun.jpg   3/4    3.9s  83.68636322021484  

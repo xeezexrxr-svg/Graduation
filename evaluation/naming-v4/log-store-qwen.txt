@@ -1,0 +1,34 @@
+apple.jpg          yes  apple
+banana.jpg         yes  banana
+pear1.jpg          no   yellow kiwifruit
+pear2.jpg          yes  pear
+orange1.jpg        yes  orange
+orange2.jpg        yes  orange
+carrot1.jpg        yes  carrot
+carrot2.jpg        yes  carrot
+broccoli1.jpg      no   head
+broccoli2.jpg      no   head
+tomato.jpg         yes  tomato
+bread1.jpg         yes  bread
+bread2.jpg         no   loaf
+hotdog-bun.jpg     yes  bread
+milk.jpg           yes  milk carton
+yogurt.jpg         no   tub
+cereal.jpg         yes  cereal box
+chips.jpg          no   chips
+chocolate.jpg      yes  chocolate bar
+noodles.jpg        no   Ansung Noodle Soup
+pens.jpg           yes  pen
+scissors.jpg       yes  scissors
+batteries.jpg      yes  battery
+toothbrush1.jpg    yes  toothbrush
+toothbrush2.jpg    yes  toothbrush
+toothpaste1.jpg    yes  toothpaste
+toothpaste2.jpg    yes  toothpaste
+
+App's answer correct: 20/27 (74%)
+Details: evaluation\naming-v4\store-qwen.csv
+
+real	2m18.660s
+user	0m0.000s
+sys	0m0.000s

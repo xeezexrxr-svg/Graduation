@@ -1,0 +1,6 @@
+cookies-easy.jpg     lines 8/8    close 0.98  nutrition right 12 ?  4 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   60.8s 
+cookies-hard.jpg     lines 0/8    close 0.00  nutrition right  0 ?  0 WRONG 0 missing 16  date {'right': 0, 'held': 1, 'wrong_text': ''}  120.1s TimeoutError('The read operation timed out')
+vitamin-easy.jpg     lines 5/5    close 0.97  nutrition right 14 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   12.0s 
+vitamin-hard.jpg     lines 5/5    close 0.97  nutrition right 14 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   10.9s 
+granola-easy.jpg     lines 5/5    close 0.95  nutrition right 17 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   13.8s 
+granola-hard.jpg     lines 5/5    close 0.95  nutrition right 17 ?  0 WRONG 0 missing  0  date {'right': 1, 'held': 0, 'wrong_text': ''}   14.6s 

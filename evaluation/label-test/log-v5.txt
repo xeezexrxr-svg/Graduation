@@ -1,0 +1,76 @@
+01 core  10.0s text  10.1s 
+02 core   8.2s text  10.8s 
+03 core  25.6s text   7.7s 
+04 core   6.6s text   6.9s 
+05 core  16.3s text  25.2s 
+06 core   4.1s text   2.7s 
+07 core  20.3s text  14.1s 
+08 core   8.7s text   4.9s 
+09 core  24.7s text  21.0s 
+10 core  16.2s text  10.2s 
+11 core   3.5s text   3.2s 
+12 core  17.9s text  11.2s 
+13 core  14.1s text   9.1s 
+14 core   6.9s text  30.6s 
+15 core  24.8s text  12.5s 
+16 core  19.3s text  16.0s 
+17 core   4.1s text  26.9s 
+18 core  14.6s text   8.2s 
+19 core  52.6s text  32.4s 
+20 core   3.6s text   4.6s 
+21 core   6.9s text   5.6s 
+22 core  16.8s text  24.4s 
+23 core   3.4s text   5.4s 
+24 core  10.1s text  13.4s 
+25 core   4.4s text   4.0s 
+26 core   7.0s text   5.9s 
+27 core   2.6s text   1.8s 
+28 core  43.5s text  18.4s 
+29 core  12.0s text   8.7s 
+30 core  22.0s text  28.1s 
+31 core  38.9s text  31.1s 
+32 core  52.1s text  19.0s 
+33 core   3.5s text   3.3s 
+34 core   7.0s text   4.5s 
+35 core   5.8s text   6.5s 
+36 core  13.3s text   3.9s 
+37 core  11.2s text  10.0s 
+38 core   5.1s text  19.7s 
+39 core  10.3s text  23.8s 
+40 core   3.8s text   3.4s 
+41 core   6.1s text   6.9s 
+42 core  35.5s text  61.4s 
+43 core  14.7s text  14.7s 
+44 core  13.7s text   7.5s 
+45 core   3.8s text   3.3s 
+46 core   6.1s text   6.5s 
+47 core   8.6s text   6.9s 
+48 core   3.5s text   2.2s 
+49 core   3.1s text   8.1s 
+50 core   3.6s text   7.9s 
+51 core  39.4s text  39.6s 
+52 core  12.1s text  10.7s 
+53 core   3.8s text   3.4s 
+54 core   6.0s text   4.3s 
+55 core  25.0s text  14.5s 
+56 core   4.3s text   2.6s 
+57 core  25.2s text  15.0s 
+58 core   3.8s text   4.2s 
+59 core   5.5s text  15.3s 
+60 core  22.3s text  11.1s 
+child-syrup-easy.jpg doses 4/4  dates 1/1  numbers not on the label: []
+                     Dose: 2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次
+child-syrup-hard.jpg doses 4/4  dates 1/1  numbers not on the label: []
+                     Dose: 2至5歲：每次2.5毫升 6至11歲：每次5毫升 12歲以上：每次10毫升 每4至6小時服用一次，每日最多4次
+cold-tablets-easy.jpg doses 3/3  dates 1/1  numbers not on the label: []
+                     Dose: 成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。
+cold-tablets-hard.jpg doses 3/3  dates 1/1  numbers not on the label: []
+                     Dose: 成人及12歲以上兒童：每次1錠，每日3次，需間隔4小時以上。6至12歲兒童：每次半錠，每日3次。
+cough-syrup-easy.jpg doses 1/1  dates 1/1  numbers not on the label: []
+                     Dose: 口服。成人一次5~10毫升，一日3次，服时振摇。
+cough-syrup-hard.jpg doses 1/1  dates 1/1  numbers not on the label: []
+                     Dose: 口服。成人一次5~10毫升，一日3次，服时振摇。
+drug-facts-easy.jpg  doses 2/2  dates 1/1  numbers not on the label: []
+                     Dose: adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a
+drug-facts-hard.jpg  doses 2/2  dates 1/1  numbers not on the label: []
+                     Dose: adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist. Do not take more than 6 tablets in 24 hours unless directed by a

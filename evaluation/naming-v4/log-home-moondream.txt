@@ -1,0 +1,29 @@
+pear1.jpg          no   yellow fruit
+pear2.jpg          no   yellow fruit
+mouse.jpg          yes  mouse
+water-bottle.jpg   yes  water bottle
+mug.jpg            yes  mug
+scissors.jpg       yes  scissors
+wallet-closed.jpg  yes  wallet
+wallet-open.jpg    yes  wallet
+laptop.jpg         yes  laptop
+tablet.jpg         yes  tablet
+eggs.jpg           yes  egg
+fan.jpg            yes  fan
+light-bulbs.jpg    yes  ceiling light fixture
+fridge.jpg         yes  refrigerator
+glasses1.jpg       yes  glasses
+glasses2.jpg       yes  glasses
+eraser.jpg         yes  eraser
+pen.jpg            yes  pen
+ruler.jpg          yes  ruler
+hanger.jpg         yes  hanger
+chair.jpg          yes  chair
+banknote.jpg       yes  banknote
+
+App's answer correct: 20/22 (91%)
+Details: evaluation\naming-v4\home-moondream.csv
+
+real	0m45.093s
+user	0m0.015s
+sys	0m0.015s
