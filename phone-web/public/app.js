@@ -1927,12 +1927,13 @@ async function readLabel() {
     });
     const core = await askCloud(image, { label: "core" });
     if (outdated()) return;
-    let reading = core.reading && { ...core.reading, wordsPending: true };
+    const read = ++labelReads;
+    let reading = core.reading && { ...core.reading, wordsPending: true, read };
     if (!reading) {
       // Nothing important was readable: the other words may still say something.
       const words = (await wordsPart)?.words;
       if (outdated()) return;
-      if (words?.other.length) reading = { item: "", main: [], facts: [], unclear: words.note, ...words };
+      if (words?.other.length) reading = { item: "", main: [], facts: [], unclear: words.note, ...words, read };
     }
     if (!reading) {
       setStatus("I couldn't read any words on this label. Move closer, avoid glare, and try again.", "warning");
@@ -1952,6 +1953,7 @@ async function readLabel() {
     resultContent.querySelector(".object-title")?.focus({ preventScroll: true });
     if (autoReadInput.checked) readAloud();
     if (reading.wordsPending) fillInOtherWords(result, wordsPart, outdated);
+    if (needsDateSearch(reading)) searchSidewaysDate(image, read, outdated);
   } catch (error) {
     if (!outdated()) setStatus(error.message || "Could not read the label. Please try again.", "error");
   } finally {
@@ -1966,9 +1968,11 @@ async function readLabel() {
 
 // Puts the second part (all other words) into the result once it arrives, without
 // redrawing the rest (Read aloud may be speaking it).
-async function fillInOtherWords(result, wordsPart, outdated) {
+async function fillInOtherWords(first, wordsPart, outdated) {
   const words = (await wordsPart)?.words;
-  if (outdated() || lastScan?.result !== result) return;
+  // The date search may have redrawn the result meanwhile: fill in the newest one.
+  const result = lastScan?.result;
+  if (outdated() || !result?.reading || result.reading.read !== first.reading.read || result.reading.sides) return;
   const reading = {
     ...result.reading,
     wordsPending: false,
@@ -1984,6 +1988,60 @@ async function fillInOtherWords(result, wordsPart, outdated) {
   if (old && fresh) old.replaceWith(fresh);
   else if (fresh) resultContent.append(fresh);
   else old?.remove();
+}
+
+// Dates on a medicine strip are often pressed into the foil along its edge,
+// sideways: on a real Imodium strip the expiry (EXPIRY: 08-2026) was missed by
+// the upright read and read right, by both reads, with the photo turned 270°.
+// When no date was found and the reader says something about one, the photo is
+// read again turned both ways; a date is added only if the turned reads (each
+// double-checked as usual) agree on its digits. 12 turned reads of 6 real strips
+// invented no date. Not when part of the date is under torn foil: turning can't help.
+let labelReads = 0;
+const DATE_TOPIC = /date|expir|\bexp\b|batch|\blot\b|best before|use by|有效|日期|期限/i;
+function needsDateSearch(reading) {
+  return !reading.facts.some(([name]) => name === "Dates") && DATE_TOPIC.test(reading.unclear || "")
+    && !/Part of the date is hidden/.test(reading.unclear);
+}
+
+async function turnedPhoto(image, degrees) {
+  const bitmap = await createImageBitmap(image);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.height;
+  canvas.height = bitmap.width;
+  const context = canvas.getContext("2d");
+  context.translate(canvas.width / 2, canvas.height / 2);
+  context.rotate((degrees * Math.PI) / 180);
+  context.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+  bitmap.close?.();
+  return canvasToJpeg(canvas, 0.9);
+}
+
+async function searchSidewaysDate(image, read, outdated) {
+  const readings = await Promise.all([90, 270].map(async (degrees) => {
+    try {
+      return (await askCloud(await turnedPhoto(image, degrees), { label: "core" })).reading;
+    } catch (error) {
+      console.error("Sideways date search failed", error);
+      return null;
+    }
+  }));
+  const date = agreedDate(readings);
+  const result = lastScan?.result;
+  if (!date || outdated() || !result?.reading || result.reading.read !== read || result.reading.sides) return;
+  const old = result.reading;
+  // The reader's notes about the missing date go; other notes stay.
+  const unclear = old.unclear.split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !/date|expir|best before|use by|有效|日期/i.test(sentence)).join(" ");
+  const reading = { ...old, facts: [...old.facts, ["Dates", date]], unclear };
+  const updated = { ...result, reading };
+  if (recentScans[0]?.result === result) recentScans[0].result = updated;
+  lastScan.result = updated;
+  const wasReading = activeSpeechMode === "description";
+  if (wasReading) stopReading();
+  renderResult(updated);
+  setStatus("Found the date. It was printed sideways on the pack.", "success");
+  if (wasReading) readAloud();
 }
 
 // One tip for a better photo, from what the label reading could not read (the

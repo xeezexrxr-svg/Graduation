@@ -81,9 +81,12 @@ const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
 const SIZE_WITH_UNIT = /(?<![A-Za-z\d.])\d[\d.,]*\s*(?:k?g|mg|m?l|oz|lbs?|w|mm|cm|kw|v|cc|ct|pcs|count|packs?|tablets?|capsules?|公克|克|毫克|公斤|毫升|公升|升|瓦|入|粒|錠|颗|顆|片|包|盒|瓶|罐|條|条|支|個|个|張|张|份|袋)(?![a-z])/i;
 const NUTRIENT_WORD = /蛋白質|蛋白质|熱量|热量|脂肪|碳水|糖|鈉|钠|鈣|钙|protein|calorie|\bfat\b|sugar|sodium|carb/i;
 // A batch or lot number with its heading: "BATCH NO: 2LV1101", "LOT CM14109", "批號 A123".
-const BATCH_NUMBER = /(?:\bbatch|\blot|批號|批号|製造號碼)(?:\s*(?:(?:no|number)\b|#))?\.?\s*[:：.]?\s*[A-Z0-9][A-Z0-9\-\/]*/i;
+// The code has a digit in it, so words such as "lots of" are left alone.
+const BATCH_NUMBER = /((?:\bbatch\b|\blot\b|批號|批号|製造號碼)(?:\s*(?:(?:no|number)\b|#))?\.?\s*[:：.]?\s*)([A-Z0-9]*\d[A-Z0-9\-\/]*)/i;
 // A sentence of UNCLEAR that names a date, then says it is hidden or not fully readable.
-const DATE_THEN_HIDDEN = /(?:date|expir|\bexp\b|best before|use by|有效|日期|期限|到期).*(?:hidden|covered|cut off|torn|blurr?y|blurred|partly|partially|not fully|not visible|cannot be read|can't be read|hard to read|unreadable|missing|glare|看不清|遮住)/i;
+const MADE_ON = /manufactur|made on|\bmfg\b|\bmfd\b|製造|生產|生产/i;
+const EXPIRY_TOPIC = /expir|\bexp\b|best before|use by|有效|到期|保存期限/i;
+const DATE_THEN_HIDDEN =/(?:date|expir|\bexp\b|best before|use by|有效|日期|期限|到期).*(?:hidden|covered|cut off|torn|blurr?y|blurred|partly|partially|not fully|not visible|cannot be read|can't be read|hard to read|unreadable|missing|glare|看不清|遮住)/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -251,7 +254,9 @@ export function parseLabelReading(answer) {
   // not something near it ("I cannot read the small numbers under the date" kept a right
   // yogurt date), and only a value that holds a date (not "保存期限：15個月").
   const hiddenDate = datesIndex >= 0 && (DATE_LIKE.test(facts[datesIndex][1]) || /\b(?:19|20)\d\d\b/.test(facts[datesIndex][1]))
-    && unclearText.split(/(?<=[.!?。])\s*/).some((sentence) => DATE_THEN_HIDDEN.test(sentence));
+    && unclearText.split(/(?<=[.!?。])\s*/).some((sentence) => DATE_THEN_HIDDEN.test(sentence)
+      // Only the made-on date is unreadable, and an expiry date was read: the expiry stays.
+      && !(MADE_ON.test(sentence) && !EXPIRY_TOPIC.test(sentence) && EXPIRY_TOPIC.test(facts[datesIndex][1])));
   if (datesIndex >= 0 && (hiddenDate || !facts[datesIndex][1])) facts.splice(datesIndex, 1);
   // Allergens is only an allergen statement. Qwen also put "乳飲品" (milk drink) and a
   // whole ingredient list there; those move to the other words.
@@ -569,6 +574,16 @@ export function checkLabelReading(reading, checkAnswer) {
     const sums = checkNutritionSums(table);
     table = sums.table;
     notes.push(...sums.notes);
+  }
+  // A batch or lot code is always dotted: pressed into foil, both reads can misread it
+  // the same way (an Imodium strip's 2LV1101 was read as 5141101 twice).
+  const doubtBatch = (line) => String(line).replace(new RegExp(BATCH_NUMBER.source, "gi"), (match, lead, code) => `${lead}⟦${code}⟧`);
+  const batchOther = other.map(doubtBatch);
+  if (batchOther.some((line, index) => line !== other[index])) {
+    other = batchOther;
+    if (!notes.some((note) => note.startsWith("Words with a dotted line"))) {
+      notes.push("Words with a dotted line could not be double-checked: check them yourself.");
+    }
   }
   if (!notes.length && other.length === reading.other.length && !fullText) return reading;
   const checkedReading = {

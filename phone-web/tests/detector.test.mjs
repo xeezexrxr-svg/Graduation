@@ -10,10 +10,10 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(
   `${readFileSync(new URL("../public/detector.js", import.meta.url), "utf8")}
-   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote };`,
+   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote, agreedDate };`,
   sandbox,
 );
-const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote } = sandbox.exported;
+const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote, agreedDate } = sandbox.exported;
 
 const LABELS = ["person", "cup", "laptop", "book", "bottle", "wallet"];
 const EXTRA_ROWS = 2; // the real model adds mask rows after the scores; they must be ignored
@@ -198,4 +198,12 @@ test("expiredNote says when the expiry date has passed, and only then", () => {
   // 11/12/2026 could be 11 December: not called passed.
   assert.equal(expiredNote("EXP 11/12/2026", today), "");
   assert.equal(expiredNote("115.12.05 有效", today), ""); // no year it can read
+});
+
+test("agreedDate takes a sideways date only when the turned reads agree (real Imodium strip)", () => {
+  const read = (date) => ({ facts: date ? [["Brand", "Imodium"], ["Dates", date]] : [["Brand", "Imodium"]] });
+  assert.equal(agreedDate([read(""), read("EXP: 08-2026")]), "EXP: 08-2026");
+  assert.equal(agreedDate([read("EXP: 08 2026"), read("EXP: 08-2026")]), "EXP: 08 2026");
+  assert.equal(agreedDate([read("EXP: 08-2026"), read("EXP: 06-2026")]), "");
+  assert.equal(agreedDate([read(""), null]), "");
 });

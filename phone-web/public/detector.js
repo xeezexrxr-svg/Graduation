@@ -343,3 +343,11 @@ function expiredNote(dates, today = new Date()) {
   if (year * 12 + month >= today.getFullYear() * 12 + today.getMonth() + 1) return "";
   return `The expiry date, ${months.length ? `${MONTH_NAMES[month - 1]} ` : ""}${year}, has passed.`;
 }
+
+// The one date that turned reads of the photo found, or "" if none did or two
+// disagree on the digits ("EXP: 08-2026" and "EXP: 08 2026" agree).
+function agreedDate(readings) {
+  const dates = readings.map((reading) => reading?.facts.find(([name]) => name === "Dates")?.[1]).filter(Boolean);
+  const digits = new Set(dates.map((date) => date.replace(/\D/g, "")));
+  return digits.size === 1 ? dates[0] : "";
+}

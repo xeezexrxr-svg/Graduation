@@ -541,3 +541,17 @@ test("a date the model says is partly hidden is taken out and the reader is aske
   const other = parseLabelReading("MAIN: Claratyne®\nDATES: EXP 06 2026\nUNCLEAR: Some of the printed words are hidden under the torn silver foil.");
   assert.deepEqual(other.facts.find(([name]) => name === "Dates"), ["Dates", "EXP 06 2026"]);
 });
+
+test("batch and lot codes are always dotted: both reads can misread them the same way (real Imodium strip)", () => {
+  const reading = checkLabelReading({ item: "", main: [], facts: [], unclear: "", other: ["BATCH NO: 5141101", "LOT CM14109 EXP 06 2026", "A lot of 2 tablets"] },
+    "BATCH NO: 5141101\nLOT CM14109 EXP 06 2026\nA lot of 2 tablets");
+  assert.deepEqual(reading.other, ["BATCH NO: ⟦5141101⟧", "LOT ⟦CM14109⟧ EXP 06 2026", "A lot of 2 tablets"]);
+  assert.match(reading.unclear, /dotted line/);
+});
+
+test("a blurry made-on date does not hold back a readable expiry date", () => {
+  const reading = parseLabelReading("MAIN: Vitamin C\nDATES: EXP 2027.03.01\nUNCLEAR: The manufacturing date is blurry.");
+  assert.deepEqual(reading.facts.find(([name]) => name === "Dates"), ["Dates", "EXP 2027.03.01"]);
+  const hidden = parseLabelReading("MAIN: Vitamin C\nDATES: EXP 2027.03.01\nUNCLEAR: The expiry date is partly hidden.");
+  assert.equal(hidden.facts.find(([name]) => name === "Dates"), undefined);
+});
