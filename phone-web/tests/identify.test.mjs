@@ -561,6 +561,10 @@ test("a sentence the model says twice is read once", () => {
     "This is a food label. It is a white sheet.");
   assert.equal(dropRepeatedSentences("This is a product label. This is a product label. It shows the name."),
     "This is a product label. It shows the name.");
-  // Different sentences, or a repeat that isn't next to it, stay.
+  // The model sometimes leaves out the space after the full stop.
+  assert.equal(dropRepeatedSentences("This is a product label.This is a product label. It shows the name."),
+    "This is a product label. It shows the name.");
+  // Different sentences, or a repeat that isn't next to it, stay; numbers are not split.
   assert.equal(dropRepeatedSentences("A cup. It holds tea. A cup."), "A cup. It holds tea. A cup.");
+  assert.equal(dropRepeatedSentences("It holds 2.5 L. It is blue."), "It holds 2.5 L. It is blue.");
 });

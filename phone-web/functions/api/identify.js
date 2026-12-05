@@ -890,7 +890,8 @@ const sentenceCore = (sentence) => sentence.toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, "");
 export function dropRepeatedSentences(text) {
   const kept = [];
-  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+  // A sentence ends at . ! ? before a space, or right before a capital ("label.This").
+  for (const sentence of text.split(/(?<=[.!?])\s+|(?<=\p{Ll}[.!?])(?=\p{Lu})/u)) {
     if (kept.length && sentenceCore(sentence) && sentenceCore(sentence) === sentenceCore(kept.at(-1))) continue;
     kept.push(sentence);
   }
