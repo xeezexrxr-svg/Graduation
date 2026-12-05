@@ -873,11 +873,6 @@ async function askChatModel(env, model, imageUri, question, maxTokens, extra = {
   return { answer: text.replace(/<think>[\s\S]*?<\/think>/g, "").trim(), usage: value?.usage };
 }
 
-function describeResultType(value) {
-  if (value === null || value === undefined) return String(value);
-  return `${value.constructor?.name || typeof value} with fields [${Object.keys(value).join(", ")}]`;
-}
-
 function imageDataUri(image, contentType) {
   let binary = "";
   const chunkSize = 0x8000;
@@ -986,12 +981,11 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const imageUri = imageDataUri(image, contentType);
-    const rawTypes = {};
     const options = new URL(request.url).searchParams;
     const testBranch = Boolean(env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== "main");
     const careful = options.get("careful") === "1";
     const testModel = careful ? CAREFUL_MODEL : testBranch ? TEST_MODELS[options.get("model")] : undefined;
-    const ask = async (name, question, maxTokens) => {
+    const ask = async (question, maxTokens) => {
       if (testModel) {
         // Test branches: ?think=off asks the model without its thinking step (much faster).
         return askChatModel(env, testModel, imageUri, question, maxTokens,
@@ -1006,7 +1000,6 @@ export async function onRequestPost({ request, env }) {
       temperature: 0.1,
       max_tokens: maxTokens,
       });
-      rawTypes[name] = describeResultType(raw);
       return readAiResult(raw);
     };
     if (options.get("page") === "1") {
@@ -1110,9 +1103,9 @@ export async function onRequestPost({ request, env }) {
     // Describe and read the label at the same time; a failed label read
     // doesn't block the description.
     const [objectResult, textResult] = await Promise.all([
-      ask("describe", DESCRIBE_QUESTION, 128),
+      ask(DESCRIBE_QUESTION, 128),
       // The careful model is slow and costly, so it only names the object.
-      careful ? null : ask("label", LABEL_QUESTION, 256).catch((error) => {
+      careful ? null : ask(LABEL_QUESTION, 256).catch((error) => {
         console.error("Workers AI label reading failed; keeping object result", error);
         return null;
       }),
@@ -1133,15 +1126,7 @@ export async function onRequestPost({ request, env }) {
       description: objectAnswer.trim().replace(/\s+/g, " ").slice(0, 360) || undefined,
       recognizedText: recognizedText || undefined,
       product: recognizedText ? ocrResult.product || undefined : undefined,
-      textReaderAvailable: Boolean(textAnswer),
       answer: label ? undefined : objectAnswer.slice(0, 120),
-      modelFields: objectAnswer ? undefined : Object.keys(objectResult || {}).slice(0, 12),
-      responseSummary: objectAnswer
-        ? undefined
-        : JSON.stringify(objectResult)?.slice(0, 240) || "The object model returned no text.",
-      finishReason: objectAnswer ? undefined : objectResult?.finish_reason,
-      resultType: objectAnswer ? undefined : rawTypes.describe,
-      outputTokens: objectAnswer ? undefined : objectResult?.metrics?.output_tokens,
     });
   } catch (error) {
     console.error("Workers AI object recognition failed", error);
