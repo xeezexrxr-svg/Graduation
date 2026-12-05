@@ -10,10 +10,10 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(
   `${readFileSync(new URL("../public/detector.js", import.meta.url), "utf8")}
-   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence };`,
+   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote };`,
   sandbox,
 );
-const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence } = sandbox.exported;
+const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote } = sandbox.exported;
 
 const LABELS = ["person", "cup", "laptop", "book", "bottle", "wallet"];
 const EXTRA_ROWS = 2; // the real model adds mask rows after the scores; they must be ignored
@@ -184,4 +184,18 @@ test("the name sentence sounds right for plural and uncounted names", () => {
   assert.equal(nameSentence("bread"), "This is bread.");
   assert.equal(nameSentence("milk", true), "This might be milk.");
   assert.equal(nameSentence("yellow citrus fruit"), "This is a yellow citrus fruit.");
+});
+
+test("expiredNote says when the expiry date has passed, and only then", () => {
+  const today = new Date(2026, 11, 5); // 5 December 2026
+  assert.equal(expiredNote("EXP 01/2025", today), "The expiry date, January 2025, has passed.");
+  assert.equal(expiredNote("EXP 06 2026", today), "The expiry date, June 2026, has passed.");
+  assert.equal(expiredNote("有效日期 2026.12.16", today), ""); // this month: not passed yet
+  assert.equal(expiredNote("EXP 08-2027", today), "");
+  assert.equal(expiredNote("MFG 2024.01.01", today), ""); // a made-on date is not an expiry date
+  assert.equal(expiredNote("MFG 2024.01.01; EXP 2027.01.01", today), "");
+  assert.equal(expiredNote("EXP 2025", today), "The expiry date, 2025, has passed.");
+  // 11/12/2026 could be 11 December: not called passed.
+  assert.equal(expiredNote("EXP 11/12/2026", today), "");
+  assert.equal(expiredNote("115.12.05 有效", today), ""); // no year it can read
 });

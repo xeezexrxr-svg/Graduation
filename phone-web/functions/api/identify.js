@@ -80,6 +80,10 @@ const CHECK_CORE_QUESTION = "Copy, exactly as printed (do not translate), these 
 const ALLERGEN_LINE = /過敏|含|contain|allerg|trace/i;
 const SIZE_WITH_UNIT = /(?<![A-Za-z\d.])\d[\d.,]*\s*(?:k?g|mg|m?l|oz|lbs?|w|mm|cm|kw|v|cc|ct|pcs|count|packs?|tablets?|capsules?|公克|克|毫克|公斤|毫升|公升|升|瓦|入|粒|錠|颗|顆|片|包|盒|瓶|罐|條|条|支|個|个|張|张|份|袋)(?![a-z])/i;
 const NUTRIENT_WORD = /蛋白質|蛋白质|熱量|热量|脂肪|碳水|糖|鈉|钠|鈣|钙|protein|calorie|\bfat\b|sugar|sodium|carb/i;
+// A batch or lot number with its heading: "BATCH NO: 2LV1101", "LOT CM14109", "批號 A123".
+const BATCH_NUMBER = /(?:\bbatch|\blot|批號|批号|製造號碼)(?:\s*(?:(?:no|number)\b|#))?\.?\s*[:：.]?\s*[A-Z0-9][A-Z0-9\-\/]*/i;
+// A sentence of UNCLEAR that names a date, then says it is hidden or not fully readable.
+const DATE_THEN_HIDDEN = /(?:date|expir|\bexp\b|best before|use by|有效|日期|期限|到期).*(?:hidden|covered|cut off|torn|blurr?y|blurred|partly|partially|not fully|not visible|cannot be read|can't be read|hard to read|unreadable|missing|glare|看不清|遮住)/i;
 const LABEL_FACTS = [
   ["brand", "Brand"], ["type", "Type"], ["size", "Size"],
   ["dates", "Dates"], ["dose", "Dose"], ["allergens", "Allergens"], ["warnings", "Warnings"],
@@ -223,16 +227,46 @@ export function parseLabelReading(answer) {
     .filter(([, value]) => !/^[^:：]{1,12}[:：]\s*$/.test(value))
     // A brand is a word, not a stray mark ("i__" from a bread sticker).
     .filter(([name, value]) => name !== "Brand" || (value.match(/\p{L}/gu) || []).length >= 2);
+  // A batch or lot number is not a date: on an Imodium strip Qwen put "BATCH NO: 5141101"
+  // under Dates. It moves to the other words; a date beside it ("LOT CM14109 EXP 06 2026") stays.
+  const movedOut = [];
+  const datesIndex = facts.findIndex(([name]) => name === "Dates");
+  if (datesIndex >= 0) {
+    const kept = [];
+    for (const piece of facts[datesIndex][1].split(/\s*;\s*/)) {
+      const batch = piece.match(BATCH_NUMBER);
+      const rest = batch ? piece.replace(BATCH_NUMBER, " ").replace(/\s+/g, " ").trim() : piece;
+      if (batch) movedOut.push(batch[0].trim());
+      // What is left beside a batch number is kept only if it has a number in it;
+      // a line with no batch number stays as it is ("有效日期：標示於瓶身").
+      if (!batch || /\d/.test(rest)) kept.push(rest);
+    }
+    facts[datesIndex] = ["Dates", kept.join("; ")];
+  }
+  // The model says part of a date is hidden, yet wrote a whole date: on a torn Voltaren
+  // strip it wrote "EXP 01/2025" when the month's first digit was under the foil.
+  // The date is taken out and the reader is asked to check it.
+  const unclearText = plainValue(fields.unclear);
+  // Only when one sentence says the date itself is hidden ("the full expiry dates are hidden"),
+  // not something near it ("I cannot read the small numbers under the date" kept a right
+  // yogurt date), and only a value that holds a date (not "保存期限：15個月").
+  const hiddenDate = datesIndex >= 0 && (DATE_LIKE.test(facts[datesIndex][1]) || /\b(?:19|20)\d\d\b/.test(facts[datesIndex][1]))
+    && unclearText.split(/(?<=[.!?。])\s*/).some((sentence) => DATE_THEN_HIDDEN.test(sentence));
+  if (datesIndex >= 0 && (hiddenDate || !facts[datesIndex][1])) facts.splice(datesIndex, 1);
   // Allergens is only an allergen statement. Qwen also put "乳飲品" (milk drink) and a
   // whole ingredient list there; those move to the other words.
   const notAllergens = facts.filter(([name, value]) => name === "Allergens" && !ALLERGEN_LINE.test(value));
+  notAllergens.push(...movedOut.map((line) => ["Batch", line]));
   // A size is not a nutrient amount ("每杯 蛋白質 27g" is protein per cup): to the other words.
   notAllergens.push(...facts.filter(([name, value]) => name === "Size" && NUTRIENT_WORD.test(value)));
   const reading = {
     item: plainValue(fields.item).slice(0, 40),
     main,
     facts: facts.filter((fact) => !notAllergens.includes(fact)),
-    unclear: EMPTY_VALUE.test(plainValue(fields.unclear)) ? "" : plainValue(fields.unclear).slice(0, 240),
+    unclear: [
+      hiddenDate ? "Part of the date is hidden, so it is not shown. Check the date yourself." : "",
+      EMPTY_VALUE.test(unclearText) ? "" : unclearText.slice(0, 240),
+    ].filter(Boolean).join(" "),
     other: [...allMain.slice(3), ...notAllergens.map(([, value]) => value), ...listValue(fields.other)].slice(0, 40),
   };
   const nutrition = parseNutrition(fields.nutrition);

@@ -319,3 +319,27 @@ function nameSentence(label, unsure = false) {
   if (UNCOUNTED_NAMES.has(name)) return `This ${verb} ${label}.`;
   return `This ${verb} ${/^[aeiou]/i.test(label) ? "an" : "a"} ${label}.`;
 }
+
+// "The expiry date, June 2025, has passed." when the label's checked expiry date is
+// before this month, else "". Only a date after an expiry word counts (a made-on
+// date is not an expiry date). For 12/05/2026 the day and month could be either way
+// round, so the later month is used: it never says "passed" when it might not have.
+const EXPIRY_WORD = /\bexp(?:iry|ires|iration)?\b\.?(?:\s*date)?|use by|best before|有效(?:日期|期限)?|保存期限|賞味期限|到期日?/i;
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function expiredNote(dates, today = new Date()) {
+  const text = String(dates || "").replace(/[⟦⟧]/g, "");
+  const word = text.match(EXPIRY_WORD);
+  if (!word) return "";
+  const after = text.slice(word.index + word[0].length).split(/;|\bmfg\b|\bmade\b|製造/i)[0];
+  const numbers = (after.match(/\d+/g) || []).slice(0, 3).map(Number);
+  const yearAt = numbers.findIndex((number) => number >= 1990 && number < 2100);
+  if (yearAt < 0) return "";
+  const year = numbers[yearAt];
+  const others = yearAt === 0 ? numbers.slice(1, 2) : numbers.slice(0, yearAt);
+  const months = others.filter((number) => number >= 1 && number <= 12);
+  if (others.length && !months.length) return "";
+  const month = months.length ? Math.max(...months) : 12;
+  if (year * 12 + month >= today.getFullYear() * 12 + today.getMonth() + 1) return "";
+  return `The expiry date, ${months.length ? `${MONTH_NAMES[month - 1]} ` : ""}${year}, has passed.`;
+}

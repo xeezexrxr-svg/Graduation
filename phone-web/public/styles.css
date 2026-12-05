@@ -680,6 +680,16 @@ button.camera-tool[aria-pressed="true"] {
   background: var(--raise);
 }
 
+/* "Expired": the label's checked expiry date has passed. */
+.object-description.expired {
+  padding: 8px 12px;
+  border-left: 5px solid var(--error);
+  border-radius: 6px;
+  background: var(--raise);
+  color: var(--error);
+  font-weight: 700;
+}
+
 /* The nutrition table: names left, numbers lined up, soft row lines. */
 .nutrition-table {
   width: 100%;

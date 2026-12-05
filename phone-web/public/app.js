@@ -912,6 +912,12 @@ function renderResult(result) {
   const blocks = reading
     ? [
       reading.main.length && { lead: "The label says: ", body: reading.main.join("\n"), className: "label-main" },
+      expiredNote(reading.facts.find(([name]) => name === "Dates")?.[1]) && {
+        heading: "Expired",
+        lead: "Warning: ",
+        body: expiredNote(reading.facts.find(([name]) => name === "Dates")?.[1]),
+        className: "expired",
+      },
       reading.facts.length && {
         heading: "Important",
         body: reading.facts.map(([name, value]) => `${name}: ${value}`).join("\n"),

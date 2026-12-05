@@ -158,8 +158,9 @@ test("label reading ignores answers that echo the instructions instead of real t
 test("a label reading keeps exact words, and says what could not be read", () => {
   const reading = parseLabelReading('{"item":"milk carton","main":["福樂","鈣多多"],"brand":"FreshDelight","type":"低脂牛乳","dates":"有效日期 2026 (rest of date obscured by cap)","unclear":"The full use-by date is partly hidden behind the white cap.","other":["Vit D","補鈣金字塔","乳飲品"]}');
   assert.deepEqual(reading.main, ["福樂", "鈣多多"]);
-  assert.deepEqual(reading.facts, [["Brand", "FreshDelight"], ["Type", "低脂牛乳"], ["Dates", "有效日期 2026 (rest of date obscured by cap)"]]);
-  assert.match(reading.unclear, /hidden behind the white cap/);
+  // The date is partly hidden, so it is taken out (since 2026-12-05) and the reader is asked to check it.
+  assert.deepEqual(reading.facts, [["Brand", "FreshDelight"], ["Type", "低脂牛乳"]]);
+  assert.match(reading.unclear, /Part of the date is hidden.*hidden behind the white cap/);
   assert.deepEqual(reading.other, ["Vit D", "補鈣金字塔", "乳飲品"]);
 });
 
@@ -520,4 +521,23 @@ test("a size is a number with a unit", () => {
   const size = (text) => parseLabelReading(`MAIN: x\nSIZE: ${text}`).facts.length === 1;
   for (const ok of ["500 g", "15.2W", "110公克", "NET WT 13OZ (369g)", "1入", "60錠入", "0.5 mm", "1858ml", "2入/盒", "10粒", "65 mm 刀長"]) assert.equal(size(ok), true, ok);
   for (const bad of ["ZC703", "3000+ 柔絲", "480", "無添加", "AAA", "M301W"]) assert.equal(size(bad), false, bad);
+});
+
+test("a batch or lot number is never shown as a date (real Imodium and Claratyne strips)", () => {
+  const imodium = parseLabelReading("ITEM: diarrhea medicine\nMAIN: Imodium®\nDATES: BATCH NO: 5141101\nUNCLEAR: The expiration date is partly hidden.");
+  assert.equal(imodium.facts.find(([name]) => name === "Dates"), undefined);
+  assert.ok(imodium.other.includes("BATCH NO: 5141101"));
+  const claratyne = parseLabelReading("ITEM: allergy tablets\nMAIN: Claratyne®\nDATES: LOT CM14109 EXP 06 2026");
+  assert.deepEqual(claratyne.facts.find(([name]) => name === "Dates"), ["Dates", "EXP 06 2026"]);
+  assert.ok(claratyne.other.includes("LOT CM14109"));
+});
+
+test("a date the model says is partly hidden is taken out and the reader is asked to check it (real Voltaren strip)", () => {
+  const reading = parseLabelReading("ITEM: pain relief tablets\nMAIN: Voltaren Rapid 12.5\nDATES: EXP 01/2025\n"
+    + "UNCLEAR: Some of the batch numbers and the full expiry dates are hidden by the torn foil.");
+  assert.equal(reading.facts.find(([name]) => name === "Dates"), undefined);
+  assert.match(reading.unclear, /Part of the date is hidden.*Check the date yourself/);
+  // Hidden words that are not a date leave the date alone.
+  const other = parseLabelReading("MAIN: Claratyne®\nDATES: EXP 06 2026\nUNCLEAR: Some of the printed words are hidden under the torn silver foil.");
+  assert.deepEqual(other.facts.find(([name]) => name === "Dates"), ["Dates", "EXP 06 2026"]);
 });
