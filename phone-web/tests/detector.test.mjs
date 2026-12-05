@@ -10,10 +10,10 @@ const sandbox = {};
 vm.createContext(sandbox);
 vm.runInContext(
   `${readFileSync(new URL("../public/detector.js", import.meta.url), "utf8")}
-   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote, agreedDate };`,
+   globalThis.exported = { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, describeObject, expiredNote, agreedDate };`,
   sandbox,
 );
-const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, expiredNote, agreedDate } = sandbox.exported;
+const { decodeDetections, summarizeDetections, mergeDetections, worthCropping, photoProblem, nameSentence, describeObject, expiredNote, agreedDate } = sandbox.exported;
 
 const LABELS = ["person", "cup", "laptop", "book", "bottle", "wallet"];
 const EXTRA_ROWS = 2; // the real model adds mask rows after the scores; they must be ignored
@@ -184,6 +184,19 @@ test("the name sentence sounds right for plural and uncounted names", () => {
   assert.equal(nameSentence("bread"), "This is bread.");
   assert.equal(nameSentence("milk", true), "This might be milk.");
   assert.equal(nameSentence("yellow citrus fruit"), "This is a yellow citrus fruit.");
+});
+
+test("the name is said once when the description already starts with it", () => {
+  // The cloud's description often opens with the same sentence the app would add.
+  assert.equal(describeObject("product label", "This is a product label. It shows ingredients."),
+    "This is a product label. It shows ingredients.");
+  assert.equal(describeObject("menu board", "This is a menu board showing prices."),
+    "This is a menu board showing prices.");
+  assert.equal(describeObject("mug", "A mug holds hot drinks."), "This is a mug. A mug holds hot drinks.");
+  // A different, longer name is not the same sentence.
+  assert.equal(describeObject("cup", "This is a cupboard."), "This is a cup. This is a cupboard.");
+  // A guess keeps its "might be".
+  assert.equal(describeObject("mug", "A mug holds hot drinks.", true), "This might be a mug. A mug holds hot drinks.");
 });
 
 test("expiredNote says when the expiry date has passed, and only then", () => {

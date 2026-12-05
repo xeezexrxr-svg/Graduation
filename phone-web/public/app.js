@@ -928,7 +928,7 @@ function renderResult(result) {
       photoTip(reading) && { heading: "Better photo", lead: "Tip: ", body: photoTip(reading), className: "photo-tip" },
     ].filter(Boolean)
     : [
-      { body: `${nameSentence(label, unsure)} ${explanation}` },
+      { body: describeObject(label, explanation, unsure) },
       product && { heading: "The label suggests", lead: "The label suggests this is ", body: product },
     ].filter(Boolean);
 

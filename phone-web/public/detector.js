@@ -320,6 +320,17 @@ function nameSentence(label, unsure = false) {
   return `This ${verb} ${/^[aeiou]/i.test(label) ? "an" : "a"} ${label}.`;
 }
 
+// The name sentence, then the description; the name is said once when the
+// description already opens with it ("This is a product label. It shows…").
+function describeObject(label, explanation, unsure = false) {
+  const named = nameSentence(label, unsure);
+  const opening = named.slice(0, -1).toLowerCase();
+  const start = explanation.toLowerCase();
+  return start.startsWith(opening) && !/^[\p{L}\p{N}]/u.test(start.slice(opening.length))
+    ? explanation
+    : `${named} ${explanation}`;
+}
+
 // "The expiry date, June 2025, has passed." when the label's checked expiry date is
 // before this month, else "". Only a date after an expiry word counts (a made-on
 // date is not an expiry date). For 12/05/2026 the day and month could be either way
