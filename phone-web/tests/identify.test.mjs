@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLIENT_HEADER, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, checkNutritionSums, hedged, markUnchecked, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
+import { CLIENT_HEADER, dropRepeatedSentences, isAllowedCaller, normalizeLabel, onRequestPost, checkLabelReading, checkNutritionSums, hedged, markUnchecked, parseLabelReading, parseRecognition, readAiResult } from "../functions/api/identify.js";
 
 // Calls /api/identify with a fake Workers AI and returns the models it was asked to use.
 async function modelsUsed(query, branch) {
@@ -554,4 +554,13 @@ test("a blurry made-on date does not hold back a readable expiry date", () => {
   assert.deepEqual(reading.facts.find(([name]) => name === "Dates"), ["Dates", "EXP 2027.03.01"]);
   const hidden = parseLabelReading("MAIN: Vitamin C\nDATES: EXP 2027.03.01\nUNCLEAR: The expiry date is partly hidden.");
   assert.equal(hidden.facts.find(([name]) => name === "Dates"), undefined);
+});
+
+test("a sentence the model says twice is read once", () => {
+  assert.equal(dropRepeatedSentences("This is a food label. A food label. It is a white sheet."),
+    "This is a food label. It is a white sheet.");
+  assert.equal(dropRepeatedSentences("This is a product label. This is a product label. It shows the name."),
+    "This is a product label. It shows the name.");
+  // Different sentences, or a repeat that isn't next to it, stay.
+  assert.equal(dropRepeatedSentences("A cup. It holds tea. A cup."), "A cup. It holds tea. A cup.");
 });

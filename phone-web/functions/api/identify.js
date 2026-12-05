@@ -882,6 +882,21 @@ function imageDataUri(image, contentType) {
   return `data:${contentType};base64,${btoa(binary)}`;
 }
 
+// The models sometimes say the same thing twice ("This is a food label. A food label.
+// It is…"); the reader would hear it twice.
+const sentenceCore = (sentence) => sentence.toLowerCase()
+  .replace(/^(this is|it is|it's|the main object is)\s+/, "")
+  .replace(/^(a|an|the)\s+/, "")
+  .replace(/[^\p{L}\p{N}]+/gu, "");
+export function dropRepeatedSentences(text) {
+  const kept = [];
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    if (kept.length && sentenceCore(sentence) && sentenceCore(sentence) === sentenceCore(kept.at(-1))) continue;
+    kept.push(sentence);
+  }
+  return kept.join(" ");
+}
+
 export function parseRecognition(answer) {
   let objectText = "";
   let visibleText = "";
@@ -1123,7 +1138,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({
       found: Boolean(label || recognizedText),
       label,
-      description: objectAnswer.trim().replace(/\s+/g, " ").slice(0, 360) || undefined,
+      description: dropRepeatedSentences(objectAnswer.trim().replace(/\s+/g, " ")).slice(0, 360) || undefined,
       recognizedText: recognizedText || undefined,
       product: recognizedText ? ocrResult.product || undefined : undefined,
       answer: label ? undefined : objectAnswer.slice(0, 120),

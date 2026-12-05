@@ -2071,8 +2071,9 @@ function mergeSides(first, second) {
   const facts = [...first.facts];
   for (const [name, value] of second.facts) {
     const index = facts.findIndex(([other]) => other === name);
-    const known = index < 0 ? "" : facts[index][1].replace(/[⟦⟧\s]/g, "");
-    const added = value.replace(/[⟦⟧\s]/g, "");
+    // Punctuation aside: one side may print "，" where the other has "・".
+    const known = index < 0 ? "" : facts[index][1].replace(/[⟦⟧\s\p{P}]/gu, "");
+    const added = value.replace(/[⟦⟧\s\p{P}]/gu, "");
     if (index < 0) facts.push([name, value]);
     // One side already says it, perhaps in fewer words ("無加糖" and "無加糖 無加膠"): keep the longer.
     else if (added.includes(known)) facts[index] = [name, value];
