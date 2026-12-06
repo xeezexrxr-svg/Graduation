@@ -769,10 +769,23 @@ function updateTextReadingBoundary(charIndex) {
   activeTextPreviewWord = word;
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
-  if (!followWithRuler(word)) {
+  if (!followWithRuler(word) && followReading) {
     scrollWithin(textReadingPreview, word.element);
   }
 }
+
+// Read-aloud keeps the word being read in view until the reader scrolls by
+// themselves; then the screen stays where they put it for the rest of that
+// reading (the highlight and ruler still move). Reading again follows again.
+let followReading = true;
+const stopFollowing = () => {
+  if (activeSpeechMode) followReading = false;
+};
+window.addEventListener("wheel", stopFollowing, { passive: true });
+window.addEventListener("touchmove", stopFollowing, { passive: true });
+window.addEventListener("keydown", (event) => {
+  if (["PageUp", "PageDown", "Home", "End"].includes(event.key)) stopFollowing();
+});
 
 function clearTextHighlights() {
   if (activeTextPreviewWord) {
@@ -832,7 +845,8 @@ function measureRulerLines() {
   }
 }
 
-function drawRuler() {
+// scroll: also bring the ruler into view (not when the reader scrolled away while it reads).
+function drawRuler(scroll = true) {
   const size = rulerSize();
   const showing = Boolean(rulerParts) && size > 0 && rulerLines.length > 0 && !textReadingPreview.hidden;
   if (showing) textReadingPreview.dataset.ruler = "";
@@ -857,7 +871,7 @@ function drawRuler() {
   rulerNextButton.disabled = rulerIndex + size >= rulerLines.length;
 
   const view = textReadingPreview;
-  if (top < view.scrollTop || bottom > view.scrollTop + view.clientHeight) {
+  if (scroll && (top < view.scrollTop || bottom > view.scrollTop + view.clientHeight)) {
     view.scrollTo({
       top: Math.max(0, top - view.clientHeight / 3),
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -865,23 +879,23 @@ function drawRuler() {
   }
 }
 
-function moveRuler(index) {
+function moveRuler(index, scroll = true) {
   rulerIndex = index;
-  drawRuler();
+  drawRuler(scroll);
 }
 
 // Moves the ruler to the spoken word's line. Returns false if the ruler is off.
 function followWithRuler(word) {
   if (!rulerParts || rulerSize() === 0 || !rulerLines.length) return false;
   const index = rulerLines.findIndex((line) => line.words.includes(word));
-  if (index >= 0 && (index < rulerIndex || index >= rulerIndex + rulerSize())) moveRuler(index);
+  if (index >= 0 && (index < rulerIndex || index >= rulerIndex + rulerSize())) moveRuler(index, followReading);
   return true;
 }
 
 function refreshRuler() {
   if (textReadingPreview.hidden || !textPreviewWords.length) return;
   measureRulerLines();
-  drawRuler();
+  drawRuler(!activeSpeechMode || followReading);
 }
 
 function setRulerView(on) {
@@ -1177,7 +1191,7 @@ function updateSpeechBoundary(charIndex) {
   word.sentenceElement.classList.add("reading-sentence-active");
   // Follow the voice only while the reader is looking at the result: scrolled
   // away (to Reading preferences, say), the page stays where they put it.
-  if (mostlyOnScreen(resultContent)) {
+  if (followReading && mostlyOnScreen(resultContent)) {
     word.element.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 }
@@ -1232,6 +1246,7 @@ function readAloud() {
   window.speechSynthesis.cancel();
   const requestId = ++speechRequestId;
   activeSpeechMode = "description";
+  followReading = true;
   const selectedVoice = voiceChoice.value === ""
     ? null
     : speechVoices[Number(voiceChoice.value)];
@@ -1443,16 +1458,23 @@ function startSpeechUtterance(state, offset, requestId) {
 function updateReadingSpeechRate() {
   const output = document.querySelector("#speechRateValue");
   output.value = `${Number(speechRateInput.value).toFixed(1)}×`;
+  continueWithNewSettings("Speech speed updated; continuing from the current word.");
+}
+
+// A new speed or voice takes effect at once: reading goes on from the current word.
+function continueWithNewSettings(message) {
   if (!activeSpeechState || !("speechSynthesis" in window)) return;
 
-  const state = { ...activeSpeechState };
+  const state = {
+    ...activeSpeechState,
+    voice: voiceChoice.value === "" ? null : speechVoices[Number(voiceChoice.value)],
+  };
   const offset = state.offset;
   if (offset >= state.text.length) return;
   const requestId = ++speechRequestId;
   window.speechSynthesis.cancel();
   activeSpeechMode = state.mode;
   startSpeechUtterance(state, offset, requestId);
-  const message = "Speech speed updated; continuing from the current word.";
   if (state.mode === "text") setTextScanStatus(message, "success");
   else setStatus(message, "success");
 }
@@ -1753,6 +1775,7 @@ function readScannerText(selectedOnly) {
   window.speechSynthesis.cancel();
   const requestId = ++speechRequestId;
   activeSpeechMode = "text";
+  followReading = true;
   const speechState = {
     mode: "text",
     text,
@@ -2366,6 +2389,7 @@ for (const [name, input] of [["autoCapture", autoCaptureInput], ["autoRead", aut
 }
 voiceChoice.addEventListener("change", () => {
   saveSetting("voice", voiceChoice.value === "" ? "" : speechVoices[Number(voiceChoice.value)]?.name || "");
+  continueWithNewSettings("Voice changed; continuing from the current word.");
 });
 
 fontSizeInput.addEventListener("input", updateFontSizePreference);
@@ -2385,7 +2409,7 @@ window.addEventListener("resize", refreshRuler);
 rulerViewButton.addEventListener("click", () => setRulerView(!rulerView));
 rulerPrevButton.addEventListener("click", () => moveRuler(rulerIndex - 1));
 rulerNextButton.addEventListener("click", () => moveRuler(rulerIndex + 1));
-rulerLinesInput.addEventListener("change", drawRuler);
+rulerLinesInput.addEventListener("change", () => drawRuler(!activeSpeechMode || followReading));
 rulerAwayInput.addEventListener("change", () => {
   textReadingPreview.dataset.away = rulerAwayInput.value;
 });
