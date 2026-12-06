@@ -762,10 +762,7 @@ function updateTextReadingBoundary(charIndex) {
   const word = textPreviewWords.find((item) => charIndex >= item.start && charIndex < item.end)
     ?? textPreviewWords.find((item) => item.start >= charIndex);
   if (!word || word === activeTextPreviewWord) return;
-  if (activeTextPreviewWord) {
-    activeTextPreviewWord.element.classList.remove("reading-word");
-    activeTextPreviewWord.sentenceElement.classList.remove("reading-sentence-active");
-  }
+  unhighlight(activeTextPreviewWord);
   activeTextPreviewWord = word;
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
@@ -810,11 +807,14 @@ function resumeFollowingAt(element, area = null) {
   }
 }
 
+// Takes the reading highlight off a word and its sentence.
+function unhighlight(word) {
+  word?.element.classList.remove("reading-word");
+  word?.sentenceElement.classList.remove("reading-sentence-active");
+}
+
 function clearTextHighlights() {
-  if (activeTextPreviewWord) {
-    activeTextPreviewWord.element.classList.remove("reading-word");
-    activeTextPreviewWord.sentenceElement.classList.remove("reading-sentence-active");
-  }
+  unhighlight(activeTextPreviewWord);
   activeTextPreviewWord = null;
 }
 
@@ -1205,10 +1205,7 @@ function updateSpeechBoundary(charIndex) {
   const word = wordElements.find((item) => charIndex >= item.start && charIndex < item.end)
     ?? wordElements.find((item) => item.start >= charIndex);
   if (!word || word === activeWord) return;
-  if (activeWord) {
-    activeWord.element.classList.remove("reading-word");
-    activeWord.sentenceElement.classList.remove("reading-sentence-active");
-  }
+  unhighlight(activeWord);
   activeWord = word;
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
@@ -1406,11 +1403,8 @@ function finishSpeech(state) {
   activeSpeechMode = null;
   activeSpeechState = null;
   if (state.mode === "description") {
-    if (activeWord) {
-      activeWord.element.classList.remove("reading-word");
-      activeWord.sentenceElement.classList.remove("reading-sentence-active");
-      activeWord = null;
-    }
+    unhighlight(activeWord);
+    activeWord = null;
     readButton.disabled = false;
     stopButton.disabled = true;
     setStatus("Finished reading. You can listen again at any time.", "success");
@@ -1516,11 +1510,8 @@ function stopReading() {
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
-  if (activeWord) {
-    activeWord.element.classList.remove("reading-word");
-    activeWord.sentenceElement.classList.remove("reading-sentence-active");
-    activeWord = null;
-  }
+  unhighlight(activeWord);
+  activeWord = null;
   // Cleared first so the scanner's Read button stops saying "Stop".
   activeSpeechMode = null;
   activeSpeechState = null;

@@ -963,6 +963,17 @@ export function isAllowedCaller(request) {
   return Boolean(request.headers.get(CLIENT_HEADER));
 }
 
+// The second read, or an empty "late" one once CHECK_GRACE_MS has passed.
+async function waitForCheck(checking) {
+  let timer;
+  const late = new Promise((resolve) => { timer = setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); });
+  try {
+    return await Promise.race([checking, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!isAllowedCaller(request)) {
     return jsonResponse({ error: "This endpoint is only for the ClearView app." }, 403);
@@ -1031,12 +1042,7 @@ export async function onRequestPost({ request, env }) {
       const { answer = "", usage } = await hedged(() => askChatModel(env, LABEL_MODEL, imageUri, PAGE_QUESTION, 3000, {
         detail: "high", thinking: false,
       }));
-      let timer;
-      const check = await Promise.race([
-        checking,
-        new Promise((resolve) => { timer = setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
-      ]);
-      clearTimeout(timer);
+      const check = await waitForCheck(checking);
       return jsonResponse({
         page: checkPage(answer, check.answer),
         ...(testBranch ? { answer, usage, checkAnswer: check.answer, checkUsage: check.usage, seconds: (Date.now() - started) / 1000 } : {}),
@@ -1071,12 +1077,7 @@ export async function onRequestPost({ request, env }) {
       timing.main = (Date.now() - started) / 1000;
       // The reader is waiting: give the check at most 35 more seconds (on a busy
       // evening 1 in 6 checks came back more than 20 s after the main read).
-      let timer;
-      const check = await Promise.race([
-        checking,
-        new Promise((resolve) => { timer = setTimeout(() => resolve({ answer: "", late: true }), CHECK_GRACE_MS); }),
-      ]);
-      clearTimeout(timer);
+      const check = await waitForCheck(checking);
       const parsed = part === "text" ? textOnlyReading(answer) : parseLabelReading(answer);
       let reading = checkLabelReading(parsed, check.answer);
       // Something was held back because the two reads differed: a third, short read of
