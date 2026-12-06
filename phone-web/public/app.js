@@ -1245,7 +1245,29 @@ function readAloud() {
   readButton.disabled = true;
   stopButton.disabled = false;
   if (scanStatus.dataset.kind !== "warning") setStatus("Reading the result aloud…", "success");
+  // A browser that blocks the speech gives no start, end or error; Read aloud
+  // must not then stay greyed out.
+  const state = activeSpeechState;
+  setTimeout(() => {
+    if (!state || state.started || requestId !== speechRequestId) return;
+    stopReading();
+    setStatus("Tap Read aloud to hear the result.", "info");
+  }, SPEECH_START_WAIT_MS);
 }
+
+const SPEECH_START_WAIT_MS = 5000;
+
+// iPhones only let a page speak once speech has started during a tap. Auto
+// read-aloud starts when the cloud answers, seconds after the tap, so it was
+// silently blocked. A silent word on the first tap allows speech for the visit.
+let speechUnlocked = false;
+document.addEventListener("click", () => {
+  if (speechUnlocked || !("speechSynthesis" in window)) return;
+  speechUnlocked = true;
+  const silent = new SpeechSynthesisUtterance(" ");
+  silent.volume = 0;
+  window.speechSynthesis.speak(silent);
+}, true);
 
 // Splits text (from `from` on) into runs of Chinese and non-Chinese writing, so
 // each run can be read by a voice that speaks its language: an English voice
@@ -1389,6 +1411,7 @@ function startSpeechUtterance(state, offset, requestId) {
     // Some voices (such as Google's online ones) never report word boundaries,
     // so highlighting also moves at the start of every run.
     utterance.onstart = () => {
+      state.started = true;
       if (isCurrent()) reportSpeechBoundary(state, run.start);
     };
     utterance.onboundary = (event) => {
