@@ -769,23 +769,46 @@ function updateTextReadingBoundary(charIndex) {
   activeTextPreviewWord = word;
   word.element.classList.add("reading-word");
   word.sentenceElement.classList.add("reading-sentence-active");
+  resumeFollowingAt(word.element, textReadingPreview);
   if (!followWithRuler(word) && followReading) {
     scrollWithin(textReadingPreview, word.element);
   }
 }
 
 // Read-aloud keeps the word being read in view until the reader scrolls by
-// themselves; then the screen stays where they put it for the rest of that
-// reading (the highlight and ruler still move). Reading again follows again.
+// themselves; then the screen stays where they put it (the highlight and ruler
+// still move). Back at the word being read and still for a moment, or reading
+// again, it follows again.
 let followReading = true;
+let lastHandScroll = 0;
+const RESUME_AFTER_MS = 2000;
 const stopFollowing = () => {
-  if (activeSpeechMode) followReading = false;
+  if (!activeSpeechMode) return;
+  followReading = false;
+  lastHandScroll = Date.now();
 };
+// Dragging a slider or pressing keys in a list is not scrolling.
+const onControl = (event) => Boolean(event.target?.closest?.("input, select, textarea, button"));
 window.addEventListener("wheel", stopFollowing, { passive: true });
-window.addEventListener("touchmove", stopFollowing, { passive: true });
+window.addEventListener("touchmove", (event) => {
+  if (!onControl(event)) stopFollowing();
+}, { passive: true });
 window.addEventListener("keydown", (event) => {
-  if (["PageUp", "PageDown", "Home", "End"].includes(event.key)) stopFollowing();
+  const scrollKey = ["PageUp", "PageDown", "Home", "End", " ", "ArrowUp", "ArrowDown"].includes(event.key);
+  // On the scanned page the arrow keys move the ruler, not the screen.
+  if (scrollKey && !onControl(event) && !event.target?.closest?.("#textReadingPreview")) stopFollowing();
 });
+
+// Follows again once the word being read is in view (in `area`, if given) and
+// the reader has stopped scrolling.
+function resumeFollowingAt(element, area = null) {
+  if (followReading || Date.now() - lastHandScroll < RESUME_AFTER_MS) return;
+  const box = element.getBoundingClientRect();
+  const view = area ? area.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+  if (box.top >= Math.max(0, view.top) && box.bottom <= Math.min(window.innerHeight, view.bottom)) {
+    followReading = true;
+  }
+}
 
 function clearTextHighlights() {
   if (activeTextPreviewWord) {
@@ -1191,6 +1214,7 @@ function updateSpeechBoundary(charIndex) {
   word.sentenceElement.classList.add("reading-sentence-active");
   // Follow the voice only while the reader is looking at the result: scrolled
   // away (to Reading preferences, say), the page stays where they put it.
+  resumeFollowingAt(word.element);
   if (followReading && mostlyOnScreen(resultContent)) {
     word.element.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
@@ -1223,10 +1247,11 @@ function saveSetting(name, value) {
 
 function refreshVoices() {
   if (!("speechSynthesis" in window)) return;
-  speechVoices = window.speechSynthesis.getVoices();
+  // The chosen voice's name, read from the old list before it is replaced.
   const previousName = voiceChoice.value === ""
     ? loadSetting("voice")
     : speechVoices[Number(voiceChoice.value)]?.name;
+  speechVoices = window.speechSynthesis.getVoices();
   voiceChoice.replaceChildren(new Option("Default voice", ""));
   for (const [index, voice] of speechVoices.entries()) {
     const option = new Option(voice.name, String(index));
@@ -1260,17 +1285,20 @@ function readAloud() {
   readButton.disabled = true;
   stopButton.disabled = false;
   if (scanStatus.dataset.kind !== "warning") setStatus("Reading the result aloud…", "success");
-  // A browser that blocks the speech gives no start, end or error; Read aloud
-  // must not then stay greyed out.
-  const state = activeSpeechState;
+  watchSpeechStart(activeSpeechState, requestId);
+}
+
+// A browser that blocks speech gives no start, end or error: after a while, give
+// the Read button back instead of leaving it greyed out.
+const SPEECH_START_WAIT_MS = 5000;
+function watchSpeechStart(state, requestId) {
   setTimeout(() => {
     if (!state || state.started || requestId !== speechRequestId) return;
     stopReading();
-    setStatus("Tap Read aloud to hear the result.", "info");
+    if (state.mode === "text") setTextScanStatus("Tap Read all aloud to hear the text.", "info");
+    else setStatus("Tap Read aloud to hear the result.", "info");
   }, SPEECH_START_WAIT_MS);
 }
-
-const SPEECH_START_WAIT_MS = 5000;
 
 // iPhones only let a page speak once speech has started during a tap. Auto
 // read-aloud starts when the cloud answers, seconds after the tap, so it was
@@ -1468,15 +1496,18 @@ function continueWithNewSettings(message) {
   const state = {
     ...activeSpeechState,
     voice: voiceChoice.value === "" ? null : speechVoices[Number(voiceChoice.value)],
+    started: false,
   };
   const offset = state.offset;
   if (offset >= state.text.length) return;
   const requestId = ++speechRequestId;
   window.speechSynthesis.cancel();
   activeSpeechMode = state.mode;
-  startSpeechUtterance(state, offset, requestId);
+  // Said first, so a "no Chinese voice" warning from the restart is not hidden.
   if (state.mode === "text") setTextScanStatus(message, "success");
   else setStatus(message, "success");
+  startSpeechUtterance(state, offset, requestId);
+  watchSpeechStart(state, requestId);
 }
 
 function stopReading() {
