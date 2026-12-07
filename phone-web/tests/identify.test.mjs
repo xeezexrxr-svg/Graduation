@@ -92,6 +92,29 @@ test("a bag, package or box of something is named by what is inside", () => {
   assert.equal(normalizeLabel("This is a bag of Lay's potato chips. The bag is brown."), "chips");
 });
 
+// A Whiskas packet was named "cat".
+test("pet food is named as food, not as the animal", () => {
+  assert.equal(normalizeLabel("A package of Whiskas cat food. The package is purple."), "cat food");
+  assert.equal(normalizeLabel("A bag of dog food."), "dog food");
+  assert.equal(normalizeLabel("A gray cat sitting on a sofa."), "cat");
+});
+
+// A FamilyMart onigiri was named "ball".
+test("a rice ball is not a ball", () => {
+  assert.equal(normalizeLabel("A packaged onigiri (rice ball). It is a triangular rice ball wrapped in seaweed."), "rice ball");
+  assert.equal(normalizeLabel("A red ball on the grass."), "ball");
+});
+
+// A FamilyMart apple juice was named "apple".
+test("a fruit followed by another word is a flavour, not the fruit", () => {
+  assert.equal(normalizeLabel("This is a plastic bottle of apple juice. The bottle is clear."), "apple juice");
+  assert.equal(normalizeLabel("A jar of strawberry jam."), "strawberry jam");
+  assert.equal(normalizeLabel("A bottle of tomato sauce."), "tomato sauce");
+  assert.equal(normalizeLabel("A red apple on a table."), "apple");
+  assert.equal(normalizeLabel("A bunch of bananas."), "banana");
+  assert.equal(normalizeLabel("A pineapple."), "pineapple");
+});
+
 // A honey tube was named "tube"; saved supermarket answers named "loaf" and "tub".
 test("a tube, jar, bottle, can or loaf of something is named by what is inside", () => {
   assert.equal(normalizeLabel("A tube of honey with a yellow cap."), "honey");

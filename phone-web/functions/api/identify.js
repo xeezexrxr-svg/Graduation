@@ -690,11 +690,16 @@ const OBJECT_LABELS = [
   ...VOCABULARY.filter((name) => !HUMAN_LABELS.has(name)),
   "mouse", "phone", "mobile phone", "cellphone", "remote", "shoes", "eyeglasses",
   "chips", "crisps", // else "potato chips" is named "potato"
+  "cat food", "dog food", // else "cat food" is named "cat"
+  "rice ball", // else "rice ball" is named "ball"
   "milk",
 ];
-// Words that also describe other things ("bright orange object", "milk chocolate"):
-// they name the object only when nothing follows them.
-const ONLY_AT_END = new Set(["orange", "peach", "lemon", "milk"]);
+// Words that also describe other things ("bright orange object", "milk chocolate",
+// "apple juice", "strawberry jam"): they name the object only when nothing follows them.
+const ONLY_AT_END = new Set([
+  "orange", "peach", "lemon", "milk",
+  "apple", "banana", "mango", "pear", "pineapple", "strawberry", "watermelon", "tomato",
+]);
 const LABEL_ALIASES = new Map([
   ["computer mouse", "mouse"],
   ["mobile phone", "cell phone"],
