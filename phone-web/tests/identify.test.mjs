@@ -92,6 +92,24 @@ test("a bag, package or box of something is named by what is inside", () => {
   assert.equal(normalizeLabel("This is a bag of Lay's potato chips. The bag is brown."), "chips");
 });
 
+// A honey tube was named "tube"; saved supermarket answers named "loaf" and "tub".
+test("a tube, jar, bottle, can or loaf of something is named by what is inside", () => {
+  assert.equal(normalizeLabel("A tube of honey with a yellow cap."), "honey");
+  assert.equal(normalizeLabel("This is a glass jar of honey on a table."), "honey");
+  assert.equal(normalizeLabel("Two bottles of soy sauce."), "soy sauce");
+  assert.equal(normalizeLabel("A can of tuna."), "tuna");
+  assert.equal(normalizeLabel("A cup of coffee on a desk."), "coffee");
+  assert.equal(normalizeLabel("A roll of toilet paper."), "toilet paper");
+  assert.equal(normalizeLabel("A loaf of white bread. It is wrapped in clear plastic."), "bread");
+  assert.equal(normalizeLabel("A tub of Greek-style yogurt. It has a blue label."), "yogurt");
+  // Not containers of something: the container itself is the object.
+  assert.equal(normalizeLabel("A bottle."), "bottle");
+  assert.equal(normalizeLabel("A clear plastic water bottle with a light teal lid."), "water bottle");
+  assert.equal(normalizeLabel("A pair of glasses."), "glasses");
+  assert.notEqual(normalizeLabel("A trash can full of paper."), "paper");
+  assert.equal(normalizeLabel("A package of An Sung noodle soup."), "An Sung noodle soup");
+});
+
 test("'orange', 'milk' and the like only name the object when they end the phrase", () => {
   assert.equal(normalizeLabel("An orange held in a hand."), "orange");
   assert.equal(normalizeLabel("This is a carton of FreshDelight milk. It is white."), "milk");

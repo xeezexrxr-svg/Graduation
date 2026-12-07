@@ -703,9 +703,9 @@ const LABEL_ALIASES = new Map([
 ]);
 // How descriptions open before the name: "This is a", "The main object is a pair of".
 const OPENING = /^(?:(?:the\s+)?main\s+objects?(?:\s+in\s+(?:this|the)\s+(?:photo|image|picture))?\s+(?:is|are)|this\s+is|these\s+are|it\s+is|it's|here\s+is|there\s+is|i\s+see|(?:the\s+|this\s+)?(?:photo|image|picture)\s+shows)\s+/i;
-// Packaging and amounts before the object: "a plastic bag of tomatoes" is tomatoes,
-// "two pieces of raw meat" is raw meat.
-const PACKAGING = /^(?:[a-z-]+\s+){0,2}?(?:pair|set|bag|package|pack|packet|box|carton|stack|container|tray|bunch|bundle|piece|slice)(?:e?s)?\s+(?:of|containing|filled\s+with|full\s+of)\s+/i;
+// Packaging, containers and amounts before the object: "a plastic bag of tomatoes" is tomatoes,
+// "a squeeze tube of honey" is honey, "two pieces of raw meat" is raw meat.
+const PACKAGING = /^(?:[a-z-]+\s+){0,2}?(?:pair|set|bag|package|pack|packet|box|carton|stack|container|tray|bunch|bundle|piece|slice|tube|jar|bottle|(?<!(?:trash|garbage|rubbish|waste|watering)\s)can|tin|tub|pouch|sachet|jug|pitcher|cup|mug|glass|bowl|plate|dish|pot|basket|bucket|crate|case|roll|bar|stick|sheet|block|loaf|loaves|cluster|pile|handful|scoop|serving|portion)(?:e?s)?\s+(?:of|containing|filled\s+with|full\s+of)\s+(?:(?:a|the|some)\s+)?/i;
 // Packaging that is also on the list: it loses to the product named with it ("toothpaste boxes").
 const PACKAGING_NAMES = new Set(["box", "bag", "plastic bag"]);
 
