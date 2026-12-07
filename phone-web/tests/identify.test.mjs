@@ -105,6 +105,22 @@ test("a rice ball is not a ball", () => {
   assert.equal(normalizeLabel("A red ball on the grass."), "ball");
 });
 
+// A FamilyMart strawberry milk was named "milk".
+test("flavoured milk keeps its flavour", () => {
+  assert.equal(normalizeLabel("A red carton of strawberry milk. It has a straw."), "strawberry milk");
+  assert.equal(normalizeLabel("A bottle of chocolate milk."), "chocolate milk");
+  assert.equal(normalizeLabel("A cup of strawberry milk tea."), "milk tea");
+  assert.equal(normalizeLabel("A glass of milk."), "milk");
+});
+
+// A FamilyMart cat food packet got no name: the product name was too long.
+test("a long product name keeps its first part", () => {
+  assert.equal(
+    normalizeLabel("This is a packet of Whiskas Matured 1 Year Mackerel and Chicken Flavour. It is purple."),
+    "Whiskas Matured 1 Year Mackerel",
+  );
+});
+
 // A FamilyMart apple juice was named "apple".
 test("a fruit followed by another word is a flavour, not the fruit", () => {
   assert.equal(normalizeLabel("This is a plastic bottle of apple juice. The bottle is clear."), "apple juice");

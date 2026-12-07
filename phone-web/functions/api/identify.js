@@ -693,6 +693,7 @@ const OBJECT_LABELS = [
   "cat food", "dog food", // else "cat food" is named "cat"
   "rice ball", // else "rice ball" is named "ball"
   "milk",
+  "strawberry milk", "banana milk", "chocolate milk", "soy milk", "milk tea", // else just "milk"
 ];
 // Words that also describe other things ("bright orange object", "milk chocolate",
 // "apple juice", "strawberry jam"): they name the object only when nothing follows them.
@@ -802,10 +803,12 @@ export function normalizeLabel(answer) {
   const known = knownNameIn(phrase);
   if (known) return known;
 
-  const label = phrase
+  let label = phrase
     .replace(/[.,;:]+$/, "")
     .trim()
     .replace(/\s+/g, " ");
+  // A long product name keeps its first part ("Whiskas Matured 1 Year Mackerel and Chicken Flavour").
+  if (label.length > 48 && /^[\p{L}\p{N}\s'&-]+$/u.test(label)) label = label.replace(/\s*(?:,|;|\s-\s|\band\b).*$/i, "");
   if (
     !label
     || label.length > 48
