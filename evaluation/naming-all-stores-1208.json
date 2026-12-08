@@ -1,0 +1,864 @@
+{
+ "date": "2026-12-08",
+ "site": "https://graduation-6j1.pages.dev (b5133f65)",
+ "rule": "right = the name says what the product is; container words (bag, box, jar, bottle, cup) and look-alikes count as wrong; WhatsApp FamilyMart fronts dropped as duplicates of photos-familymart except blacktea, ruffles, whiskas",
+ "fronts": "71/87",
+ "backs": "15/35",
+ "all": "86/122",
+ "rows": [
+  {
+   "n": 1,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-21(1)",
+   "name": "cookie",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 2,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-21(2)",
+   "name": "bag",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 3,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-21(3)",
+   "name": "raw pork belly strips",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 4,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-21",
+   "name": "raw beef steaks",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 5,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(1)",
+   "name": "biscuits",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 6,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(10)",
+   "name": "noodles",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 7,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(11)",
+   "name": "chips",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 8,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(12)",
+   "name": "jar",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 9,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(13)",
+   "name": "lotion or shampoo",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 10,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(14)",
+   "name": "bottle",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 11,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(15)",
+   "name": "shampoo",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 12,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(16)",
+   "name": "dark brown, translucent contents",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 13,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(17)",
+   "name": "milk",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 14,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(2)",
+   "name": "green food container",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 15,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(3)",
+   "name": "back",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 16,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(4)",
+   "name": "chips",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 17,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(5)",
+   "name": "Pantene Pro-V shampoo",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 18,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(6)",
+   "name": "jar",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 19,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(7)",
+   "name": "Lux shampoo",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 20,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(8)",
+   "name": "candy",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 21,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22(9)",
+   "name": "cup",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 22,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-22",
+   "name": "cheese",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 23,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(1)",
+   "name": "portable gas stove",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 24,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(10)",
+   "name": "Heinz Tomato Ketchup",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 25,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(11)",
+   "name": "light bulb",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 26,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(12)",
+   "name": "Everlight LED lights",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 27,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(13)",
+   "name": "light bulb",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 28,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(14)",
+   "name": "peanut butter",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 29,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(15)",
+   "name": "Lindt 100% cocoa chocolate",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 30,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(16)",
+   "name": "Lindt chocolate",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 31,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(17)",
+   "name": "crisps",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 32,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(18)",
+   "name": "mayonnaise",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 33,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(19)",
+   "name": "Heinz Tomato Ketchup",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 34,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(2)",
+   "name": "mini portable stove",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 35,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(3)",
+   "name": "House Keeper Mini portable stove",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 36,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(4)",
+   "name": "Lindt Excellence 100% Cocoa chocolate",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 37,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(5)",
+   "name": "ketchup",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 38,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(6)",
+   "name": "packaged sticker",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 39,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(7)",
+   "name": "ketchup",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 40,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(8)",
+   "name": "crisps",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 41,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23(9)",
+   "name": "bottle",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 42,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-23",
+   "name": null,
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 43,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(1)",
+   "name": "milk carton",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 44,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(10)",
+   "name": "yogurt",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 45,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(11)",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 46,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(12)",
+   "name": "egg",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 47,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(13)",
+   "name": "LED lights",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 48,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(14)",
+   "name": "cup",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 49,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(15)",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 50,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(16)",
+   "name": "yogurt",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 51,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(17)",
+   "name": "plastic milk container",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 52,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(2)",
+   "name": "yogurt",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 53,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(3)",
+   "name": "yogurt",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 54,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(4)",
+   "name": "egg",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 55,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(5)",
+   "name": "yogurt",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 56,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(6)",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 57,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(7)",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 58,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(8)",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 59,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24(9)",
+   "name": "egg",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 60,
+   "photo": "photos-carrefour__PHOTO-2026-12-04-02-06-24",
+   "name": "milk carton",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 61,
+   "photo": "photos-familymart__IMG_2897",
+   "name": "Weider Collagen",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 62,
+   "photo": "photos-familymart__IMG_2898",
+   "name": "bottle",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 63,
+   "photo": "photos-familymart__IMG_2899",
+   "name": "GAGEL chewing gum",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 64,
+   "photo": "photos-familymart__IMG_2900",
+   "name": "pills",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 65,
+   "photo": "photos-familymart__IMG_2901",
+   "name": "vitamin C supplement",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 66,
+   "photo": "photos-familymart__IMG_2902",
+   "name": "medicine or medication",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 67,
+   "photo": "photos-familymart__IMG_2903",
+   "name": "dried fruit slices",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 68,
+   "photo": "photos-familymart__IMG_2904",
+   "name": "bag",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 69,
+   "photo": "photos-familymart__IMG_2905",
+   "name": "dried mushrooms",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 70,
+   "photo": "photos-familymart__IMG_2907",
+   "name": "salted pistachios",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 71,
+   "photo": "photos-familymart__IMG_2908",
+   "name": "Viva brand nuts",
+   "side": "back",
+   "right": true
+  },
+  {
+   "n": 72,
+   "photo": "photos-familymart__IMG_2909",
+   "name": "roasted chestnuts",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 73,
+   "photo": "photos-familymart__IMG_2911",
+   "name": "Nature Valley Crunchy snack bar",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 74,
+   "photo": "photos-familymart__IMG_2912",
+   "name": "noodles",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 75,
+   "photo": "photos-familymart__IMG_2915",
+   "name": "Ferrero Rocher chocolates",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 76,
+   "photo": "photos-familymart__IMG_2916",
+   "name": "packaged food item",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 77,
+   "photo": "photos-familymart__IMG_2917",
+   "name": "apple juice",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 78,
+   "photo": "photos-familymart__IMG_2918",
+   "name": "yellowish liquid",
+   "side": "back",
+   "right": false
+  },
+  {
+   "n": 79,
+   "photo": "photos-familymart__IMG_2919",
+   "name": "strawberry milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 80,
+   "photo": "photos-familymart__IMG_2921",
+   "name": "rice",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 81,
+   "photo": "photos-familymart__IMG_2923",
+   "name": "snack bag",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 82,
+   "photo": "photos-store__apple",
+   "name": "apple",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 83,
+   "photo": "photos-store__banana",
+   "name": "banana",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 84,
+   "photo": "photos-store__batteries",
+   "name": "battery",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 85,
+   "photo": "photos-store__bread1",
+   "name": "bread",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 86,
+   "photo": "photos-store__bread2",
+   "name": "sandwich",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 87,
+   "photo": "photos-store__broccoli1",
+   "name": "broccoli",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 88,
+   "photo": "photos-store__broccoli2",
+   "name": "broccoli",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 89,
+   "photo": "photos-store__bulb-box",
+   "name": "box",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 90,
+   "photo": "photos-store__carrot1",
+   "name": "carrot",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 91,
+   "photo": "photos-store__carrot2",
+   "name": "carrot",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 92,
+   "photo": "photos-store__cereal",
+   "name": "Nestle Koko Krunch cereal",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 93,
+   "photo": "photos-store__chips",
+   "name": "chips",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 94,
+   "photo": "photos-store__chocolate",
+   "name": "chocolate bar",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 95,
+   "photo": "photos-store__heater1",
+   "name": "fan",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 96,
+   "photo": "photos-store__heater2",
+   "name": "fan",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 97,
+   "photo": "photos-store__heater3",
+   "name": "fan",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 98,
+   "photo": "photos-store__hotdog-bun",
+   "name": "bread",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 99,
+   "photo": "photos-store__milk",
+   "name": "milk",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 100,
+   "photo": "photos-store__night-light",
+   "name": "Max Star LED bulb",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 101,
+   "photo": "photos-store__noodles",
+   "name": "AnSung Noodle Soup",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 102,
+   "photo": "photos-store__orange1",
+   "name": "orange",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 103,
+   "photo": "photos-store__orange2",
+   "name": "orange",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 104,
+   "photo": "photos-store__pear1",
+   "name": "round, yellowish-orange sponge or scrubber",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 105,
+   "photo": "photos-store__pear2",
+   "name": "apple",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 106,
+   "photo": "photos-store__pens",
+   "name": "pen",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 107,
+   "photo": "photos-store__scissors",
+   "name": "scissors",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 108,
+   "photo": "photos-store__tomato",
+   "name": "tomato",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 109,
+   "photo": "photos-store__toothbrush1",
+   "name": "toothbrush",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 110,
+   "photo": "photos-store__toothbrush2",
+   "name": "toothbrush",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 111,
+   "photo": "photos-store__toothpaste1",
+   "name": "toothpaste",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 112,
+   "photo": "photos-store__toothpaste2",
+   "name": "toothpaste",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 113,
+   "photo": "photos-store__yogurt",
+   "name": "shelf",
+   "side": "front",
+   "right": false
+  },
+  {
+   "n": 114,
+   "photo": "photos-medicine__arthrexin-strip",
+   "name": "pills",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 115,
+   "photo": "photos-medicine__claratyne-strip",
+   "name": "tablet",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 116,
+   "photo": "photos-medicine__imodium-strip",
+   "name": "lmodium capsules",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 117,
+   "photo": "photos-medicine__naprogesic-strip",
+   "name": "tablet",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 118,
+   "photo": "photos-medicine__propranolol-box",
+   "name": "tablet",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 119,
+   "photo": "photos-medicine__voltaren-strip",
+   "name": "Voltaren Rapid 12",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 121,
+   "photo": "wa__blacktea_front",
+   "name": "Black Tea",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 132,
+   "photo": "wa__ruffles_front",
+   "name": "chips",
+   "side": "front",
+   "right": true
+  },
+  {
+   "n": 135,
+   "photo": "wa__whiskas_front",
+   "name": "cat food",
+   "side": "front",
+   "right": true
+  }
+ ]
+}

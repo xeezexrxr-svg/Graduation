@@ -1,0 +1,1274 @@
+{
+ "01": {
+  "core_seconds": 2.5,
+  "text_seconds": 2.1,
+  "neurons": 0,
+  "reading": null,
+  "words": {
+   "other": [
+    "4111"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "02": {
+  "core_seconds": 2.0,
+  "text_seconds": 7.0,
+  "neurons": 0,
+  "reading": {
+   "item": "bananas",
+   "main": [
+    "香蕉"
+   ],
+   "facts": [],
+   "unclear": "most of the label text is hidden by the plastic wrap and glare, so the important details cannot be read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "香蕉",
+    "甜"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "03": {
+  "core_seconds": 6.7,
+  "text_seconds": 7.3,
+  "neurons": 0,
+  "reading": {
+   "item": "batteries",
+   "main": [
+    "Energizer",
+    "MAX",
+    "AAA 12"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Energizer"
+    ],
+    [
+     "Type",
+     "ALKALINE BATTERIES"
+    ],
+    [
+     "Dates",
+     "12-2035"
+    ],
+    [
+     "Warnings",
+     "USE BY: SEE BATTERY"
+    ]
+   ],
+   "unclear": "Some small text on the batteries and the bottom of the package is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "AAA12",
+    "SUPER",
+    "SAVER",
+    "PACK",
+    "Energizer",
+    "MAX",
+    "INCLUDES",
+    "RECYCLED",
+    "MATERIALS",
+    "10",
+    "YEAR",
+    "SHELF LIFE",
+    "+",
+    "Energizer",
+    "12-2035",
+    "+",
+    "Energizer",
+    "MAX",
+    "0725VB",
+    "+",
+    "Energizer",
+    "MAX",
+    "0725VB",
+    "+",
+    "Energizer",
+    "12-2035",
+    "+",
+    "Energizer",
+    "AAA",
+    "⟦SIZE⟧ ⟦FORMAT⟧",
+    "ALKALINE BATTERY",
+    "⟦PILE⟧ ⟦ALCALINE⟧",
+    "12-2035",
+    "+",
+    "Energizer",
+    "SUPER SAVER",
+    "PACK",
+    "⟦STEEL⟧ UP ⟦TO⟧ 10% RECYCLED",
+    "ALKALINE BATTERIES • USE BY: SEE BATTERY",
+    "البطاريات القلوية • تاريخ الانتهاء: انظر إلى البطارية"
+   ],
+   "uncheckedLines": [
+    "E92 LR03 AM4 1.5V"
+   ],
+   "note": "Words with a dotted line could not be double-checked: check them yourself."
+  },
+  "error": null
+ },
+ "04": {
+  "core_seconds": 5.4,
+  "text_seconds": 17.1,
+  "neurons": 0,
+  "reading": {
+   "item": "white bread",
+   "main": [
+    "i_白吐司半條",
+    "方型白吐司半條-HS"
+   ],
+   "facts": [
+    [
+     "Type",
+     "白吐司半條"
+    ],
+    [
+     "Dates",
+     "製造日期 2026.11.23 有效日期 2026.11.25"
+    ],
+    [
+     "Warnings",
+     "當日未食用完畢，請冷藏保存。"
+    ]
+   ],
+   "unclear": "some of the small text and the weight number are hard to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "i_白吐司半條",
+    "麵粉、水、上白糖、紐西蘭進口奶油、",
+    "奶粉、豆泥(非基改)、酵母、鹽。",
+    "當日未食用完畢，請冷藏保存。",
+    "⟦原⟧產地 製造日期 有效日期",
+    "台灣 2026.11.23 2026.11.25",
+    "數量/重量(g) 單價(元/100g) 售價(元) 23",
+    "48.0 48 烘焙",
+    "限時折扣",
+    "方型白吐司半條-HS",
+    "原價 8折 折扣後",
+    "48- 38",
+    "此售價不再參與其他促銷活動",
+    "8824230001130191000382611251",
+    "台北市北投區大業路136號5樓 客服專線:0809-001-365"
+   ],
+   "uncheckedLines": [],
+   "note": "Words with a dotted line could not be double-checked: check them yourself."
+  },
+  "error": null
+ },
+ "05": {
+  "core_seconds": 3.1,
+  "text_seconds": 13.4,
+  "neurons": 0,
+  "reading": {
+   "item": "Bread",
+   "main": [
+    "⟦89⟧"
+   ],
+   "facts": [],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The text on the label is too small and blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "麥吐司半",
+    "糖 天然奶油 小麥胚芽、",
+    "2025/11/23",
+    "2025/11/25",
+    "52",
+    "0 時 折 扣",
+    "麥麥吐司半條",
+    "42",
+    "3折"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "06": {
+  "core_seconds": 3.3,
+  "text_seconds": 7.4,
+  "neurons": 0,
+  "reading": {
+   "item": "Broccoli",
+   "main": [
+    "越南青花菜2入/盒"
+   ],
+   "facts": [
+    [
+     "Size",
+     "2入/盒"
+    ]
+   ],
+   "unclear": "The label is upside down, and there are some numbers and a barcode that are hard to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "越南青花菜2入/盒",
+    "2 422020 107015",
+    "BK31626"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "07": {
+  "core_seconds": 11.4,
+  "text_seconds": 2.6,
+  "neurons": 0,
+  "reading": {
+   "item": "Broccoli",
+   "main": [
+    "⟦100⟧"
+   ],
+   "facts": [],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The label on the broccoli package is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "DRY",
+    "⟦59⟧",
+    "娃娃菜",
+    "金",
+    "娃娃菜",
+    "金",
+    "娃娃菜",
+    "金"
+   ],
+   "uncheckedLines": [],
+   "note": "Words with a dotted line could not be double-checked: check them yourself."
+  },
+  "error": null
+ },
+ "08": {
+  "core_seconds": 12.8,
+  "text_seconds": 3.5,
+  "neurons": 0,
+  "reading": {
+   "item": "LED light bulb",
+   "main": [
+    "PHILIPS",
+    "LED ESSENTIAL",
+    "15.2W"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "PHILIPS"
+    ],
+    [
+     "Type",
+     "LED ESSENTIAL 球泡"
+    ],
+    [
+     "Size",
+     "15.2W"
+    ]
+   ],
+   "unclear": "The small text on the side of the box is cut off and cannot be read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "LED",
+    "PHILIPS",
+    "LED",
+    "LED ESSENTIAL",
+    "球泡",
+    "15.2W",
+    "LED",
+    "3000K",
+    "燈泡色",
+    "2100流明",
+    "省電",
+    "88%*",
+    "PHILIPS",
+    "安全 可靠"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "09": {
+  "core_seconds": 2.3,
+  "text_seconds": 2.2,
+  "neurons": 0,
+  "reading": {
+   "item": "Carrots",
+   "main": [
+    "TWIST PULL"
+   ],
+   "facts": [],
+   "unclear": "The label on the carrots is hidden by the plastic wrap, so I cannot read any of the product details.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "TWIST PULL"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "10": {
+  "core_seconds": 2.7,
+  "text_seconds": 2.4,
+  "neurons": 0,
+  "reading": {
+   "item": "Carrots",
+   "main": [
+    "微笑小農",
+    "SMILE FARMER"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "SMILE FARMER"
+    ],
+    [
+     "Type",
+     "有機驗證"
+    ],
+    [
+     "Warnings",
+     "農場契作 | 生態農業 | 永續發展"
+    ]
+   ],
+   "unclear": "Some small text at the bottom of the package is hidden by the plastic wrap and fingers.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "有機",
+    "驗證",
+    "SMILE FARMER",
+    "微笑小農",
+    "農場契作 生態農業 永續發展"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "11": {
+  "core_seconds": 6.0,
+  "text_seconds": 17.0,
+  "neurons": 0,
+  "reading": {
+   "item": "cereal",
+   "main": [
+    "KOKO KRUNCH",
+    "可可脆片"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "雀巢 Nestlé"
+    ],
+    [
+     "Type",
+     "全穀*營養好 含膳食纖維 多種維生素* 高鈣"
+    ],
+    [
+     "Size",
+     "NET WEIGHT 淨重330 g(克/公克)"
+    ]
+   ],
+   "unclear": "the small text at the very bottom of the box is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "雀巢 Nestlé",
+    "Whole Grain*",
+    "Guaranteed",
+    "TM",
+    "(香港)",
+    "每食用分量*",
+    "30克",
+    "(台灣)",
+    "每份",
+    "30公克",
+    "能量",
+    "109千卡",
+    "5%",
+    "熱量",
+    "112大卡",
+    "6%",
+    "中國營養素",
+    "參考值%",
+    "每日參考值",
+    "百分比",
+    "無添加人工色素",
+    "No Artificial Colours",
+    "KOKO KRUNCH",
+    "可可脆片",
+    "全穀*營養好 含膳食纖維",
+    "多種維生素* 高鈣",
+    "TM",
+    "KOKO",
+    "建議食用方法 serving suggestion",
+    "★本產品部分原料使用全穀小麥",
+    "維生素B2,維生素B3/菸鹼素,維生素B5/泛酸,維生素B6,葉酸",
+    "NET WEIGHT 淨重330 g(克/公克)"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "12": {
+  "core_seconds": 28.6,
+  "text_seconds": 13.3,
+  "neurons": 0,
+  "reading": {
+   "item": "potato chips",
+   "main": [
+    "Lay's 樂事",
+    "波樂厚切",
+    "香烤肋排口味"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Lay's 樂事"
+    ],
+    [
+     "Type",
+     "香烤肋排口味"
+    ],
+    [
+     "Size",
+     "85g"
+    ]
+   ],
+   "unclear": "The nutrition facts and ingredient list are on the back of the bag, so they are not visible in this photo.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "最美味",
+    "馬鈴薯",
+    "40位星級廚師推薦",
+    "Lay's樂事",
+    "波樂厚切",
+    "香烤肋排口味",
+    "嚴選馬鈴薯",
+    "100%原切"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "13": {
+  "core_seconds": 4.2,
+  "text_seconds": 3.5,
+  "neurons": 0,
+  "reading": {
+   "item": "chocolate bar",
+   "main": [
+    "HERSHEY'S",
+    "COOKIES 'N' CREME",
+    "쿠키 앤 크림"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HERSHEY'S"
+    ],
+    [
+     "Type",
+     "⟦하쉬⟧ 쿠키 앤 크림"
+    ],
+    [
+     "Size",
+     "90 g"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The side of the package is turned away, so the nutrition facts and other details are hidden.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "SINCE 1894",
+    "HERSHEY'S",
+    "COOKIES 'N' CREME",
+    "쿠키 앤 크림",
+    "HERSHEY'S",
+    "이미지 사진",
+    "허쉬 쿠키 앤 크림",
+    "90 g(470 kcal) / 화이트크림 81 %, 쿠키 19 %"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "14": {
+  "core_seconds": 4.2,
+  "text_seconds": 2.6,
+  "neurons": 0,
+  "reading": {
+   "item": "electric heater",
+   "main": [
+    "SPT",
+    "Carbon Heater"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "SPT"
+    ],
+    [
+     "Type",
+     "Carbon Heater"
+    ]
+   ],
+   "unclear": "The small words next to the knob on the base are too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "SPT®",
+    "Carbon Heater"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "15": {
+  "core_seconds": 2.4,
+  "text_seconds": 11.8,
+  "neurons": 0,
+  "reading": {
+   "item": "electric fan",
+   "main": [
+    "TATUNG"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "TATUNG"
+    ]
+   ],
+   "unclear": "The small text on the sticker on the fan's base is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "TATUNG"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "16": {
+  "core_seconds": 5.3,
+  "text_seconds": 2.3,
+  "neurons": 0,
+  "reading": {
+   "item": "electric heater",
+   "main": [
+    "HERAN"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "HERAN"
+    ],
+    [
+     "Type",
+     "碳素電暖器"
+    ]
+   ],
+   "unclear": "The small red sticker on the heater base has text that is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "HERAN"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "17": {
+  "core_seconds": 4.2,
+  "text_seconds": 3.5,
+  "neurons": 0,
+  "reading": {
+   "item": "Hot dog bread",
+   "main": [
+    "蔥花熱狗麵包1入",
+    "8折",
+    "20"
+   ],
+   "facts": [
+    [
+     "Type",
+     "限時折扣"
+    ],
+    [
+     "Size",
+     "1入"
+    ]
+   ],
+   "unclear": "The small text near the top of the package is blurry and hard to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "限時折扣",
+    "蔥花熱狗麵包1入",
+    "原價",
+    "25",
+    "8折",
+    "此售價不再參與其他促銷活動",
+    "200448101000000202611253",
+    "台北市北投區大業路136號5樓 客服專線:0809-001-365",
+    "折扣後",
+    "20"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "18": {
+  "core_seconds": 3.2,
+  "text_seconds": 10.6,
+  "neurons": 0,
+  "reading": {
+   "item": "Milk carton",
+   "main": [
+    "福樂",
+    "鈣多多",
+    "低脂牛乳"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight"
+    ],
+    [
+     "Type",
+     "乳飲品"
+    ]
+   ],
+   "unclear": "Part of the date is hidden, so it is not shown. Check the date yourself. The full date on the top of the box is hard to read.",
+   "other": [
+    "牛奶"
+   ]
+  },
+  "words": {
+   "other": [
+    "Fresh Delight",
+    "福樂",
+    "鈣多多",
+    "低脂牛乳",
+    "Vit",
+    "D",
+    "牛奶",
+    "鈣",
+    "鎂",
+    "鋅",
+    "補鈣金字塔",
+    "Vit D增進鈣吸收",
+    "乳飲品"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "19": {
+  "core_seconds": 13.5,
+  "text_seconds": 3.0,
+  "neurons": 0,
+  "reading": {
+   "item": "LED night light",
+   "main": [
+    "愛麗絲",
+    "LED",
+    "蘑菇小夜灯"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "太星電工 MAX STAR"
+    ],
+    [
+     "Type",
+     "蘑菇小夜灯"
+    ],
+    [
+     "Warnings",
+     "用5元，發一年光"
+    ]
+   ],
+   "unclear": "Some small text near the bottom right is too small to read clearly.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "太星電工",
+    "MAX STAR",
+    "ZC703",
+    "愛麗絲",
+    "LED",
+    "蘑菇小夜灯",
+    "用5元，發一年光",
+    "TW",
+    "台灣製造",
+    "MAX STAR",
+    "光源可替換",
+    "專為台灣",
+    "插座設計",
+    "琥珀光"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "20": {
+  "core_seconds": 4.1,
+  "text_seconds": 2.8,
+  "neurons": 0,
+  "reading": {
+   "item": "Noodle Soup",
+   "main": [
+    "ANSUNG Noodle Soup",
+    "安城湯麵",
+    "Mild Spicy Soybean Paste Flavor"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "ANSUNG"
+    ],
+    [
+     "Type",
+     "Noodle Soup"
+    ],
+    [
+     "Size",
+     "125g"
+    ]
+   ],
+   "unclear": "Part of the date is hidden, so it is not shown. Check the date yourself. The full date and some small text on the left side of the package are hidden by a fold.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "ANSUNG Noodle Soup",
+    "安城湯麵",
+    "안성탕면",
+    "MILD SPICY",
+    "SOYBEAN",
+    "PASTE FLAVOR"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "21": {
+  "core_seconds": 12.3,
+  "text_seconds": 1.7,
+  "neurons": 0,
+  "reading": null,
+  "words": {
+   "other": [
+    "PLU ⟦4016⟧"
+   ],
+   "uncheckedLines": [],
+   "note": "Words with a dotted line could not be double-checked: check them yourself."
+  },
+  "error": null
+ },
+ "22": {
+  "core_seconds": 11.9,
+  "text_seconds": 36.4,
+  "neurons": 0,
+  "reading": null,
+  "words": {
+   "other": [],
+   "uncheckedLines": [
+    "3092"
+   ],
+   "note": ""
+  },
+  "error": null
+ },
+ "23": {
+  "core_seconds": 3.2,
+  "text_seconds": 11.4,
+  "neurons": 0,
+  "reading": null,
+  "words": {
+   "other": [
+    "⟦55⟧"
+   ],
+   "uncheckedLines": [],
+   "note": "Words with a dotted line could not be double-checked: check them yourself."
+  },
+  "error": null
+ },
+ "24": {
+  "core_seconds": 4.7,
+  "text_seconds": 1.9,
+  "neurons": 0,
+  "reading": null,
+  "words": {
+   "other": [
+    "VEA"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "25": {
+  "core_seconds": 7.9,
+  "text_seconds": 2.7,
+  "neurons": 0,
+  "reading": {
+   "item": "gel pens",
+   "main": [
+    "ENERGEL X",
+    "⟦極⟧速鋼珠筆"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Pentel"
+    ],
+    [
+     "Type",
+     "Refillable Gel Roller Pen"
+    ],
+    [
+     "Size",
+     "0.5 mm"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. Some small text on the back of the package is hidden by the pens and glare.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "Pentel",
+    "ENERGEL X",
+    "Refillable Gel Roller Pen",
+    "0.5",
+    "mm",
+    "05",
+    "Pentel ENERGEL BLN105",
+    "快乾",
+    "鮮明",
+    "滑順",
+    "速鋼珠筆",
+    "Pentel"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "26": {
+  "core_seconds": 3.7,
+  "text_seconds": 3.3,
+  "neurons": 0,
+  "reading": {
+   "item": "scissors",
+   "main": [
+    "SDI",
+    "手牌",
+    "學生事務"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "SDI 手牌"
+    ],
+    [
+     "Type",
+     "多用途剪刀系列"
+    ],
+    [
+     "Size",
+     "65 mm ⟦刀長⟧ / 170 mm 全長"
+    ]
+   ],
+   "unclear": "Words with a dotted line could not be double-checked: check them yourself. The small text on the scissors blade is too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "SDI",
+    "NO.0860C",
+    "手牌",
+    "優質",
+    "不鏽鋼",
+    "STAINLESS",
+    "STEEL",
+    "學生事務",
+    "多用途剪刀系列",
+    "Stainless Steel",
+    "SDI",
+    "65",
+    "mm",
+    "刀長",
+    "170",
+    "mm",
+    "全長",
+    "服貼感"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "27": {
+  "core_seconds": 5.1,
+  "text_seconds": 5.1,
+  "neurons": 0,
+  "reading": {
+   "item": "Tomatoes",
+   "main": [
+    "TOMATO",
+    "農緯果菜",
+    "番茄-羅歷牛番茄"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "農緯果菜 nongwei greens"
+    ],
+    [
+     "Type",
+     "番茄-羅歷牛番茄"
+    ],
+    [
+     "Size",
+     "500克/盒"
+    ]
+   ],
+   "unclear": "Some of the small text at the bottom of the package is hidden by the tomatoes and is hard to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "身土不二",
+    "吃在地 食當令",
+    "Farm Product.",
+    "TOMATO",
+    "Quick, easy,",
+    "and tasty.",
+    "TAP",
+    "產銷履歷農產品",
+    "采園驗證",
+    "番茄-羅歷牛番茄",
+    "重量:500克/盒",
+    "生產者:農緯果菜有限公司",
+    "追溯號碼2611195046069999",
+    "4 713327 370119",
+    "https://taft.moa.gov.tw",
+    "農緯果菜",
+    "nongwei greens",
+    "農緯果菜有限公司.05-5883952.雲林縣西螺鎮興農西路316號"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "28": {
+  "core_seconds": 40.0,
+  "text_seconds": 2.5,
+  "neurons": 0,
+  "reading": {
+   "item": "toothbrush",
+   "main": [
+    "全角度包覆",
+    "極護齦刷",
+    "3000+ 柔絲"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Colgate"
+    ],
+    [
+     "Type",
+     "護齦刷"
+    ]
+   ],
+   "unclear": "some of the small text on the back of the package is hidden by the toothbrush.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "Colgate",
+    "3000+柔絲",
+    "全角度包覆",
+    "極護齦刷",
+    "Colgate"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "29": {
+  "core_seconds": 4.6,
+  "text_seconds": 4.7,
+  "neurons": 0,
+  "reading": {
+   "item": "toothbrushes",
+   "main": [
+    "Colgate",
+    "360°",
+    "48% 更軟刷毛"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "Colgate 高露潔"
+    ],
+    [
+     "Type",
+     "SENSITIVE 抗敏專家"
+    ]
+   ],
+   "unclear": "Some of the small text on the packaging is hidden by glare or covered by the toothbrushes.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "高露潔",
+    "Colgate",
+    "360°",
+    "全口除菌防護",
+    "ULTRA SOFT/超級軟毛",
+    "ULTRA SOFT/超級軟",
+    "ULTRA SO",
+    "美國銷售",
+    "No.1*",
+    "牙刷品牌",
+    "360°",
+    "360°",
+    "SENSITIVE",
+    "抗敏專家",
+    "48%",
+    "Softer Bristles*",
+    "更軟刷毛",
+    "P16362209",
+    "Colgate",
+    "ULTRA SOFT/",
+    "Colgate",
+    "ULTRA SO",
+    "48%",
+    "更軟刷毛*",
+    "抗敏護齦",
+    "Colgate",
+    "SOFT/",
+    "高露潔",
+    "360°",
+    "Colgate",
+    "高露潔"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "30": {
+  "core_seconds": 4.8,
+  "text_seconds": 5.8,
+  "neurons": 0,
+  "reading": {
+   "item": "toothpaste",
+   "main": [
+    "Colgate",
+    "抗敏專家",
+    "1分鐘抗敏"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "高露潔"
+    ],
+    [
+     "Type",
+     "含氟牙膏"
+    ],
+    [
+     "Size",
+     "110公克"
+    ]
+   ],
+   "unclear": "The small print and the back of the box are too blurry to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "高露潔",
+    "Colgate",
+    "含氟牙膏",
+    "抗敏專家",
+    "1分鐘抗敏**",
+    "抗敏+護齦",
+    "2重",
+    "防護",
+    "+胺基酸+雙鋅",
+    "110公克",
+    "高露潔®",
+    "Colgate®",
+    "含氟牙膏",
+    "抗敏專家",
+    "1分鐘抗敏**",
+    "+速效胺基酸",
+    "110公克",
+    "牙齦護理",
+    "高露潔®",
+    "Colgate®",
+    "含氟牙膏",
+    "抗敏專家",
+    "1分鐘抗敏**",
+    "+速效胺基酸",
+    "110公克",
+    "牙齦護理",
+    "高露潔®",
+    "進階",
+    "抗敏",
+    "1分鐘抗敏+持久保護*",
+    "推薦中重度牙敏感",
+    "配合正確刷牙習慣並按包裝說明使用"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "31": {
+  "core_seconds": 28.7,
+  "text_seconds": 2.8,
+  "neurons": 0,
+  "reading": {
+   "item": "toothpaste",
+   "main": [
+    "全亮白",
+    "星耀",
+    "DARLIE 好來"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "DARLIE 好來"
+    ],
+    [
+     "Type",
+     "含氟牙膏"
+    ],
+    [
+     "Warnings",
+     "幫助拋光去漬²"
+    ]
+   ],
+   "unclear": "The size, dates, and full details on the side of the box are not visible.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "日本晚櫻精華",
+    "DARLIE",
+    "好來",
+    "全亮白",
+    "維生素C",
+    "星星片",
+    "星耀",
+    "幫助拋光去漬2",
+    "含氟牙膏",
+    "閃耀星"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ },
+ "32": {
+  "core_seconds": 10.6,
+  "text_seconds": 13.1,
+  "neurons": 0,
+  "reading": {
+   "item": "Greek style yogurt",
+   "main": [
+    "頂級希臘式優酪",
+    "Greek style yogurt"
+   ],
+   "facts": [
+    [
+     "Brand",
+     "FreshDelight 福樂"
+    ],
+    [
+     "Type",
+     "無加糖 無加膠"
+    ],
+    [
+     "Size",
+     "500 g"
+    ],
+    [
+     "Dates",
+     "2026.12.16"
+    ]
+   ],
+   "unclear": "The nutrition table and the full product code number are hidden or too small to read.",
+   "other": []
+  },
+  "words": {
+   "other": [
+    "FreshDelight",
+    "福樂",
+    "2026.12.16",
+    "079141606912",
+    "頂級希臘式優酪",
+    "Greek style yogurt",
+    "每杯",
+    "蛋白質",
+    "27g*",
+    "無加糖",
+    "無加膠",
+    "每杯係指500g"
+   ],
+   "uncheckedLines": [],
+   "note": ""
+  },
+  "error": null
+ }
+}
